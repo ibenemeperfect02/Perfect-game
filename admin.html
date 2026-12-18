@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration · Le Roi du Marché</title>
+<style>
+:root{--nuit:#151B2D;--orange:#FF6B35;--or:#FFC247;--vert:#20B982;--rouge:#E5484D;--fond:#F5F6FA;--texte:#20263A;--gris:#7C849C;--ligne:#E6E8F0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#app{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:24px;margin:14px 0 4px}
+h2{font-size:14px;color:var(--gris);margin:22px 0 10px}
+.sous{color:var(--gris);margin:0 0 14px}
+.carte{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px}
+.ligne{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.stat{background:#fff;border-radius:18px;padding:14px}
+.stat b{display:block;font-size:24px;margin-top:2px}
+.stat span{font-size:12px;font-weight:700;color:var(--gris)}
+.onglets{display:flex;gap:8px;overflow-x:auto;margin:14px 0}
+.onglets button{flex:0 0 auto;border:0;border-radius:99px;padding:10px 18px;font:inherit;font-weight:700;background:#fff;color:var(--gris);cursor:pointer}
+.onglets button.on{background:var(--nuit);color:#fff}
+.btn{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;background:var(--orange);color:#fff;cursor:pointer}
+.btn.vert{background:var(--vert)}.btn.rouge{background:var(--rouge)}.btn.gris{background:var(--nuit)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.champ{display:block;margin-bottom:12px;font-size:12px;font-weight:700;color:var(--gris)}
+.champ input,.champ select{display:block;width:100%;margin-top:6px;border:1px solid var(--ligne);background:var(--fond);border-radius:12px;padding:12px;font:inherit;font-size:16px;color:var(--texte)}
+.pastille{display:inline-block;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+.p-att{background:#FFF3D6;color:#8A5A00}.p-vert{background:#E6F6EF;color:#0F8A62}.p-rouge{background:#FDE8E8;color:#C23B3B}.p-gris{background:#ECEEF5;color:var(--gris)}
+.vert{color:var(--vert)}.rouge{color:var(--rouge)}.or{color:#B07A00}
+.petit{font-size:12px;color:var(--gris)}
+.erreur{color:var(--rouge);font-weight:600;min-height:1.2em}
+.actions{display:flex;gap:8px;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--nuit);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ==== RÉGLAGE : colle ici l’URL de ton Web App GAS (celle qui finit par /exec). Vide = mode démo. ==== */
+const API_URL = "https://script.google.com/macros/s/AKfycbwLMf6KPL6bcYxU-kjyvMwYV4kxPGKULiXHYCA47ScDGTdvRHPzkyz6ygmRWzkYH-TR/exec";
+
+const app = document.getElementById("app");
+const A = { token: null, onglet: "tableau" };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nb = n => Math.round(Number(n) || 0).toLocaleString("fr-FR");
+const quand = d => d ? new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+const label = s => ({ EN_ATTENTE: "En attente", LIVRE: "Livré", REFUSE: "Refusé" }[s] || s);
+const classe = s => ({ EN_ATTENTE: "p-att", LIVRE: "p-vert", REFUSE: "p-rouge" }[s] || "p-gris");
+const MODES = { WAVE: "Wave", ORANGE_MONEY: "Orange Money", MTN_MONEY: "MTN Money", VIREMENT: "Virement" };
+function toast(t) {
+  const el = document.getElementById("toast");
+  el.textContent = t; el.classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 3400);
+}
+
+async function api(action, data) {
+  if (!API_URL) return demo(action);
+  let r;
+  try { r = await fetch(API_URL, { method: "POST", body: JSON.stringify(Object.assign({ action: action, token: A.token }, data || {})) }); }
+  catch (e) { throw new Error("Pas de connexion. Vérifie ton réseau et réessaie."); }
+  let j;
+  try { j = await r.json(); } catch (e) { throw new Error("Réponse inattendue du serveur. Réessaie dans un instant."); }
+  if (!j.ok) {
+    if (/Session|Acces refuse/.test(j.erreur)) { A.token = null; try { sessionStorage.removeItem("adm"); } catch (e) { /* ignoré */ } }
+    throw new Error(j.erreur);
+  }
+  return j.data;
+}
+
+/* ---------- Mode démo ---------- */
+function demo(action) {
+  const D = {
+    admin_login: { token: "demo" },
+    admin_tableau: { joueurs: 12, commandes_en_attente: 3, commissions_en_attente: 18000, commissions_payables: 22500, retraits_demandes: 1 },
+    admin_retraits: [{ id_joueur: "J1", nom: "Aïcha M.", montant: 22500, mode_paiement: "WAVE", numero_paiement: "2250700000000", date: new Date().toISOString() }],
+    admin_joueurs: [
+      { id: "J1", nom: "Aïcha M.", telephone: "2250700000000", pays: "CI", taux: 0.18, code_ref: "AB12CD", solde: { EN_ATTENTE: 3600, PAYABLE: 22500, PAYE: 10000 } },
+      { id: "J2", nom: "David O.", telephone: "2348000000000", pays: "NG", taux: 0.1, code_ref: "ZX98QW", solde: { EN_ATTENTE: 0, PAYABLE: 0, PAYE: 0 } }
+    ],
+    admin_produits: [
+      { id: "P001", nom: "Écouteurs Bluetooth", prix: 30000, fournisseur: 12000, marge_nette: 15000, actif: true },
+      { id: "P002", nom: "Montre connectée", prix: 45000, fournisseur: 20000, marge_nette: 22000, actif: true }
+    ],
+    admin_commandes: [
+      { id: "C2084", date: new Date().toISOString(), joueur: "Aïcha M.", produit: "Écouteurs Bluetooth", prix: 30000, statut: "EN_ATTENTE", commission: null },
+      { id: "C2079", date: new Date().toISOString(), joueur: "David O.", produit: "Montre connectée", prix: 45000, statut: "LIVRE", commission: 6300 }
+    ],
+    admin_ajouter_commande: { id_commande: "CDEMO" }, admin_livree: { commission: 3600 }, admin_refusee: { ok: true }, admin_payer: { total_paye: 22500 }
+  };
+  return new Promise(res => setTimeout(() => res(D[action] || {}), 200));
+}
+
+/* ---------- Vues ---------- */
+function vLogin() {
+  return '<h1>Administration</h1><p class="sous">Entre ton code administrateur.</p><form class="carte" data-form="login"><label class="champ">Code administrateur<input id="code" type="password" autocomplete="current-password"></label><p class="erreur" id="err" role="alert"></p><button class="btn" type="submit" id="ok">Entrer</button></form>';
+}
+
+async function vTableau() {
+  const [t, r] = await Promise.all([api("admin_tableau"), api("admin_retraits")]);
+  return '<div class="grille">' +
+    '<div class="stat"><span>Joueurs</span><b>' + nb(t.joueurs) + '</b></div>' +
+    '<div class="stat"><span>Commandes en attente</span><b>' + nb(t.commandes_en_attente) + '</b></div>' +
+    '<div class="stat"><span>Commissions en attente</span><b class="or">' + nb(t.commissions_en_attente) + '</b></div>' +
+    '<div class="stat"><span>Commissions payables</span><b class="vert">' + nb(t.commissions_payables) + '</b></div></div>' +
+    "<h2>Paiements demandés (" + r.length + ")</h2>" +
+    (r.length ? r.map(x => '<div class="carte"><div class="ligne"><div><b>' + esc(x.nom) + '</b><br><span class="petit">' + esc(MODES[x.mode_paiement] || x.mode_paiement) + " · " + esc(x.numero_paiement) + " · " + quand(x.date) + '</span></div><b class="vert">' + nb(x.montant) + '</b></div><div class="actions"><button class="btn vert" data-act="payer" data-id="' + esc(x.id_joueur) + '" data-nom="' + esc(x.nom) + '" data-mt="' + esc(x.montant) + '">Marquer comme payé</button></div></div>').join("") : '<p class="sous">Aucune demande de paiement pour le moment.</p>');
+}
+
+async function vCommandes() {
+  const [j, p, c] = await Promise.all([api("admin_joueurs"), api("admin_produits"), api("admin_commandes")]);
+  const optJ = j.map(x => '<option value="' + esc(x.id) + '">' + esc(x.nom) + " (" + esc(x.code_ref) + ")</option>").join("");
+  const optP = p.filter(x => x.actif).map(x => '<option value="' + esc(x.id) + '">' + esc(x.nom) + " · " + nb(x.prix) + "</option>").join("");
+  return '<form class="carte" data-form="cmd"><b>Ajouter une commande</b><div style="height:10px"></div>' +
+    '<label class="champ">Joueur<select id="c-j">' + optJ + '</select></label><label class="champ">Produit<select id="c-p">' + optP + '</select></label>' +
+    '<label class="champ">Prix de vente (vide = prix du produit)<input id="c-prix" inputmode="numeric"></label><p class="erreur" id="err" role="alert"></p><button class="btn" type="submit">Ajouter la commande</button></form>' +
+    "<h2>Dernières commandes</h2>" + (c.length ? c.map(x =>
+      '<div class="carte"><div class="ligne"><div><b>' + esc(x.produit) + '</b><br><span class="petit">' + esc(x.joueur) + " · " + quand(x.date) + " · #" + esc(String(x.id).slice(-6)) + '</span></div><div style="text-align:right"><b>' + nb(x.prix) + '</b><br><span class="pastille ' + classe(x.statut) + '">' + label(x.statut) + "</span>" + (x.commission != null ? '<br><span class="petit">Commission ' + nb(x.commission) + "</span>" : "") + "</div></div>" +
+      (x.statut === "EN_ATTENTE" ? '<div class="actions"><button class="btn vert" data-act="livree" data-id="' + esc(x.id) + '">Livré</button><button class="btn rouge" data-act="refusee" data-id="' + esc(x.id) + '">Refusé</button></div>' : "") + "</div>").join("") : '<p class="sous">Aucune commande pour le moment.</p>');
+}
+
+async function vJoueurs() {
+  const j = await api("admin_joueurs");
+  return "<h2>" + j.length + " joueur" + (j.length > 1 ? "s" : "") + "</h2>" + j.map(x =>
+    '<div class="carte"><div class="ligne"><div><b>' + esc(x.nom) + '</b><br><span class="petit">+' + esc(x.telephone) + " · " + esc(x.pays) + " · code " + esc(x.code_ref) + '</span></div><b>' + Math.round(x.taux * 100) + ' %</b></div><div class="ligne petit" style="margin-top:8px"><span>En attente : ' + nb(x.solde.EN_ATTENTE) + '</span><span class="vert">Payable : ' + nb(x.solde.PAYABLE) + "</span><span>Payé : " + nb(x.solde.PAYE) + "</span></div></div>").join("");
+}
+
+async function vProduits() {
+  const p = await api("admin_produits");
+  return '<p class="sous">Pour ajouter ou modifier un produit, utilise l’onglet Produits de ton Google Sheets.</p>' + p.map(x =>
+    '<div class="carte"><div class="ligne"><div><b>' + esc(x.nom) + '</b><br><span class="petit">' + esc(x.id) + " · " + (x.actif ? "Actif" : "Inactif") + '</span></div><div style="text-align:right">Prix site : <b>' + nb(x.prix) + '</b><br><span class="petit">Fournisseur ' + nb(x.fournisseur) + " · marge nette " + nb(x.marge_nette) + "</span></div></div></div>").join("");
+}
+
+const ONGLETS = { tableau: ["Tableau", vTableau], commandes: ["Commandes", vCommandes], joueurs: ["Joueurs", vJoueurs], produits: ["Produits", vProduits] };
+let compteur = 0;
+async function rendre() {
+  if (!A.token) { app.innerHTML = vLogin(); return; }
+  const moi = ++compteur;
+  const barre = '<h1>Le Roi du Marché · Admin</h1><div class="onglets" role="group" aria-label="Sections">' + Object.keys(ONGLETS).map(k => '<button data-act="onglet" data-v="' + k + '" class="' + (k === A.onglet ? "on" : "") + '">' + ONGLETS[k][0] + "</button>").join("") + '<button data-act="sortir">Sortir</button></div>';
+  app.innerHTML = barre + '<p class="sous" role="status">Chargement…</p>';
+  try {
+    const html = await ONGLETS[A.onglet][1]();
+    if (moi === compteur) app.innerHTML = barre + html;
+  } catch (e) {
+    if (moi !== compteur) return;
+    if (!A.token) { rendre(); return; }
+    app.innerHTML = barre + '<p class="erreur">' + esc(e.message) + '</p><button class="btn" data-act="onglet" data-v="' + A.onglet + '">Réessayer</button>';
+  }
+}
+
+/* ---------- Événements ---------- */
+const ACTIONS = {
+  onglet(b) { A.onglet = b.dataset.v; rendre(); },
+  sortir() { A.token = null; try { sessionStorage.removeItem("adm"); } catch (e) { /* ignoré */ } rendre(); },
+  async livree(b) {
+    b.disabled = true;
+    try { const r = await api("admin_livree", { id_commande: b.dataset.id }); toast("Livré. Commission : " + nb(r.commission)); rendre(); }
+    catch (e) { toast(e.message); b.disabled = false; }
+  },
+  async refusee(b) {
+    if (!confirm("Marquer cette commande comme refusée ?")) return;
+    b.disabled = true;
+    try { await api("admin_refusee", { id_commande: b.dataset.id }); toast("Commande refusée."); rendre(); }
+    catch (e) { toast(e.message); b.disabled = false; }
+  },
+  async payer(b) {
+    if (!confirm("Confirmer que tu as payé " + nb(b.dataset.mt) + " à " + b.dataset.nom + " ?")) return;
+    b.disabled = true;
+    try { const r = await api("admin_payer", { id_joueur: b.dataset.id }); toast("Paiement enregistré : " + nb(r.total_paye)); rendre(); }
+    catch (e) { toast(e.message); b.disabled = false; }
+  }
+};
+document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b && ACTIONS[b.dataset.act]) ACTIONS[b.dataset.act](b); });
+document.addEventListener("submit", async e => {
+  const f = e.target.dataset.form;
+  if (!f) return;
+  e.preventDefault();
+  const err = document.getElementById("err");
+  err.textContent = "";
+  try {
+    if (f === "login") {
+      const r = await api("admin_login", { code: document.getElementById("code").value });
+      A.token = r.token;
+      try { sessionStorage.setItem("adm", r.token); } catch (x) { /* ignoré */ }
+      rendre();
+    } else if (f === "cmd") {
+      const prix = document.getElementById("c-prix").value.replace(/\D/g, "");
+      await api("admin_ajouter_commande", { id_joueur: document.getElementById("c-j").value, id_produit: document.getElementById("c-p").value, prix_vente: prix ? Number(prix) : undefined });
+      toast("Commande ajoutée.");
+      rendre();
+    }
+  } catch (x) { err.textContent = x.message; }
+});
+
+try { A.token = sessionStorage.getItem("adm"); } catch (e) { A.token = null; }
+rendre();
+</script>
+</body>
+</html>
