@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151B2D">
+<meta name="robots" content="noindex">
+<title>Le Roi du Marché</title>
+<style>
+:root{--nuit:#151B2D;--nuit2:#222B47;--orange:#FF6B35;--or:#FFC247;--vert:#20B982;--rouge:#E5484D;--fond:#F5F6FA;--texte:#20263A;--gris:#7C849C;--ligne:#E6E8F0;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fond);color:var(--texte);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body.sombre{background:var(--nuit);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;padding:env(safe-area-inset-top) 16px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:27px;line-height:1.15;margin:28px 0 4px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:13px;font-weight:700;color:var(--gris);margin:24px 0 10px}
+.sous{color:var(--gris);margin:0 0 18px}
+.centre{text-align:center}
+.carte{background:#fff;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 1px 0 var(--ligne)}
+.nuit{background:var(--nuit);color:#fff}
+.etiq{font-size:12px;font-weight:700;color:var(--gris)}
+.nuit .etiq{color:#AEB5CC}
+.gros{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:6px 0 14px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+.trio b{display:block;font-size:15px;margin-top:2px}
+.or{color:var(--or)}.vert{color:var(--vert)}.rouge{color:var(--rouge)}.orange{color:var(--orange)}
+.ligne{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.taux{font-size:34px;font-weight:800;color:var(--orange)}
+.pastille{display:inline-block;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700}
+.p-or{background:#FFF3D6;color:#8A5A00}.p-vert{background:#E6F6EF;color:#0F8A62}.p-rouge{background:#FDE8E8;color:#C23B3B}.p-att{background:#FFF3D6;color:#8A5A00}.p-gris{background:#ECEEF5;color:var(--gris)}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:17px;font-family:inherit;font-weight:700;font-size:16px;text-align:center;cursor:pointer;color:#fff;background:var(--orange)}
+.btn.nuit{background:var(--nuit)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.mini{border:0;border-radius:99px;padding:9px 16px;font-family:inherit;font-weight:700;font-size:13px;background:#FFEDE5;color:var(--orange);cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.chips button{flex:0 0 auto;border:0;border-radius:99px;padding:10px 18px;font-family:inherit;font-weight:700;font-size:13px;background:#fff;color:var(--gris);cursor:pointer}
+.chips button.on{background:var(--nuit);color:#fff}
+.prod{display:flex;gap:14px;align-items:center}
+.vig{flex:0 0 92px;height:92px;border-radius:16px;background:#E9ECF8;display:grid;place-items:center;overflow:hidden;font-size:34px;font-weight:800;color:var(--nuit)}
+.vig img{width:100%;height:100%;object-fit:cover}
+.prod .corps{flex:1;min-width:0}
+.prod b.nom{display:block;font-size:15px}
+.prix{font-size:20px;font-weight:800;margin:2px 0}
+.champ{display:block;margin-bottom:14px;font-size:12px;font-weight:700;color:var(--gris)}
+.champ input,.champ select{display:block;width:100%;margin-top:6px;border:1px solid var(--ligne);background:var(--fond);border-radius:16px;padding:15px;font-family:inherit;font-size:16px;color:var(--texte)}
+.erreur{color:var(--rouge);font-weight:600;min-height:1.2em;margin:0 0 10px}
+.auth{padding-top:56px}
+.marque{font-size:22px;font-weight:800;letter-spacing:.06em;text-align:center;margin:10px 0 4px}
+.couronne{display:block;width:54px;height:54px;margin:0 auto;fill:var(--or)}
+.onglets{display:flex;background:var(--fond);border-radius:16px;padding:4px;margin-bottom:18px}
+.onglets button{flex:1;border:0;border-radius:12px;padding:11px;font-family:inherit;font-weight:700;background:none;color:var(--gris);cursor:pointer}
+.onglets button.on{background:var(--nuit);color:#fff}
+.auth .carte{color:var(--texte)}
+.auth .sous{color:#AEB5CC}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;display:flex;background:#fff;border-top:1px solid var(--ligne);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+body.sombre nav{background:var(--nuit2);border-color:rgba(255,255,255,.1)}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--gris)}
+nav a svg{width:24px;height:24px;fill:currentColor}
+nav a.on{color:var(--orange)}
+.cmd .haut{display:flex;justify-content:space-between;gap:10px}
+.cmd .ref{font-size:12px;font-weight:700;color:var(--gris)}
+.cmd .nom{font-size:17px;font-weight:800;margin:4px 0}
+.cmd .date{font-size:12px;color:var(--gris);margin-bottom:8px}
+.cmd .mt{font-size:19px;font-weight:800;text-align:right}
+.cmd .mt small{display:block;font-size:11px;font-weight:500;color:var(--gris)}
+.texte-vente{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;white-space:pre-wrap;word-break:break-word}
+.gain-box{background:#E6F6EF;border-radius:20px;padding:16px;margin:14px 0;color:#0F8A62;font-weight:700}
+.gain-box b{display:block;font-size:20px;margin-top:4px}
+.chrono{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:var(--nuit2);border-radius:22px;padding:16px;margin-bottom:18px}
+.chrono b{display:block;font-size:30px;color:var(--or);font-weight:800}
+.chrono span{font-size:11px;color:#AEB5CC;font-weight:700}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-bottom:22px}
+.podium div{border-radius:20px;padding:14px 6px;text-align:center;color:var(--nuit);font-weight:800}
+.podium .r1{background:var(--or);padding-top:22px;padding-bottom:22px}
+.podium .r2{background:#8E9AB7}.podium .r3{background:#C48B63}
+.podium .n{font-size:26px}.podium small{display:block;font-size:13px;font-weight:700;margin-top:4px}
+.rang{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:16px;color:#D5D9E8}
+.rang .n{width:26px;font-weight:800;color:#AEB5CC}
+.rang .nom{flex:1}
+.rang b{color:#fff}
+.rang.moi{background:#35406A;color:#fff}
+.rang.moi .n{color:var(--or)}
+.rang.or .n{color:var(--or)}
+.palier{height:10px;background:#3A4466;border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.palier i{display:block;height:100%;background:var(--or)}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.badge{background:#fff;border-radius:20px;padding:14px;display:flex;gap:10px;align-items:center}
+.badge i{flex:0 0 40px;height:40px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:18px;background:#FFF3D6}
+.badge b{display:block;font-size:14px}.badge small{color:var(--gris);font-size:11px}
+.badge.off{opacity:.45;filter:grayscale(1)}
+.info{font-size:12px;color:var(--gris);margin:10px 4px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);max-width:min(440px,calc(100% - 32px));background:var(--nuit);color:#fff;padding:13px 18px;border-radius:16px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ==== RÉGLAGE : colle ici l’URL de ton Web App GAS (celle qui finit par /exec). Vide = mode démo. ==== */
+const API_URL = "https://script.google.com/macros/s/AKfycbwLMf6KPL6bcYxU-kjyvMwYV4kxPGKULiXHYCA47ScDGTdvRHPzkyz6ygmRWzkYH-TR/exec";
+
+const PAYS = { NG: ["Nigeria", "234"], CI: ["Côte d’Ivoire", "225"], SN: ["Sénégal", "221"], CM: ["Cameroun", "237"], ML: ["Mali", "223"] };
+const MODES = { WAVE: "Wave", ORANGE_MONEY: "Orange Money", MTN_MONEY: "MTN Money", VIREMENT: "Virement" };
+const NIVEAUX = [[0, "Débutant"], [100, "Apprenti"], [300, "Vendeur"], [600, "Vendeur confirmé"], [1000, "Expert"], [1600, "Maître vendeur"], [2500, "Roi du marché"]];
+const ICON = {
+  accueil: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  boutique: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>',
+  top: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>',
+  profil: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>'
+};
+
+const app = document.getElementById("app");
+const S = { token: null, profil: null, mode: "connexion", cat: [], cmd: [], timer: null };
+
+/* ---------- Outils ---------- */
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* stockage indisponible */ } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { /* stockage indisponible */ } }
+};
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nombre = n => Math.round(Number(n) || 0).toLocaleString("fr-FR");
+const money = n => (S.profil && S.profil.pays === "NG") ? "₦ " + nombre(n) : nombre(n) + " FCFA";
+const pct = t => Math.round(Number(t) * 100) + " %";
+const quand = d => d ? new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+const court = n => { const p = String(n || "").trim().split(/\s+/); return p.length > 1 ? p[0] + " " + p[1][0] + "." : p[0]; };
+const statutLabel = s => ({ EN_ATTENTE: "En attente", LIVRE: "Livré", REFUSE: "Refusé", PAYABLE: "Payable", PAYE: "Payée" }[s] || s);
+const statutClasse = s => ({ EN_ATTENTE: "p-att", LIVRE: "p-vert", REFUSE: "p-rouge", PAYABLE: "p-vert", PAYE: "p-gris" }[s] || "p-gris");
+function toast(t) {
+  const el = document.getElementById("toast");
+  el.textContent = t;
+  el.classList.add("on");
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => el.classList.remove("on"), 3400);
+}
+
+/* ---------- API ---------- */
+async function api(action, data) {
+  if (!API_URL) return demo(action);
+  let r;
+  try {
+    r = await fetch(API_URL, { method: "POST", body: JSON.stringify(Object.assign({ action: action, token: S.token }, data || {})) });
+  } catch (e) { throw new Error("Pas de connexion. Vérifie ton réseau et réessaie."); }
+  let j;
+  try { j = await r.json(); } catch (e) { throw new Error("Réponse inattendue du serveur. Réessaie dans un instant."); }
+  if (!j.ok) {
+    if (/Session/.test(j.erreur)) deconnexion(false);
+    throw new Error(j.erreur);
+  }
+  return j.data;
+}
+
+/* ---------- Mode démo (API_URL vide) ---------- */
+function demo(action) {
+  const lundi = new Date(Date.now() + 2.6 * 864e5).toISOString();
+  const profil = { id: "J1", nom: "Champion", telephone: "2348000000000", pays: "NG", taux: 0.12, code_ref: "DEMO12", mode_paiement: "WAVE", numero_paiement: "2348000000000" };
+  const solde = { EN_ATTENTE: 12000, PAYABLE: 22500, PAYE: 50000 };
+  const noms = ["Samuel K.", "Aïcha M.", "David O.", "Mariam T.", "Ibrahim A.", "Grace E.", "Kevin N.", "Champion", "Fatou D.", "Yusuf B."];
+  const taux = [0.23, 0.18, 0.14, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12];
+  const D = {
+    connexion: { token: "demo", profil: profil },
+    inscription: { token: "demo", profil: profil },
+    moi: { profil: profil, solde: solde, rang: { semaine: "SEM-demo", rang: 8, livraisons: 5 }, seuil_retrait: 5000, prochain_lundi: lundi },
+    catalogue: [
+      { id: "P1", nom: "Écouteurs Bluetooth", prix: 30000, image: "", description: "Son immersif, autonomie longue durée.", taux: 0.12, gain: 3600, lien: "https://exemple.com/p1?ref=DEMO12" },
+      { id: "P2", nom: "Montre connectée", prix: 45000, image: "", description: "Suivi sportif et notifications.", taux: 0.14, gain: 6300, lien: "https://exemple.com/p2?ref=DEMO12" },
+      { id: "P3", nom: "Mini blender portable", prix: 22000, image: "", description: "Rechargeable par USB.", taux: 0.1, gain: 2200, lien: "https://exemple.com/p3?ref=DEMO12" },
+      { id: "P4", nom: "Sac élégant", prix: 28000, image: "", description: "", taux: 0.12, gain: 3360, lien: "https://exemple.com/p4?ref=DEMO12" }
+    ],
+    commandes: [
+      { id: "C2084", date: new Date().toISOString(), produit: "Écouteurs Bluetooth", prix: 30000, statut: "EN_ATTENTE", commission: 3600, estimee: true },
+      { id: "C2079", date: new Date(Date.now() - 864e5).toISOString(), produit: "Montre connectée", prix: 45000, statut: "LIVRE", commission: 6300, estimee: false },
+      { id: "C2071", date: new Date(Date.now() - 864e5).toISOString(), produit: "Mini blender portable", prix: 22000, statut: "REFUSE", commission: 0, estimee: false },
+      { id: "C2068", date: new Date(Date.now() - 5 * 864e5).toISOString(), produit: "Sac élégant", prix: 28000, statut: "LIVRE", commission: 3360, estimee: false }
+    ],
+    gains: {
+      solde: solde,
+      commissions: [
+        { id: "K1", montant: 6300, statut: "PAYABLE", date: new Date(Date.now() - 864e5).toISOString() },
+        { id: "K2", montant: 3600, statut: "EN_ATTENTE", date: new Date().toISOString(), payable_le: lundi },
+        { id: "K3", montant: 2200, statut: "PAYE", date: new Date(Date.now() - 9 * 864e5).toISOString() }
+      ],
+      retraits: []
+    },
+    classement: {
+      semaine: "SEM-demo",
+      top: noms.map((n, i) => ({ rang: i + 1, nom: n, livraisons: 12 - i, taux: taux[i] })),
+      moi: { rang: 8, livraisons: 5, taux: 0.12 },
+      prochain_lundi: lundi
+    },
+    demande_paiement: { montant: 22500 }
+  };
+  return new Promise(res => setTimeout(() => res(D[action] || {}), 250));
+}
+
+/* ---------- Niveaux et badges (calculés sur les commandes) ---------- */
+function niveau(cmd) {
+  const xp = cmd.filter(c => c.statut === "LIVRE").length * 100;
+  let i = 0;
+  NIVEAUX.forEach((n, k) => { if (xp >= n[0]) i = k; });
+  const suiv = NIVEAUX[i + 1];
+  return { xp: xp, num: i + 1, nom: NIVEAUX[i][1], suiv: suiv ? suiv[0] : null };
+}
+function cinqEn24h(cmd) {
+  const t = cmd.map(c => new Date(c.date).getTime()).sort((a, b) => a - b);
+  for (let i = 0; i + 4 < t.length; i++) if (t[i + 4] - t[i] <= 864e5) return true;
+  return false;
+}
+function badges(cmd, rang) {
+  const liv = cmd.filter(c => c.statut === "LIVRE").length;
+  const jours = new Set(cmd.map(c => new Date(c.date).toDateString())).size;
+  return [
+    { n: "Premier pas", d: "Première vente livrée", ok: liv >= 1, ic: "✦" },
+    { n: "Rapide", d: "5 ventes en 24 h", ok: cinqEn24h(cmd), ic: "⚡" },
+    { n: "Régulier", d: "Ventes sur 7 jours", ok: jours >= 7, ic: "◆" },
+    { n: "Influenceur", d: "50 commandes générées", ok: cmd.length >= 50, ic: "♛" },
+    { n: "Champion", d: "Top 10 hebdomadaire", ok: !!rang && rang.rang <= 10, ic: "★" },
+    { n: "Ambassadeur", d: "25 ventes livrées", ok: liv >= 25, ic: "●" }
+  ];
+}
+
+/* ---------- Partage ---------- */
+const texteVente = p => "Découvre " + p.nom + " ! " + (p.description ? p.description + " " : "") + "Commande maintenant, paiement à la livraison." + (p.lien ? " " + p.lien : "");
+async function partager(p) {
+  if (!p.lien) { toast("Ce produit n’a pas encore de lien boutique."); return; }
+  const texte = texteVente(p);
+  if (navigator.share) {
+    try { await navigator.share({ text: texte }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(texte); toast("Texte copié. Colle-le dans WhatsApp ou Facebook."); }
+  catch (e) { toast("Copie impossible. Sélectionne le texte et copie-le à la main."); }
+}
+
+/* ---------- Vues ---------- */
+const nav = page => '<nav aria-label="Navigation">' + [["accueil", "Accueil"], ["boutique", "Boutique"], ["top", "Top"], ["profil", "Profil"]].map(([k, l]) => {
+  const on = page === k || (k === "boutique" && page === "produit") || (k === "profil" && (page === "gains" || page === "commandes"));
+  return '<a href="#/' + k + '" class="' + (on ? "on" : "") + '"' + (on ? ' aria-current="page"' : "") + ">" + ICON[k] + "<span>" + l + "</span></a>";
+}).join("") + "</nav>";
+
+function vAuth() {
+  const ins = S.mode === "inscription";
+  const pays = store.get("pays") || "NG";
+  const options = Object.keys(PAYS).map(k => '<option value="' + k + '"' + (k === pays ? " selected" : "") + ">" + PAYS[k][0] + " (+" + PAYS[k][1] + ")</option>").join("");
+  const modes = Object.keys(MODES).map(k => '<option value="' + k + '">' + MODES[k] + "</option>").join("");
+  return '<section class="auth">' +
+    '<svg class="couronne" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>' +
+    '<p class="marque">LE ROI DU MARCHÉ</p><p class="sous centre">Vends. Progresse. Gagne.</p>' +
+    '<form class="carte" data-form="auth" novalidate>' +
+    '<div class="onglets"><button type="button" data-act="mode" data-v="connexion" class="' + (ins ? "" : "on") + '">Connexion</button><button type="button" data-act="mode" data-v="inscription" class="' + (ins ? "on" : "") + '">Inscription</button></div>' +
+    (ins ? '<label class="champ">Ton prénom ou pseudo<input id="f-nom" autocomplete="nickname" maxlength="40"></label>' : "") +
+    '<label class="champ">Pays<select id="f-pays">' + options + "</select></label>" +
+    '<label class="champ">Numéro de téléphone<input id="f-tel" inputmode="tel" autocomplete="tel-national" placeholder="Ton numéro"></label>' +
+    '<label class="champ">Code PIN (4 à 6 chiffres)<input id="f-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="' + (ins ? "new-password" : "current-password") + '"></label>' +
+    (ins ? '<label class="champ">Comment veux-tu être payé ?<select id="f-mode">' + modes + '</select></label><label class="champ">Numéro ou compte qui reçoit l’argent (vide = ton numéro)<input id="f-pay" inputmode="tel"></label>' : "") +
+    '<p class="erreur" id="f-err" role="alert"></p>' +
+    '<button class="btn" type="submit" id="f-ok">' + (ins ? "Créer mon compte" : "Me connecter") + "</button></form></section>";
+}
+
+async function envoyerAuth() {
+  const $ = id => document.getElementById(id);
+  const ins = S.mode === "inscription";
+  const pays = $("f-pays").value;
+  const prefixe = PAYS[pays][1];
+  let local = $("f-tel").value.replace(/\D/g, "").replace(/^0+/, "");
+  if (local.indexOf(prefixe) === 0 && local.length >= prefixe.length + 8) local = local.slice(prefixe.length);
+  const telephone = prefixe + local;
+  const data = { telephone: telephone, pin: $("f-pin").value.trim() };
+  if (ins) {
+    data.nom = $("f-nom").value.trim();
+    data.pays = pays;
+    data.mode_paiement = $("f-mode").value;
+    data.numero_paiement = $("f-pay").value.trim() || telephone;
+  }
+  const bouton = $("f-ok");
+  bouton.disabled = true;
+  $("f-err").textContent = "";
+  try {
+    const r = await api(ins ? "inscription" : "connexion", data);
+    S.token = r.token;
+    S.profil = r.profil;
+    store.set("token", r.token);
+    store.set("profil", JSON.stringify(r.profil));
+    store.set("pays", pays);
+    location.hash = "#/accueil";
+    route();
+  } catch (e) {
+    $("f-err").textContent = e.message;
+    bouton.disabled = false;
+  }
+}
+
+async function vAccueil() {
+  const [m, cat, cmd] = await Promise.all([api("moi"), api("catalogue"), api("commandes")]);
+  S.profil = m.profil; S.cat = cat; S.cmd = cmd;
+  const s = m.solde, niv = niveau(cmd);
+  const vedette = cat.slice().sort((a, b) => b.gain - a.gain)[0];
+  return "<h1>Bonjour, " + esc(m.profil.nom) + " !</h1><p class=\"sous\">Prêt à faire tes prochaines ventes ?</p>" +
+    '<h2>Ton portefeuille</h2><div class="carte nuit"><span class="etiq">Solde total</span><div class="gros">' + money(s.EN_ATTENTE + s.PAYABLE + s.PAYE) + "</div>" +
+    '<div class="trio"><span class="etiq">En attente<b class="or">' + money(s.EN_ATTENTE) + '</b></span><span class="etiq">Payable<b class="vert">' + money(s.PAYABLE) + '</b></span><span class="etiq">Déjà payé<b>' + money(s.PAYE) + "</b></span></div></div>" +
+    '<div class="carte"><div class="ligne"><span class="etiq">Ton taux de commission</span><span class="pastille p-or">Niveau ' + niv.num + '</span></div><div class="ligne"><span class="taux">' + pct(m.profil.taux) + '</span><span class="sous" style="margin:0">sur tes produits</span></div></div>' +
+    '<a class="carte ligne" href="#/top"><span><b>♛ Classement de la semaine</b><br><span class="sous" style="margin:0">Tu es actuellement</span></span><span class="taux">' + (m.rang ? m.rang.rang + "e" : "—") + "</span></a>" +
+    '<a class="btn" href="#/boutique">Partager un produit</a>' +
+    (vedette ? '<h2>À ne pas manquer</h2><a class="carte prod" href="#/produit/' + esc(vedette.id) + '"><div class="vig">' + vignette(vedette) + '</div><div class="corps"><b class="nom">' + esc(vedette.nom) + '</b><div class="vert"><b>Gain estimé : ' + money(vedette.gain) + '</b></div><span class="orange"><b>Voir le produit</b></span></div></a>' : "") +
+    '<h2>Suivi</h2><a class="carte ligne" href="#/commandes"><b>Mes commandes</b><span class="orange">' + cmd.length + "</span></a>";
+}
+
+const vignette = p => p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : esc((p.nom || "?")[0]);
+
+async function vBoutique() {
+  S.cat = await api("catalogue");
+  const liste = S.cat.length ? S.cat.map(p =>
+    '<div class="carte prod" data-nom="' + esc(p.nom.toLowerCase()) + '"><a class="vig" href="#/produit/' + esc(p.id) + '">' + vignette(p) + '</a><div class="corps"><a href="#/produit/' + esc(p.id) + '"><b class="nom">' + esc(p.nom) + '</b><div class="prix">' + money(p.prix) + '</div><div class="vert"><b>Tu gagnes ' + pct(p.taux) + "</b></div><div><b>" + money(p.gain) + '</b></div></a></div><button class="mini" data-act="partager" data-id="' + esc(p.id) + '">Partager</button></div>').join("")
+    : '<p class="sous">Aucun produit disponible pour le moment. Reviens bientôt.</p>';
+  return '<h1>La boutique</h1><p class="sous">Choisis un produit et partage ton lien.</p><label class="champ"><input type="search" id="recherche" placeholder="Rechercher un produit" aria-label="Rechercher un produit"></label><div id="liste">' + liste + "</div>";
+}
+
+async function vProduit(id) {
+  if (!S.cat.length) S.cat = await api("catalogue");
+  const p = S.cat.find(x => x.id === id);
+  if (!p) return '<h1>Produit introuvable</h1><p class="sous">Ce produit n’est plus disponible.</p><a class="btn" href="#/boutique">Retour à la boutique</a>';
+  return '<h1>' + esc(p.nom) + '</h1><div class="carte vig" style="width:100%;height:240px;flex:none">' + vignette(p) + "</div>" +
+    (p.description ? '<p class="sous">' + esc(p.description) + "</p>" : "") +
+    '<span class="etiq">Prix de vente</span><div class="gros">' + money(p.prix) + "</div>" +
+    '<div class="gain-box">Ta commission<b>' + pct(p.taux) + " · " + money(p.gain) + " par vente livrée</b></div>" +
+    '<h2>Ton texte de vente</h2><div class="texte-vente">' + esc(texteVente(p)) + "</div>" +
+    '<button class="btn" data-act="partager" data-id="' + esc(p.id) + '">Copier le texte et partager</button>';
+}
+
+async function vCommandes() {
+  S.cmd = await api("commandes");
+  const items = S.cmd.length ? S.cmd.map(c =>
+    '<div class="carte cmd" data-statut="' + esc(c.statut) + '"><div class="haut"><div><span class="ref">#' + esc(String(c.id).slice(-6)) + '</span><div class="nom">' + esc(c.produit) + '</div><div class="date">' + quand(c.date) + '</div><span class="pastille ' + statutClasse(c.statut) + '">' + statutLabel(c.statut) + '</span></div><div class="mt ' + (c.statut === "LIVRE" ? "vert" : c.statut === "REFUSE" ? "rouge" : "or") + '">' + money(c.commission) + "<small>" + (c.estimee && c.statut !== "REFUSE" ? "Commission estimée" : "Commission") + "</small></div></div></div>").join("")
+    : '<p class="sous">Pas encore de commande. Partage un produit pour démarrer.</p>';
+  return '<h1>Mes commandes</h1><p class="sous">Suis tes ventes et tes commissions.</p><div class="chips" role="group" aria-label="Filtrer par statut"><button class="on" data-act="filtre" data-v="">Toutes</button><button data-act="filtre" data-v="EN_ATTENTE">En attente</button><button data-act="filtre" data-v="LIVRE">Livrées</button><button data-act="filtre" data-v="REFUSE">Refusées</button></div><div id="liste">' + items + "</div>";
+}
+
+async function vTop() {
+  const d = await api("classement");
+  S.fin = d.prochain_lundi;
+  S.timer = setInterval(majChrono, 30000);
+  if (!d.top.length) return '<h1>Top des vendeurs</h1><p class="sous">Le premier classement sort lundi. Vends cette semaine pour y entrer.</p><div class="chrono"><div><b data-c="j">0</b><span>jours</span></div><div><b data-c="h">0</b><span>heures</span></div><div><b data-c="m">0</b><span>min</span></div></div>';
+  const [a, b, c] = d.top;
+  const pod = (x, cl, n) => x ? '<div class="' + cl + '"><span class="n">' + n + "</span><br>" + esc(court(x.nom).split(" ")[0]) + "<small>" + pct(x.taux) + "</small></div>" : "<div></div>";
+  const ligne = (x, moi) => '<div class="rang ' + (moi ? "moi " : "") + (x.rang === 1 ? "or" : "") + '"><span class="n">' + x.rang + '</span><span class="nom">' + (moi ? "Toi · " : "") + esc(court(x.nom)) + "</span><b>" + pct(x.taux) + "</b></div>";
+  const dansTop = d.moi && d.top.some(x => x.rang === d.moi.rang);
+  return '<h1>Top des vendeurs</h1><p class="sous">La compétition se termine lundi.</p>' +
+    '<div class="chrono" role="timer"><div><b data-c="j">0</b><span>jours</span></div><div><b data-c="h">0</b><span>heures</span></div><div><b data-c="m">0</b><span>min</span></div></div>' +
+    '<div class="podium">' + pod(b, "r2", 2) + pod(a, "r1", "♛") + pod(c, "r3", 3) + "</div><h2>Classement général</h2>" +
+    d.top.map(x => ligne(x, d.moi && x.rang === d.moi.rang)).join("") +
+    (d.moi && !dansTop ? ligne({ rang: d.moi.rang, nom: S.profil.nom, taux: d.moi.taux }, true) : "");
+}
+function majChrono() {
+  if (!S.fin) return;
+  const reste = Math.max(0, new Date(S.fin).getTime() - Date.now());
+  const val = { j: Math.floor(reste / 864e5), h: Math.floor(reste % 864e5 / 36e5), m: Math.floor(reste % 36e5 / 6e4) };
+  Object.keys(val).forEach(k => { const el = document.querySelector('[data-c="' + k + '"]'); if (el) el.textContent = String(val[k]).padStart(2, "0"); });
+}
+
+async function vGains() {
+  const [g, m] = await Promise.all([api("gains"), api("moi")]);
+  S.profil = m.profil;
+  const s = g.solde, total = s.EN_ATTENTE + s.PAYABLE + s.PAYE;
+  const enCours = g.retraits.find(r => r.statut === "DEMANDE");
+  const peut = s.PAYABLE >= m.seuil_retrait && !enCours;
+  const note = enCours ? "Demande en cours : " + money(enCours.montant) + ". Tu seras payé bientôt." : (s.PAYABLE < m.seuil_retrait ? "Il faut au moins " + money(m.seuil_retrait) + " payable pour demander un paiement." : "");
+  const hist = g.commissions.length ? g.commissions.map(k =>
+    '<div class="carte ligne"><div><b>Commission du ' + quand(k.date) + '</b><br><span class="pastille ' + statutClasse(k.statut) + '">' + statutLabel(k.statut) + "</span>" + (k.statut === "EN_ATTENTE" && k.payable_le ? ' <span class="info">payable le ' + new Date(k.payable_le).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + "</span>" : "") + '</div><b class="vert">' + money(k.montant) + "</b></div>").join("")
+    : '<p class="sous">Aucune commission pour le moment.</p>';
+  return '<h1>Mes gains</h1><p class="sous">Tes commissions, en toute transparence.</p>' +
+    '<div class="carte nuit"><span class="etiq">Total des commissions</span><div class="gros">' + money(total) + '</div><div class="ligne" style="border-top:1px solid rgba(255,255,255,.14);padding-top:12px"><span class="etiq">Payable</span><b class="vert">' + money(s.PAYABLE) + "</b></div></div>" +
+    '<button class="btn" data-act="paiement"' + (peut ? "" : " disabled") + ">Demander mon paiement</button>" + (note ? '<p class="info">' + esc(note) + "</p>" : "") +
+    "<h2>Historique des commissions</h2>" + hist +
+    '<p class="info">Paiement via ' + esc(MODES[m.profil.mode_paiement] || m.profil.mode_paiement) + " au " + esc(m.profil.numero_paiement) + ".</p>";
+}
+
+async function vProfil() {
+  const [m, cmd] = await Promise.all([api("moi"), api("commandes")]);
+  S.profil = m.profil; S.cmd = cmd;
+  const niv = niveau(cmd);
+  const largeur = niv.suiv ? Math.min(100, Math.round(niv.xp / niv.suiv * 100)) : 100;
+  return '<h1>' + esc(m.profil.nom) + '</h1><p class="sous">' + esc((PAYS[m.profil.pays] || [""])[0]) + " · +" + esc(m.profil.telephone) + "</p>" +
+    '<div class="carte nuit centre"><svg viewBox="0 0 24 24" width="40" height="40" fill="#FFC247" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg><div class="or"><b>Niveau ' + niv.num + '</b></div><div class="gros" style="font-size:26px;margin:4px 0 10px">' + niv.nom + '</div><div class="ligne"><span class="etiq">Expérience</span><b>' + nombre(niv.xp) + (niv.suiv ? " / " + nombre(niv.suiv) : "") + ' XP</b></div><div class="palier"><i style="width:' + largeur + '%"></i></div></div>' +
+    '<p class="info">' + (niv.suiv ? "Plus que " + nombre(niv.suiv - niv.xp) + " XP pour le niveau " + (niv.num + 1) + ". Chaque vente livrée donne 100 XP." : "Tu es au sommet. Bravo, Roi du marché !") + "</p>" +
+    "<h2>Tes badges</h2><div class=\"badges\">" + badges(cmd, m.rang).map(b => '<div class="badge ' + (b.ok ? "" : "off") + '"><i aria-hidden="true">' + b.ic + "</i><div><b>" + b.n + "</b><small>" + b.d + "</small></div></div>").join("") + "</div>" +
+    '<h2>Ton lien personnel</h2><div class="carte ligne"><b>Code : ' + esc(m.profil.code_ref) + '</b><span class="info" style="margin:0">ajouté à chaque lien que tu partages</span></div>' +
+    '<h2>Mon compte</h2><a class="carte ligne" href="#/gains"><b>Mes gains</b><span class="vert">' + money(m.solde.PAYABLE) + ' payable</span></a><a class="carte ligne" href="#/commandes"><b>Mes commandes</b><span class="orange">' + cmd.length + "</span></a>" +
+    '<button class="btn nuit" data-act="deconnexion" style="margin-top:8px">Me déconnecter</button>';
+}
+
+/* ---------- Routeur ---------- */
+const VUES = { accueil: vAccueil, boutique: vBoutique, produit: vProduit, commandes: vCommandes, top: vTop, gains: vGains, profil: vProfil };
+let compteur = 0;
+async function route() {
+  clearInterval(S.timer);
+  if (!S.token) {
+    document.body.classList.add("sombre");
+    app.innerHTML = vAuth();
+    return;
+  }
+  const morceaux = (location.hash.replace(/^#\//, "") || "accueil").split("/");
+  const page = VUES[morceaux[0]] ? morceaux[0] : "accueil";
+  document.body.classList.toggle("sombre", page === "top");
+  const moi = ++compteur;
+  app.innerHTML = '<p class="sous" style="margin-top:48px" role="status">Chargement…</p>' + nav(page);
+  try {
+    const html = await VUES[page](morceaux[1]);
+    if (moi !== compteur) return;
+    app.innerHTML = html + nav(page);
+    if (page === "top") majChrono();
+    window.scrollTo(0, 0);
+  } catch (e) {
+    if (moi !== compteur || !S.token) return;
+    app.innerHTML = '<h1>Oups</h1><p class="erreur">' + esc(e.message) + '</p><button class="btn" data-act="reessayer">Réessayer</button>' + nav(page);
+  }
+}
+
+function deconnexion(aller) {
+  S.token = null; S.profil = null;
+  store.del("token"); store.del("profil");
+  if (aller !== false) route();
+}
+
+/* ---------- Événements ---------- */
+const ACTIONS = {
+  mode(b) { S.mode = b.dataset.v; route(); },
+  reessayer() { route(); },
+  deconnexion() { deconnexion(true); },
+  partager(b) { const p = S.cat.find(x => x.id === b.dataset.id); if (p) partager(p); },
+  filtre(b) {
+    document.querySelectorAll(".chips button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#liste [data-statut]").forEach(x => { x.hidden = !!b.dataset.v && x.dataset.statut !== b.dataset.v; });
+  },
+  async paiement(b) {
+    b.disabled = true;
+    try { await api("demande_paiement"); toast("Demande envoyée. Tu seras payé bientôt."); route(); }
+    catch (e) { toast(e.message); b.disabled = false; }
+  }
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (b && ACTIONS[b.dataset.act]) ACTIONS[b.dataset.act](b);
+});
+document.addEventListener("submit", e => {
+  if (e.target.dataset.form === "auth") { e.preventDefault(); envoyerAuth(); }
+});
+document.addEventListener("input", e => {
+  if (e.target.id !== "recherche") return;
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("#liste [data-nom]").forEach(x => { x.hidden = q && x.dataset.nom.indexOf(q) < 0; });
+});
+window.addEventListener("hashchange", route);
+
+/* ---------- Démarrage ---------- */
+if (/^#\/(inscription|connexion)$/.test(location.hash)) S.mode = location.hash.slice(2);
+S.token = store.get("token");
+try { S.profil = JSON.parse(store.get("profil") || "null"); } catch (e) { S.profil = null; }
+if (!S.profil) S.token = null;
+route();
+</script>
+</body>
+</html>
