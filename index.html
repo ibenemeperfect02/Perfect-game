@@ -3,162 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#151B2D">
-<title>Le Roi du Marché · Partage, vends, gagne à chaque livraison</title>
-<meta name="description" content="Partage des produits avec ton lien personnel et touche une commission sur chaque vente livrée. Sans stock, payé par Wave, Orange Money, MTN Money ou virement.">
+<meta name="theme-color" content="#121F3C">
+<title>Le Roi du Marché · Vends en ligne, gagne à chaque livraison</title>
+<meta name="description" content="Partage des produits avec ton lien personnel et touche une commission sur chaque vente livrée. Inscription gratuite, paiement par Wave, Orange Money, MTN Money ou virement.">
 <meta property="og:title" content="Le Roi du Marché">
-<meta property="og:description" content="Partage des produits, vends, et gagne une commission à chaque livraison.">
+<meta property="og:description" content="Vends en ligne. Gagne à chaque livraison.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFC247' d='M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFC61B' d='M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z'/%3E%3C/svg%3E">
 <style>
-:root{--nuit:#151B2D;--nuit2:#222B47;--orange:#FF6B35;--or:#FFC247;--vert:#20B982;--fond:#F5F6FA;--texte:#20263A;--gris:#7C849C;--ligne:#E6E8F0;color-scheme:light}
+:root{--nuit:#121F3C;--nuit2:#1C2D55;--orange:#FC7A1A;--or:#FFC61B;--vert:#1FB47B;--fond:#F9F9FD;--texte:#1B2440;--gris:#6F7894;--ligne:#E4E7F1;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+img{max-width:100%}
 :focus-visible{outline:3px solid var(--or);outline-offset:3px}
-section{scroll-margin-top:72px}
+section{scroll-margin-top:76px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
 
 /* ---- En-tête ---- */
-.top{position:fixed;inset:0 0 auto 0;z-index:20;padding-top:env(safe-area-inset-top);transition:background .3s,box-shadow .3s}
-.top.fixe{background:rgba(21,27,45,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff;font-size:15px}
-.logo svg{width:26px;height:26px;fill:var(--or)}
-.top nav{display:none;gap:24px;color:#C9CFE2;font-weight:600;font-size:14px}
+.top{position:fixed;inset:0 0 auto 0;z-index:30;padding-top:env(safe-area-inset-top);transition:background .3s,box-shadow .3s}
+.top.fixe{background:rgba(18,31,60,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;color:#fff;font-weight:900;line-height:1;letter-spacing:.01em;font-size:17px}
+.logo svg{width:40px;height:40px;flex:0 0 40px;filter:drop-shadow(0 3px 8px rgba(255,198,27,.55))}
+.logo small{display:block;font-size:inherit}
+.logo b{color:var(--or)}
+.logo img.logo-img{max-height:42px;width:auto}
+.top nav{display:none;gap:26px;color:#D3D9EC;font-weight:700;font-size:14px}
 .top nav a:hover{color:#fff}
-.top .acts{display:flex;gap:8px}
-.bt{display:inline-block;border:0;border-radius:99px;padding:13px 24px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;color:#fff;background:var(--orange);text-align:center}
-.bt.petit{padding:9px 16px;font-size:13px}
-.bt.fantome{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);color:#fff}
+.acts{display:flex;align-items:center;gap:10px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:15px 28px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#FF8E2B,#F4690C);box-shadow:0 8px 22px rgba(252,122,26,.4)}
+.bt.petit{padding:10px 18px;font-size:13px;box-shadow:none}
+.bt.blanc{background:#fff;color:var(--texte);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.bt.fantome{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .bt.pulse{animation:pulse 2.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,53,.55)}70%{box-shadow:0 0 0 16px rgba(255,107,53,0)}100%{box-shadow:0 0 0 0 rgba(255,107,53,0)}}
-@media (min-width:860px){.top nav{display:flex}}
-@media (max-width:480px){.logo{font-size:12px;letter-spacing:.02em;white-space:nowrap}.logo svg{width:22px;height:22px}.top .bt.petit{padding:9px 12px;font-size:12.5px}.top .acts{gap:6px}}
+@keyframes pulse{0%{box-shadow:0 8px 22px rgba(252,122,26,.4),0 0 0 0 rgba(252,122,26,.55)}70%{box-shadow:0 8px 22px rgba(252,122,26,.4),0 0 0 16px rgba(252,122,26,0)}100%{box-shadow:0 8px 22px rgba(252,122,26,.4),0 0 0 0 rgba(252,122,26,0)}}
+.burger{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.1);cursor:pointer;color:#fff}
+.burger span,.burger span::before,.burger span::after{display:block;width:22px;height:3px;border-radius:3px;background:#fff;content:"";transition:transform .25s,background .25s}
+.burger span{position:relative}
+.burger span::before{position:absolute;top:-7px}.burger span::after{position:absolute;top:7px}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span::after{transform:translateY(-7px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:25;background:rgba(18,31,60,.97);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:90px 28px 40px;animation:fondu .25s both}
+.menu a{font-size:26px;font-weight:800;color:#fff;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.menu a.or{color:var(--or)}
+@keyframes fondu{from{opacity:0}to{opacity:1}}
+@media (min-width:900px){.top nav{display:flex}.burger{display:none}}
+@media (max-width:420px){.logo{font-size:14.5px}.logo svg{width:34px;height:34px;flex-basis:34px}.top .acts .bt{display:none}}
 
 /* ---- Héros ---- */
-.hero{position:relative;background:var(--nuit);color:#fff;padding:112px 0 72px;overflow:hidden}
-.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:derive 14s ease-in-out infinite alternate}
-.orb.a{width:360px;height:360px;background:var(--orange);top:-80px;right:-90px}
-.orb.b{width:300px;height:300px;background:var(--or);bottom:-100px;left:-100px;animation-delay:-5s;opacity:.32}
+.hero{position:relative;background:radial-gradient(120% 90% at 85% 10%,#22386E 0%,var(--nuit) 55%);color:#fff;padding:106px 0 86px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-2px;height:46px;background:var(--fond);border-radius:50% 50% 0 0/100% 100% 0 0}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:derive 14s ease-in-out infinite alternate;pointer-events:none}
+.orb.a{width:340px;height:340px;background:var(--orange);top:-70px;right:-100px}
+.orb.b{width:280px;height:280px;background:#3B6BFF;bottom:40px;left:-120px;animation-delay:-5s;opacity:.25}
 @keyframes derive{to{transform:translate(-40px,50px) scale(1.15)}}
-.hero .wrap{position:relative;display:grid;gap:44px;align-items:center}
-.badge{display:inline-block;background:rgba(255,255,255,.1);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--or);margin:0 0 18px}
-h1{font-size:clamp(38px,9.4vw,68px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
+.hero .wrap{position:relative;display:grid;gap:26px;align-items:center}
+.tag{display:inline-block;background:linear-gradient(180deg,#FFD23F,var(--or));color:var(--nuit);border-radius:99px;padding:9px 18px;font-size:12.5px;font-weight:900;letter-spacing:.02em;margin:0 0 18px;box-shadow:0 6px 18px rgba(255,198,27,.3)}
+h1{font-size:clamp(38px,10.4vw,70px);line-height:1.02;letter-spacing:-.03em;margin:0 0 16px;font-weight:900}
 h1 .m{display:inline-block;animation:monte .7s both;animation-delay:calc(var(--i) * 80ms + .15s)}
+h1 .or2 .m{color:var(--or);text-shadow:0 4px 22px rgba(255,198,27,.35)}
 @keyframes monte{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.grad .m{background:linear-gradient(90deg,var(--or),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:18px;color:#C9CFE2;max-width:520px;margin:0 0 26px;animation:monte .8s .7s both}
-.cta{display:flex;flex-wrap:wrap;gap:12px;animation:monte .8s .9s both}
-.note{font-size:13px;color:#9AA3BD;margin:14px 0 0}
-.scene{position:relative;display:grid;place-items:center;min-height:520px}
-.tel{position:relative;width:250px;border-radius:38px;padding:9px;background:#0A0E1A;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 2px #2B3556;animation:flotte 6s ease-in-out infinite}
-.ecrans{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:390/844;background:var(--fond)}
-.ecrans img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fondu 12s infinite}
-.ecrans img:first-child{opacity:1}
-.ecrans img:nth-child(2){animation-delay:3s}.ecrans img:nth-child(3){animation-delay:6s}.ecrans img:nth-child(4){animation-delay:9s}
-@keyframes fondu{0%{opacity:0}6%{opacity:1}25%{opacity:1}31%{opacity:0}100%{opacity:0}}
-@keyframes flotte{50%{transform:translateY(-12px)}}
-.chip{position:absolute;background:#fff;color:var(--texte);border-radius:16px;padding:10px 14px;font-weight:700;font-size:13px;box-shadow:0 14px 30px rgba(0,0,0,.28);display:flex;gap:8px;align-items:center;animation:flotte 5s ease-in-out infinite}
-.chip i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#E6F6EF;color:var(--vert)}
-.chip.c1{left:-4px;top:70px}.chip.c2{right:-6px;top:240px;animation-delay:-1.6s}.chip.c3{left:6px;bottom:50px;animation-delay:-3s}
-.chip.c2 i{background:#FFF3D6;color:#B07A00}.chip.c3 i{background:#FFEDE5;color:var(--orange)}
-.legende{text-align:center;font-size:12px;color:#9AA3BD;margin-top:14px}
-@media (min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr}.hero{padding-top:132px}}
+.lead{font-size:17.5px;color:#D3D9EC;max-width:520px;margin:0 0 24px;animation:monte .8s .7s both}
+.cta-ligne{display:flex;flex-wrap:wrap;gap:12px;animation:monte .8s .9s both}
+.note{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:#C4CCE4;margin:16px 0 0;animation:monte .8s 1s both}
+.note svg{width:22px;height:22px;flex:0 0 22px}
+.visuel{position:relative;max-width:520px;width:100%;margin:50px auto 0}
+.anneau{position:absolute;inset:2% -2% 4% 8%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 50%,rgba(252,122,26,.95) 78%,transparent 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));animation:tourne 9s linear infinite;filter:drop-shadow(0 0 14px rgba(252,122,26,.7))}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.femme{position:relative;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 15%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 15%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 78%,transparent 100%);mask-composite:intersect}
+.couronne{position:absolute;width:22%;left:21%;top:-17%;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);filter:drop-shadow(0 8px 16px rgba(255,198,27,.55));animation:flotte 4.5s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-10px)}}
+.chip{position:absolute;display:flex;align-items:center;gap:9px;background:#fff;color:var(--texte);border-radius:16px;padding:10px 14px;font-weight:800;font-size:13px;box-shadow:0 14px 30px rgba(0,0,0,.3);animation:flotte 5s ease-in-out infinite}
+.chip i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#E3F6EE;color:var(--vert)}
+.chip.c1{left:-2%;top:46%}
+.chip.c2{right:-1%;bottom:6%;animation-delay:-2.2s}
+.chip.c2 i{background:#FFF3D1;color:#B07A00}
+@media (min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr}.hero{padding-top:128px}}
+
+/* ---- Bande de confiance ---- */
+.bande{position:relative;z-index:3;margin-top:-34px}
+.bande .in{display:flex;align-items:center;gap:16px;background:#fff;border-radius:30px;padding:14px 20px;box-shadow:0 16px 44px rgba(18,31,60,.14)}
+.avatars{display:flex;flex:0 0 auto}
+.avatars img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-left:-12px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.avatars img:first-child{margin-left:0}
+.bande .txt{flex:1;font-weight:800;font-size:14px;line-height:1.25}
+.bande .sep{width:1px;align-self:stretch;background:var(--ligne)}
+.bande .garantie{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;line-height:1.25;max-width:180px}
+.bande .garantie svg{width:36px;height:36px;flex:0 0 36px}
+@media (max-width:560px){.bande .in{flex-wrap:wrap;gap:10px}.bande .sep{display:none}.bande .txt{flex-basis:60%}.bande .garantie{max-width:none;flex-basis:100%}}
 
 /* ---- Bandeau défilant ---- */
-.bandeau{background:var(--or);color:var(--nuit);overflow:hidden;white-space:nowrap;font-weight:800}
-.bandeau div{display:inline-block;padding:14px 0;animation:defile 28s linear infinite}
-.bandeau span{margin:0 22px}
+.defile{margin-top:30px;background:linear-gradient(90deg,#FFB62A,var(--or));color:var(--nuit);overflow:hidden;white-space:nowrap;font-weight:900;font-size:14px;letter-spacing:.04em}
+.defile div{display:inline-block;padding:12px 0;animation:defile 30s linear infinite}
+.defile span{margin:0 20px}
 @keyframes defile{to{transform:translateX(-50%)}}
 
 /* ---- Sections ---- */
-.sec{padding:84px 0}
-.sec.nuit{background:var(--nuit);color:#fff}
-.sec h2{font-size:clamp(28px,6vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
-.sec .sous{color:var(--gris);font-size:17px;max-width:600px;margin:0 0 36px}
-.nuit .sous{color:#AEB5CC}
+.sec{padding:60px 0 10px}
+.titre{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 28px;font-size:clamp(23px,5.8vw,36px);line-height:1.15;letter-spacing:-.02em;font-weight:900;text-align:center}
+.titre::before,.titre::after{content:"";flex:1;max-width:92px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--orange))}
+.titre::after{transform:scaleX(-1)}
 .rev{transition:opacity .7s,transform .7s}
 .js .rev{opacity:0;transform:translateY(28px)}
 .js .rev.vu{opacity:1;transform:none}
-.d1{transition-delay:.12s}.d2{transition-delay:.24s}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
 
-.chiffres{display:grid;gap:14px;margin-top:40px}
-.chiffres .c{background:#fff;border-radius:24px;padding:22px;box-shadow:0 14px 40px rgba(21,27,45,.1)}
-.chiffres b{display:block;font-size:46px;line-height:1;letter-spacing:-.03em;color:var(--orange)}
-.chiffres span{color:var(--gris);font-weight:600}
-.chiffres b span{color:inherit;font-weight:inherit}
-@media (min-width:760px){.chiffres{grid-template-columns:repeat(3,1fr)}}
+/* produits */
+.cartes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 22px;margin:0 -20px;scrollbar-width:none}
+.cartes::-webkit-scrollbar{display:none}
+.pc{flex:0 0 46%;max-width:230px;scroll-snap-align:start;background:#fff;border-radius:22px;padding:10px 10px 14px;box-shadow:0 10px 30px rgba(18,31,60,.09);text-align:center;transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(18,31,60,.15)}
+.pc .ph{position:relative;aspect-ratio:1;border-radius:16px;background:linear-gradient(160deg,#F2F4FA,#E4E8F4);display:grid;place-items:center;overflow:hidden;font-size:40px;font-weight:900;color:var(--nuit)}
+.pc .ph img{width:100%;height:100%;object-fit:cover}
+.pc .px{display:inline-block;margin:-16px 0 6px;position:relative;background:var(--orange);color:#fff;border-radius:99px;padding:6px 14px;font-weight:900;font-size:14px;box-shadow:0 6px 14px rgba(252,122,26,.4)}
+.pc .nom{font-weight:700;font-size:13px;color:var(--gris);margin:0 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc .gagne{font-weight:900;color:var(--vert);font-size:15px}
+.pc .env{font-size:12.5px;color:var(--gris);margin:0 0 10px}
+.pc .bt{width:100%;padding:11px 8px;font-size:13px;box-shadow:none}
+.pc .bt svg{width:15px;height:15px}
+.sq{flex:0 0 46%;max-width:230px;height:290px;border-radius:22px;background:linear-gradient(100deg,#ECEFF7 30%,#F8F9FD 50%,#ECEFF7 70%);background-size:200% 100%;animation:brille 1.4s infinite}
+@keyframes brille{to{background-position:-200% 0}}
+@media (min-width:760px){.cartes{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;padding-inline:0;margin:0}.pc,.sq{max-width:none}}
 
-.etapes{display:grid;gap:18px;counter-reset:e}
-.etape{position:relative;background:#fff;border-radius:24px;padding:26px 24px 24px;box-shadow:0 1px 0 var(--ligne)}
-.etape::before{counter-increment:e;content:counter(e);display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:var(--nuit);color:var(--or);font-weight:800;font-size:20px;margin-bottom:14px}
-.etape h3{margin:0 0 6px;font-size:20px}.etape p{margin:0;color:var(--gris)}
-@media (min-width:760px){.etapes{grid-template-columns:repeat(3,1fr)}}
+/* étapes */
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.etape{position:relative;padding:0 4px}
+.etape .ico{position:relative;display:grid;place-items:center;width:70px;height:70px;margin:0 auto 10px;border-radius:22px;background:#fff;box-shadow:0 10px 26px rgba(18,31,60,.1);color:var(--nuit);transition:transform .3s}
+.etape:hover .ico{transform:translateY(-5px) rotate(-3deg)}
+.etape .ico svg{width:38px;height:38px}
+.etape .num{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(252,122,26,.5)}
+.etape h3{margin:0;font-size:14.5px;line-height:1.25}
+.etape p{display:none;margin:6px 0 0;color:var(--gris);font-size:14px}
+.etape:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:14px;font-size:30px;font-weight:900;color:var(--orange);animation:avance 1.6s ease-in-out infinite}
+@keyframes avance{50%{transform:translateX(5px)}}
+@media (min-width:640px){.etape p{display:block}.etape h3{font-size:18px}.etape .ico{width:84px;height:84px}}
 
-/* ---- Simulateur ---- */
-.sim{display:grid;gap:22px;background:var(--nuit2);border-radius:28px;padding:26px}
-.sim label{display:block;font-size:13px;font-weight:700;color:#AEB5CC;margin-bottom:8px}
-.sim output{display:block;font-size:26px;font-weight:800;color:#fff;margin-bottom:6px}
+/* engagements */
+.eng{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+.eng div{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 0 var(--ligne)}
+.eng b{display:block;font-size:14.5px;margin-bottom:3px}
+.eng span{font-size:13px;color:var(--gris)}
+@media (min-width:800px){.eng{grid-template-columns:repeat(4,1fr)}}
+
+/* niveaux */
+.niv{margin-top:54px;background:linear-gradient(135deg,#101B36,#1D2F5E);border-radius:28px;color:#fff;padding:24px 22px;display:grid;gap:22px;align-items:center;box-shadow:0 20px 50px rgba(18,31,60,.25);overflow:hidden;position:relative}
+.niv h3{font-size:clamp(22px,5.5vw,30px);line-height:1.12;margin:0 0 14px;font-weight:900}
+.niv .bt{background:linear-gradient(180deg,#FFD23F,var(--or));color:var(--nuit);box-shadow:none;padding:11px 20px;font-size:14px}
+.barres{display:flex;align-items:flex-end;gap:5px;height:44px;margin:0 0 14px}
+.barres i{flex:0 0 14px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#FFD23F,var(--orange));height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.js .niv.vu .barres i{height:var(--h)}
+.podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:6px;align-items:end;text-align:center}
+.podium .c{border-radius:14px 14px 0 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:8px 2px;color:var(--nuit);font-weight:900;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.js .niv.vu .podium .c{height:var(--h)}
+.podium .c small{font-size:12px;font-weight:900}
+.podium .c b{font-size:21px;line-height:1.1}
+.podium .p2{background:linear-gradient(180deg,#C9D2E6,#8E9AB7);--h:92px}
+.podium .p1{background:linear-gradient(180deg,#FFE27A,var(--or));--h:122px}
+.podium .p3{background:linear-gradient(180deg,#E2A878,#B97A4C);--h:74px}
+.podium .cr{display:block;width:26px;height:26px;margin:0 auto 4px;fill:var(--or)}
+.podium .col{display:flex;flex-direction:column;justify-content:flex-end}
+.badgeniv{text-align:center}
+.badgeniv svg{width:84px;height:92px;margin:0 auto 6px;display:block;filter:drop-shadow(0 8px 16px rgba(255,198,27,.35));animation:flotte 5s ease-in-out infinite}
+.badgeniv b{display:block;font-size:22px}
+.badgeniv span.pl{display:inline-block;margin-top:6px;background:linear-gradient(180deg,#FFD23F,var(--or));color:var(--nuit);border-radius:99px;padding:6px 14px;font-weight:900;font-size:13px}
+.badgeniv small{display:block;margin-top:6px;color:#9FAACB;font-size:11.5px}
+@media (min-width:820px){.niv{grid-template-columns:1fr 1.25fr .8fr;padding:28px 32px}}
+
+/* simulateur */
+.sim{display:grid;gap:22px;background:var(--nuit2);border-radius:28px;padding:26px;color:#fff;box-shadow:0 20px 50px rgba(18,31,60,.2)}
+.sim .intro{color:#B9C2DE;font-size:15px;margin:0}
+.sim label{display:block;font-size:13px;font-weight:700;color:#B9C2DE;margin-bottom:8px}
+.sim output{display:block;font-size:26px;font-weight:900;color:#fff;margin-bottom:6px}
 .sim input[type=range]{width:100%;accent-color:var(--orange);height:32px}
 .taux{display:flex;flex-wrap:wrap;gap:8px}
-.taux button,.sim select{border:0;border-radius:99px;padding:10px 16px;font:inherit;font-weight:700;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.taux button,.sim select{border:0;border-radius:99px;padding:10px 16px;font:inherit;font-weight:800;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
 .taux button[aria-pressed=true]{background:var(--orange)}
 .sim select option{color:var(--texte)}
 .res{background:var(--nuit);border-radius:22px;padding:22px;text-align:center}
-.res small{color:#AEB5CC;font-weight:600}
-.res b{display:block;font-size:clamp(34px,9vw,52px);letter-spacing:-.02em;color:var(--or);line-height:1.15;transition:transform .25s}
+.res small{color:#B9C2DE;font-weight:700}
+.res b{display:block;font-size:clamp(32px,9vw,50px);letter-spacing:-.02em;color:var(--or);line-height:1.15;transition:transform .25s}
 .res b.tic{transform:scale(1.06)}
-.res p{margin:8px 0 0;color:#AEB5CC;font-size:13px}
-@media (min-width:860px){.sim{grid-template-columns:1.2fr .8fr;align-items:center;padding:36px}}
+.res p{margin:8px 0 0;color:#B9C2DE;font-size:13px}
+@media (min-width:860px){.sim{grid-template-columns:1.2fr .8fr;align-items:center;padding:36px}.sim .intro{grid-column:1/-1}}
 
-/* ---- Classement ---- */
-.barres{display:grid;gap:12px;margin-bottom:28px}
-.ligne{display:grid;grid-template-columns:92px 1fr 52px;gap:12px;align-items:center;font-weight:700}
-.ligne .piste{height:16px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
-.ligne .barre{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--or),var(--orange));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.js .barre.vu{width:var(--w)}
-.no-js .barre{width:var(--w)}
-.ligne span:last-child{text-align:right;color:var(--or)}
-.badges{display:flex;flex-wrap:wrap;gap:10px}
-.badges span{background:rgba(255,255,255,.08);border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px}
-.badges i{font-style:normal;color:var(--or);margin-right:6px}
-
-/* ---- Engagements et témoignages ---- */
-.engage{display:grid;gap:14px}
-.eng{background:#fff;border-radius:22px;padding:22px;box-shadow:0 1px 0 var(--ligne)}
-.eng i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#E6F6EF;color:var(--vert);font-weight:800;margin-bottom:12px}
-.eng h3{margin:0 0 6px;font-size:18px}.eng p{margin:0;color:var(--gris)}
-@media (min-width:760px){.engage{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:980px){.engage{grid-template-columns:repeat(4,1fr)}}
+/* avis */
 .avis{display:grid;gap:14px}
-.avis blockquote{margin:0;background:#fff;border-radius:22px;padding:22px;box-shadow:0 1px 0 var(--ligne)}
-.avis blockquote p{margin:0 0 12px}.avis cite{font-style:normal;font-weight:800}.avis small{display:block;color:var(--gris)}
-@media (min-width:760px){.avis{grid-template-columns:repeat(3,1fr)}}
-.contact{margin:22px 0 0}
+.avis blockquote{margin:0;display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 30px rgba(18,31,60,.08)}
+.av{flex:0 0 54px;width:54px;height:54px;border-radius:50%;object-fit:cover;display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;background:linear-gradient(135deg,#8B3DFF,#4D6BFF)}
+.avis p{margin:0 0 8px;font-weight:600}
+.avis cite{display:block;font-style:normal;font-weight:800;font-size:14px}
+.avis small{color:var(--gris)}
+.etoiles{color:var(--or);letter-spacing:2px;font-size:16px}
+@media (min-width:760px){.avis{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.avis{grid-template-columns:repeat(3,1fr)}}
 
-/* ---- FAQ ---- */
-.faq details{background:#fff;border-radius:20px;margin-bottom:12px;padding:0 22px;box-shadow:0 1px 0 var(--ligne)}
-.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;display:flex;justify-content:space-between;gap:14px;align-items:center}
+/* faq */
+.faq details{background:#fff;border-radius:18px;margin-bottom:10px;padding:0 20px;box-shadow:0 1px 0 var(--ligne)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:800;display:flex;justify-content:space-between;gap:14px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--orange);transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq .rep{padding:0 0 20px;color:var(--gris);animation:monte .35s both}
+.faq summary::after{content:"";flex:0 0 12px;width:12px;height:12px;border-right:3px solid var(--nuit);border-bottom:3px solid var(--nuit);transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.faq .rep{padding:0 0 18px;color:var(--gris);animation:monte .35s both}
 
-/* ---- Final ---- */
-.final{background:var(--nuit);color:#fff;text-align:center;padding:90px 0;position:relative;overflow:hidden}
-.final h2{font-size:clamp(30px,7vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
-.final p{color:#AEB5CC;max-width:480px;margin:0 auto 26px}
-footer{background:#0F1424;color:#9AA3BD;font-size:13px;padding:28px 0 calc(28px + env(safe-area-inset-bottom));text-align:center}
-footer p{margin:6px auto;max-width:640px}
+/* appel final */
+.cta{position:relative;margin-top:64px;background:linear-gradient(135deg,#FF8E2B,#F4690C);color:#fff;text-align:center;padding:62px 0 54px;overflow:hidden}
+.cta::before{content:"";position:absolute;left:-5%;right:-5%;top:-2px;height:40px;background:var(--fond);border-radius:0 0 50% 50%/0 0 100% 100%}
+.cta .filigrane{position:absolute;left:-30px;bottom:-24px;width:170px;fill:rgba(255,255,255,.14);transform:rotate(-12deg)}
+.cta h2{position:relative;font-size:clamp(26px,6.4vw,42px);line-height:1.12;letter-spacing:-.02em;margin:0 0 22px;font-weight:900}
+.cta .reseaux{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.cta .reseaux a{display:inline-flex;padding:10px 18px;border-radius:99px;font-weight:800;font-size:14px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.r-wa{background:#25D366}.r-tt{background:#0B0B0F}.r-fb{background:#1877F2}.r-yt{background:#E02424}
+footer{background:var(--nuit);color:#AEB7D2;font-size:13px;padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
+footer .ligne{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;text-align:center}
+footer .logo{font-size:15px}
+footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8791B0}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rev{opacity:1;transform:none}
-  .js .barre{width:var(--w)}
-  .bandeau div{white-space:normal}
+  .js .niv .barres i{height:var(--h)}
+  .js .niv .podium .c{height:var(--h)}
+  .defile div{white-space:normal}
 }
 </style>
 </head>
@@ -166,68 +236,105 @@ footer p{margin:6px auto;max-width:640px}
 
 <header class="top" id="haut">
   <div class="wrap">
-    <a class="logo" href="#haut" aria-label="Le Roi du Marché, retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>LE ROI DU MARCHÉ</a>
-    <nav aria-label="Sections"><a href="#comment">Comment ça marche</a><a href="#gains">Tes gains</a><a href="#classement">Classement</a><a href="#faq">Questions</a></nav>
-    <div class="acts"><a class="bt petit fantome" href="app.html#/connexion" data-compte>Connexion</a><a class="bt petit" href="app.html#/inscription" data-compte>Commencer</a></div>
+    <a class="logo" href="#haut" aria-label="Le Roi du Marché, retour en haut" id="logo-haut">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gcr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#F0A500"/></linearGradient></defs><path fill="url(#gcr)" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/><rect x="5" y="20" width="14" height="2" rx="1" fill="url(#gcr)"/></svg>
+      <span><small>LE ROI</small><small>DU <b>MARCHÉ</b></small></span>
+    </a>
+    <nav aria-label="Sections"><a href="#produits">Produits</a><a href="#comment">Comment ça marche</a><a href="#gains">Tes gains</a><a href="#faq">Questions</a></nav>
+    <div class="acts">
+      <a class="bt petit fantome" href="app.html#/connexion" data-connexion>Connexion</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
   </div>
 </header>
+<div class="menu" id="menu" hidden>
+  <a href="#produits">Produits</a><a href="#comment">Comment ça marche</a><a href="#gains">Tes gains</a><a href="#faq">Questions</a>
+  <a href="app.html#/connexion" data-connexion>Connexion</a><a class="or" href="app.html#/inscription" data-compte>Devenir vendeur</a>
+</div>
 
 <main>
 <section class="hero">
   <div class="orb a"></div><div class="orb b"></div>
   <div class="wrap">
     <div>
-      <p class="badge">Nigeria · Côte d’Ivoire · Sénégal · Cameroun · Mali</p>
-      <h1><span class="m" style="--i:0">Partage.</span> <span class="m" style="--i:1">Vends.</span><br><span class="grad"><span class="m" style="--i:2">Gagne</span> <span class="m" style="--i:3">à</span> <span class="m" style="--i:4">chaque</span> <span class="m" style="--i:5">livraison.</span></span></h1>
-      <p class="lead">Choisis des produits, partage ton lien personnel sur WhatsApp, Facebook ou TikTok, et touche une commission sur chaque vente livrée.</p>
-      <div class="cta"><a class="bt pulse" href="app.html#/inscription" data-compte>Commencer gratuitement</a><a class="bt fantome" href="#comment">Voir comment ça marche</a></div>
-      <p class="note">Sans stock à acheter. Paiement par Wave, Orange Money, MTN Money ou virement.</p>
+      <p class="tag" data-k="hero_tag">TA BOUTIQUE. TON RÉSEAU. TES GAINS.</p>
+      <h1 aria-label="Vends en ligne. Gagne à chaque livraison."><span id="t1" data-k="hero_titre1">Vends en ligne.</span><br><span id="t2" class="or2" data-k="hero_titre2">Gagne à chaque livraison.</span></h1>
+      <p class="lead" data-k="hero_texte">Partage des produits avec ton lien personnel. Nous gérons la boutique et la livraison.</p>
+      <div class="cta-ligne"><a class="bt pulse" href="app.html#/inscription" data-compte><span data-k="hero_bouton">Devenir vendeur</span> <span aria-hidden="true">→</span></a></div>
+      <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1FB47B" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-k="hero_note">Inscription gratuite • Paiement à la livraison</span></p>
     </div>
-    <div>
-      <div class="scene">
-        <div class="tel"><div class="ecrans">
-          <img src="img/accueil.webp" alt="Écran d’accueil de l’application avec le portefeuille et le taux de commission" width="390" height="844">
-          <img src="img/boutique.webp" alt="Écran boutique avec les produits et le gain pour chaque vente" width="390" height="844" loading="lazy">
-          <img src="img/top.webp" alt="Écran du classement hebdomadaire des vendeurs" width="390" height="844" loading="lazy">
-          <img src="img/gains.webp" alt="Écran des gains et de la demande de paiement" width="390" height="844" loading="lazy">
-        </div></div>
-        <div class="chip c1"><i>✓</i>Commande livrée</div>
-        <div class="chip c2"><i>★</i>Top 1 : 23 %</div>
-        <div class="chip c3"><i>₊</i>Commission créditée</div>
-      </div>
-      <p class="legende">Aperçu de l’application, avec des données fictives.</p>
+    <div class="visuel">
+      <div class="anneau"></div>
+      <img class="femme" id="img-hero" src="img/hero.webp" width="440" height="287" alt="Une vendeuse souriante regarde son téléphone, avec l’application Le Roi du Marché">
+      <img class="couronne" src="img/couronne.webp" width="107" height="86" alt="" aria-hidden="true">
+      <div class="chip c1"><i>✓</i>Commande livrée</div>
+      <div class="chip c2"><i>★</i>Commission créditée</div>
     </div>
   </div>
 </section>
 
-<div class="bandeau" aria-hidden="true"><div>
+<div class="wrap bande rev">
+  <div class="in">
+    <div class="avatars" id="avatars" hidden></div>
+    <div class="txt" data-k="bande_texte">Rejoins une nouvelle génération de vendeurs</div>
+    <div class="sep"></div>
+    <div class="garantie"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFC61B" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path fill="none" stroke="#121F3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-k="bande_badge">Gains suivis en temps réel</span></div>
+  </div>
+</div>
+
+<div class="defile" aria-hidden="true"><div>
   <span>WAVE</span><span>★</span><span>ORANGE MONEY</span><span>★</span><span>MTN MONEY</span><span>★</span><span>VIREMENT</span><span>★</span><span>PAIEMENT À LA LIVRAISON POUR TES CLIENTS</span><span>★</span>
   <span>WAVE</span><span>★</span><span>ORANGE MONEY</span><span>★</span><span>MTN MONEY</span><span>★</span><span>VIREMENT</span><span>★</span><span>PAIEMENT À LA LIVRAISON POUR TES CLIENTS</span><span>★</span>
 </div></div>
 
-<div class="wrap chiffres">
-  <div class="c rev"><b><span data-to="10">0</span> %</b><span>de commission dès ton inscription</span></div>
-  <div class="c rev d1"><b><span data-to="23">0</span> %</b><span>pour le n°1 du classement de la semaine</span></div>
-  <div class="c rev d2"><b><span data-to="0">0</span></b><span>stock à acheter, tu partages seulement</span></div>
-</div>
+<section class="sec" id="produits">
+  <div class="wrap">
+    <h2 class="titre rev" data-k="produits_titre">Des produits prêts à vendre</h2>
+    <div class="cartes" id="cartes"><div class="sq"></div><div class="sq"></div><div class="sq"></div></div>
+  </div>
+</section>
 
 <section class="sec" id="comment">
   <div class="wrap">
-    <h2 class="rev">Comment ça marche</h2>
-    <p class="sous rev">Trois étapes, depuis ton téléphone.</p>
+    <h2 class="titre rev" data-k="etapes_titre">Comment ça marche ?</h2>
     <div class="etapes">
-      <div class="etape rev"><h3>Crée ton compte</h3><p>Inscris-toi avec ton numéro et un code PIN, puis choisis comment être payé : Wave, Orange Money, MTN Money ou virement.</p></div>
-      <div class="etape rev d1"><h3>Partage un produit</h3><p>Choisis dans la boutique, copie le texte de vente avec ton lien personnel et publie-le où sont tes clients.</p></div>
-      <div class="etape rev d2"><h3>Touche ta commission</h3><p>Le client commande et paie à la livraison. Une fois la commande livrée, ta commission est créditée, puis tu demandes ton paiement.</p></div>
+      <div class="etape rev"><div class="ico"><span class="num">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div><h3 data-k="etape1_titre">Choisis un produit</h3><p data-k="etape1_texte">Parcours la boutique et choisis ce qui plaît à ton réseau.</p></div>
+      <div class="etape rev d1"><div class="ico"><span class="num">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg></div><h3 data-k="etape2_titre">Partage ton lien</h3><p data-k="etape2_texte">Copie le texte de vente avec ton lien personnel et publie-le.</p></div>
+      <div class="etape rev d2"><div class="ico"><span class="num">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a2 2 0 0 0 2 4M16 6h3a2 2 0 0 1-2 4M12 13v4M9 20h6M10 17h4"/></svg></div><h3 data-k="etape3_titre">Gagne après livraison</h3><p data-k="etape3_texte">Quand la commande est livrée, ta commission est créditée.</p></div>
+    </div>
+    <div class="eng">
+      <div class="rev"><b>Inscription gratuite</b><span>Aucun stock à acheter.</span></div>
+      <div class="rev d1"><b>Gain affiché d’avance</b><span>Tu vois ta commission avant de partager.</span></div>
+      <div class="rev d2"><b>Suivi en temps réel</b><span>Commandes et commissions dans ton espace.</span></div>
+      <div class="rev d3"><b>Règles claires</b><span>Commande refusée : pas de commission.</span></div>
     </div>
   </div>
 </section>
 
-<section class="sec nuit" id="gains">
+<div class="wrap">
+  <div class="niv rev" id="niv">
+    <div>
+      <h3 data-k="niveaux_titre">Chaque vente te fait progresser</h3>
+      <div class="barres" aria-hidden="true"><i style="--h:14px"></i><i style="--h:22px"></i><i style="--h:30px"></i><i style="--h:44px"></i></div>
+      <a class="bt" href="app.html#/inscription" data-compte data-k="niveaux_bouton">Deviens un top vendeur !</a>
+    </div>
+    <div class="podium" aria-label="Taux de commission selon le classement de la semaine">
+      <div class="col"><div class="c p2"><small>2e</small><b><span data-to="18">0</span> %</b></div></div>
+      <div class="col"><svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg><div class="c p1"><small>1er</small><b><span data-to="23">0</span> %</b></div></div>
+      <div class="col"><div class="c p3"><small>3e</small><b><span data-to="14">0</span> %</b></div></div>
+    </div>
+    <div class="badgeniv">
+      <svg viewBox="0 0 84 92" aria-hidden="true"><defs><linearGradient id="gsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#E89B00"/></linearGradient></defs><path d="M42 3 6 16v28c0 23 15 39 36 45 21-6 36-22 36-45V16z" fill="url(#gsh)"/><path d="M42 14 14 24v20c0 17 11 29 28 34 17-5 28-17 28-34V24z" fill="#1D2F5E"/><path fill="#FFD23F" d="m42 28 5 11 12 1.4-9 8 2.7 12L42 54l-10.7 6.4 2.7-12-9-8L37 39z"/></svg>
+      <b>Niveau 4</b><span class="pl">Vendeur confirmé !</span><small>Exemple de progression</small>
+    </div>
+  </div>
+</div>
+
+<section class="sec" id="gains">
   <div class="wrap">
-    <h2 class="rev">Calcule ton gain</h2>
-    <p class="sous rev">Un exemple de calcul pour te faire une idée. Sur chaque produit, l’application affiche ton gain exact.</p>
+    <h2 class="titre rev" data-k="simu_titre">Calcule ton gain</h2>
     <div class="sim rev">
+      <p class="intro">Un exemple de calcul pour te faire une idée. Sur chaque produit, l’application affiche ton gain exact.</p>
       <div>
         <label for="s-prix">Prix du produit</label>
         <output id="o-prix" for="s-prix"></output>
@@ -255,92 +362,152 @@ footer p{margin:6px auto;max-width:640px}
   </div>
 </section>
 
-<section class="sec nuit" id="classement" style="padding-top:0">
+<section class="sec" id="avis" hidden>
   <div class="wrap">
-    <h2 class="rev">Chaque lundi, le classement change ton taux</h2>
-    <p class="sous rev">Plus tu livres de ventes dans la semaine, plus ton taux monte la semaine suivante.</p>
-    <div class="barres rev">
-      <div class="ligne"><span>N°1</span><span class="piste"><i class="barre" style="--w:100%"></i></span><span>23 %</span></div>
-      <div class="ligne"><span>N°2</span><span class="piste"><i class="barre" style="--w:78%"></i></span><span>18 %</span></div>
-      <div class="ligne"><span>N°3</span><span class="piste"><i class="barre" style="--w:61%"></i></span><span>14 %</span></div>
-      <div class="ligne"><span>N°4 à 10</span><span class="piste"><i class="barre" style="--w:52%"></i></span><span>12 %</span></div>
-      <div class="ligne"><span>Les autres</span><span class="piste"><i class="barre" style="--w:43%"></i></span><span>10 %</span></div>
-    </div>
-    <div class="badges rev" aria-label="Badges à débloquer">
-      <span><i>✦</i>Premier pas</span><span><i>⚡</i>Rapide</span><span><i>◆</i>Régulier</span><span><i>♛</i>Influenceur</span><span><i>★</i>Champion</span><span><i>●</i>Ambassadeur</span>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="engagements">
-  <div class="wrap">
-    <h2 class="rev">Nos engagements</h2>
-    <p class="sous rev">Le service vient d’ouvrir. Voici ce que tu peux vérifier dès ton inscription.</p>
-    <div class="engage">
-      <div class="eng rev"><i>1</i><h3>Inscription gratuite</h3><p>Créer un compte ne coûte rien et tu n’achètes aucun stock.</p></div>
-      <div class="eng rev d1"><i>2</i><h3>Ton gain affiché d’avance</h3><p>Chaque produit montre ton pourcentage et ton gain avant que tu le partages.</p></div>
-      <div class="eng rev d2"><i>3</i><h3>Suivi en temps réel</h3><p>Tu vois chaque commande : en attente, livrée ou refusée, avec sa commission.</p></div>
-      <div class="eng rev d2"><i>4</i><h3>Règles claires</h3><p>Commande livrée : commission. Commande refusée : pas de commission. Paiement par mobile money ou virement.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="avis" hidden style="padding-top:0">
-  <div class="wrap">
-    <h2 class="rev">Ils vendent avec nous</h2>
-    <div class="avis"></div>
+    <h2 class="titre rev" data-k="avis_titre">Ils en parlent mieux que nous</h2>
+    <div class="avis" id="avis-liste"></div>
   </div>
 </section>
 
 <section class="sec faq" id="faq">
-  <div class="wrap" style="max-width:760px">
-    <h2 class="rev">Questions fréquentes</h2>
-    <p class="sous rev">Tout ce qu’il faut savoir avant de commencer.</p>
-    <details class="rev"><summary>Dois-je acheter du stock ou investir ?</summary><div class="rep">Non. Tu ne stockes rien : tu partages les produits avec ton lien, et la commande est ensuite livrée au client.</div></details>
-    <details class="rev"><summary>Comment suis-je payé ?</summary><div class="rep">Tu touches un pourcentage sur chaque commande livrée. Quelques jours après la livraison, ta commission devient payable. Tu demandes alors ton paiement par Wave, Orange Money, MTN Money ou virement.</div></details>
-    <details class="rev"><summary>Et si le client refuse la commande ?</summary><div class="rep">Dans ce cas, aucune commission n’est versée pour cette commande. Seules les commandes livrées comptent.</div></details>
-    <details class="rev"><summary>Combien puis-je gagner ?</summary><div class="rep">Le pourcentage est affiché sur chaque produit : 10 % de base, et jusqu’à 23 % pour le n°1 de la semaine. Les gains ne sont pas garantis : ils dépendent du nombre de ventes livrées que tu génères.</div></details>
-    <details class="rev"><summary>Comment fonctionne le classement ?</summary><div class="rep">Chaque lundi, les vendeurs sont classés selon leurs ventes livrées de la semaine passée. Le taux gagné s’applique à tes nouvelles commandes de la semaine suivante.</div></details>
-    <details class="rev"><summary>Dans quels pays puis-je m’inscrire ?</summary><div class="rep">L’inscription est ouverte au Nigeria, en Côte d’Ivoire, au Sénégal, au Cameroun et au Mali.</div></details>
+  <div class="wrap" style="max-width:780px">
+    <h2 class="titre rev" data-k="faq_titre">Questions fréquentes</h2>
+    <div id="faq-liste">
+      <details class="rev"><summary>Quand suis-je payé ?</summary><div class="rep">Quelques jours après la livraison, ta commission devient payable. Tu demandes alors ton paiement depuis ton espace.</div></details>
+      <details class="rev"><summary>Comment partager mes produits ?</summary><div class="rep">Dans la boutique, ouvre un produit et touche « Copier le texte et partager ». Ton lien personnel est déjà inclus : colle-le sur WhatsApp, Facebook ou TikTok.</div></details>
+      <details class="rev"><summary>Quels moyens de paiement ?</summary><div class="rep">Tu es payé par Wave, Orange Money, MTN Money ou virement, selon ce que tu choisis à l’inscription.</div></details>
+      <details class="rev"><summary>Dois-je acheter du stock ou investir ?</summary><div class="rep">Non. Tu ne stockes rien : tu partages les produits avec ton lien, et la commande est ensuite livrée au client.</div></details>
+      <details class="rev"><summary>Et si le client refuse la commande ?</summary><div class="rep">Aucune commission n’est versée pour cette commande. Seules les commandes livrées comptent.</div></details>
+      <details class="rev"><summary>Combien puis-je gagner ?</summary><div class="rep">Le pourcentage est affiché sur chaque produit : 10 % de base, et jusqu’à 23 % pour le n°1 de la semaine. Les gains ne sont pas garantis : ils dépendent du nombre de ventes livrées que tu génères.</div></details>
+      <details class="rev"><summary>Dans quels pays puis-je m’inscrire ?</summary><div class="rep">L’inscription est ouverte au Nigeria, en Côte d’Ivoire, au Sénégal, au Cameroun et au Mali.</div></details>
+    </div>
   </div>
 </section>
 
-<section class="final">
-  <div class="orb a" style="opacity:.3"></div>
-  <div class="wrap" style="position:relative">
-    <h2 class="rev">Prêt à devenir le Roi du Marché ?</h2>
-    <p class="rev d1">Crée ton compte en une minute et partage ton premier produit aujourd’hui.</p>
-    <a class="bt pulse rev d2" href="app.html#/inscription" data-compte>Commencer gratuitement</a>
-    <p class="contact" id="contact" hidden><a class="bt fantome" href="#" rel="noopener">Une question ? Écris-nous sur WhatsApp</a></p>
+<section class="cta">
+  <svg class="filigrane" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>
+  <div class="wrap">
+    <h2 class="rev" data-k="cta_titre">Prêt à lancer ta boutique ?</h2>
+    <a class="bt blanc pulse rev d1" href="app.html#/inscription" data-compte><span data-k="cta_bouton">Créer mon compte</span> <span aria-hidden="true">→</span></a>
+    <div class="reseaux" id="reseaux" hidden>
+      <a class="r-wa" id="r-wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
+      <a class="r-tt" id="r-tt" href="#" target="_blank" rel="noopener" hidden>TikTok</a>
+      <a class="r-fb" id="r-fb" href="#" target="_blank" rel="noopener" hidden>Facebook</a>
+      <a class="r-yt" id="r-yt" href="#" target="_blank" rel="noopener" hidden>YouTube</a>
+    </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">
-  <p>© 2026 Le Roi du Marché. Tous droits réservés.</p>
-  <p>Les gains dépendent des ventes livrées et ne sont pas garantis. Les montants affichés sur cette page sont des exemples.</p>
-</div></footer>
+<footer>
+  <div class="wrap">
+    <div class="ligne">
+      <a class="logo" href="#haut" id="logo-bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFC61B" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg><span><small>LE ROI</small><small>DU <b>MARCHÉ</b></small></span></a>
+      <span data-k="footer_slogan">Vends. Progresse. Gagne.</span>
+      <span data-k="footer_phrase">Ensemble, construisons un commerce gagnant en Afrique !</span>
+    </div>
+    <p class="legal">© 2026 Le Roi du Marché. Les gains dépendent des ventes livrées et ne sont pas garantis. Les montants et niveaux affichés sur cette page sont des exemples.</p>
+  </div>
+</footer>
 
 <script>
+/* ==== RÉGLAGE : l’URL de ton Web App GAS (celle qui finit par /exec) ==== */
+const API_URL = "https://script.google.com/macros/s/AKfycbwLMf6KPL6bcYxU-kjyvMwYV4kxPGKULiXHYCA47ScDGTdvRHPzkyz6ygmRWzkYH-TR/exec";
+
 document.documentElement.classList.add("js");
-
-/* En-tête qui se fond après le défilement */
-const haut = document.getElementById("haut");
-const surDefilement = () => haut.classList.toggle("fixe", window.scrollY > 24);
-window.addEventListener("scroll", surDefilement, { passive: true });
-surDefilement();
-
-/* Visiteur déjà connecté : les boutons ouvrent son espace */
-try {
-  if (localStorage.getItem("token") && localStorage.getItem("profil")) {
-    document.querySelectorAll("[data-compte]").forEach(a => { a.setAttribute("href", "app.html#/accueil"); });
-    document.querySelectorAll('.top .bt.fantome').forEach(a => { a.hidden = true; });
-    document.querySelectorAll("[data-compte]").forEach(a => { if (/Commencer/.test(a.textContent)) a.textContent = "Mon espace"; });
-  }
-} catch (e) { /* stockage indisponible */ }
-
-/* Apparition au défilement + compteurs */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fr = n => Math.round(Number(n) || 0).toLocaleString("fr-FR");
 const reduit = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let connecte = false;
+try { connecte = !!(localStorage.getItem("token") && localStorage.getItem("profil")); } catch (e) { connecte = false; }
+
+/* ---------- Appel au serveur (JSONP, comme Great House) ---------- */
+function appel(action, p) {
+  return new Promise((resolve, reject) => {
+    const cb = "rm_" + Date.now().toString(36) + Math.floor(Math.random() * 1e6);
+    const s = document.createElement("script");
+    let fini = false;
+    const fin = () => { fini = true; clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { if (!fini) { fin(); reject(new Error("délai dépassé")); } }, 15000);
+    window[cb] = j => { if (fini) return; fin(); (j && j.ok) ? resolve(j.data) : reject(new Error(j && j.erreur || "erreur")); };
+    s.onerror = () => { if (!fini) { fin(); reject(new Error("réseau")); } };
+    s.src = API_URL + "?callback=" + cb + "&action=" + encodeURIComponent(action) + "&p=" + encodeURIComponent(JSON.stringify(p || {}));
+    document.head.appendChild(s);
+  });
+}
+
+/* ---------- Titre animé mot par mot ---------- */
+function motsAnimes(el, depart) {
+  const texte = el.textContent.trim();
+  el.innerHTML = texte.split(/\s+/).map((m, i) => '<span class="m" style="--i:' + (depart + i) + '">' + esc(m) + "</span>").join(" ");
+}
+function titre() {
+  const n1 = $("t1").textContent.trim().split(/\s+/).length;
+  motsAnimes($("t1"), 0);
+  motsAnimes($("t2"), n1);
+}
+
+/* ---------- Contenu venu de l'admin ---------- */
+const FAQ_PAR_DEFAUT = $("faq-liste").innerHTML;
+let DEVISE = "FCFA";
+function appliquer(c) {
+  const t = c.textes || {};
+  const avant = $("t1").textContent + "|" + $("t2").textContent;
+  document.querySelectorAll("[data-k]").forEach(el => {
+    if (el.id === "t1" || el.id === "t2") return;
+    const v = t[el.dataset.k];
+    if (v && el.textContent.trim() !== v) el.textContent = v;
+  });
+  if (t.hero_titre1) $("t1").textContent = t.hero_titre1;
+  if (t.hero_titre2) $("t2").textContent = t.hero_titre2;
+  if ($("t1").textContent + "|" + $("t2").textContent !== avant) titre();
+
+  const hero = $("img-hero");
+  if (t.hero_image) { hero.onerror = () => { hero.onerror = null; hero.src = "img/hero.webp"; }; hero.src = t.hero_image; }
+  [$("logo-haut"), $("logo-bas")].forEach(a => {
+    if (t.logo_image) a.innerHTML = '<img class="logo-img" src="' + esc(t.logo_image) + '" alt="Le Roi du Marché">';
+  });
+
+  DEVISE = t.devise === "₦" ? "₦" : "FCFA";
+  $("s-dev").value = DEVISE; calcul();
+  produits(c.produits || []);
+
+  const liste = c.temoignages || [];
+  const av = liste.filter(x => x.photo).slice(0, 4);
+  $("avatars").innerHTML = av.map(x => '<img src="' + esc(x.photo) + '" alt="" loading="lazy">').join("");
+  $("avatars").hidden = !av.length;
+  $("avis").hidden = !liste.length;
+  $("avis-liste").innerHTML = liste.map((x, i) =>
+    '<blockquote class="rev d' + (i % 3) + '">' + (x.photo ? '<img class="av" src="' + esc(x.photo) + '" alt="" loading="lazy">' : '<span class="av" aria-hidden="true">' + esc((x.nom || "?")[0].toUpperCase()) + "</span>") +
+    "<div><p>« " + esc(x.texte) + ' »</p><div class="etoiles" aria-label="' + (x.note || 5) + ' étoiles sur 5">' + "★".repeat(x.note || 5) + "☆".repeat(5 - (x.note || 5)) + "</div><cite>" + esc(x.nom) + "</cite>" + (x.ville ? "<small>" + esc(x.ville) + "</small>" : "") + "</div></blockquote>").join("");
+  $("avis-liste").querySelectorAll(".rev").forEach(el => obs.observe(el));
+
+  if (c.faq && c.faq.length) {
+    $("faq-liste").innerHTML = c.faq.map(f => '<details class="rev"><summary>' + esc(f.q) + '</summary><div class="rep">' + esc(f.r) + "</div></details>").join("");
+  } else { $("faq-liste").innerHTML = FAQ_PAR_DEFAUT; }
+  $("faq-liste").querySelectorAll(".rev").forEach(el => obs.observe(el));
+
+  const wa = String(t.lien_whatsapp || "").replace(/\D/g, "");
+  const liens = [["r-wa", wa ? "https://wa.me/" + wa : ""], ["r-tt", t.lien_tiktok], ["r-fb", t.lien_facebook], ["r-yt", t.lien_youtube]];
+  liens.forEach(([id, url]) => { const a = $(id); if (url && /^https:\/\//i.test(url)) { a.href = url; a.hidden = false; } else a.hidden = true; });
+  $("reseaux").hidden = !liens.some(([, url]) => url && /^https:\/\//i.test(url));
+}
+
+function produits(liste) {
+  const zone = $("cartes");
+  if (!liste.length) { $("produits").hidden = true; return; }
+  $("produits").hidden = false;
+  const fmt = v => DEVISE === "₦" ? "₦ " + fr(v) : fr(v) + " FCFA";
+  const bouton = (document.querySelector('[data-k="produits_bouton"]') || {}).textContent || "Partager mon lien";
+  zone.innerHTML = liste.map((p, i) =>
+    '<div class="pc rev d' + (i % 3) + '"><div class="ph">' + (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.nom) + '" loading="lazy">' : esc((p.nom || "?")[0])) + "</div>" +
+    '<span class="px">' + fmt(p.prix) + '</span><p class="nom">' + esc(p.nom) + '</p><div class="gagne">Tu gagnes ' + Math.round(p.taux * 100) + ' %</div><p class="env">≈ ' + fmt(p.gain) + "</p>" +
+    '<a class="bt" href="app.html#/' + (connecte ? "produit/" + encodeURIComponent(p.id) : "inscription") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg>' + esc(bouton) + "</a></div>").join("");
+  zone.querySelectorAll(".rev").forEach(el => obs.observe(el));
+}
+
+/* ---------- Apparition au défilement + compteurs ---------- */
 function compter(el) {
   const to = Number(el.dataset.to);
   if (reduit) { el.textContent = to; return; }
@@ -356,35 +523,33 @@ const obs = new IntersectionObserver(entrees => {
     if (!e.isIntersecting) return;
     e.target.classList.add("vu");
     e.target.querySelectorAll("[data-to]").forEach(compter);
-    e.target.querySelectorAll(".barre").forEach(b => b.classList.add("vu"));
     obs.unobserve(e.target);
   });
-}, { threshold: 0.18 });
+}, { threshold: 0.15 });
 document.querySelectorAll(".rev").forEach(el => obs.observe(el));
 
-/* Témoignages : à remplir UNIQUEMENT avec de vrais avis de vrais vendeurs, avec leur accord.
-   Format : { nom: "Prénom N.", ville: "Abidjan", texte: "Ce que la personne a vraiment dit." } */
-const TEMOIGNAGES = [];
-const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-if (TEMOIGNAGES.length) {
-  const bloc = document.getElementById("avis");
-  bloc.querySelector(".avis").innerHTML = TEMOIGNAGES.map(t => '<blockquote class="rev"><p>« ' + esc(t.texte) + ' »</p><cite>' + esc(t.nom) + "</cite><small>" + esc(t.ville) + "</small></blockquote>").join("");
-  bloc.hidden = false;
-  bloc.querySelectorAll(".rev").forEach(el => obs.observe(el));
+/* ---------- En-tête, menu, boutons d'inscription ---------- */
+const haut = $("haut");
+const surDefilement = () => haut.classList.toggle("fixe", window.scrollY > 24);
+window.addEventListener("scroll", surDefilement, { passive: true });
+surDefilement();
+const menu = $("menu"), burger = $("burger");
+function menuOuvert(o) {
+  menu.hidden = !o;
+  burger.setAttribute("aria-expanded", String(o));
+  burger.setAttribute("aria-label", o ? "Fermer le menu" : "Ouvrir le menu");
+  document.body.style.overflow = o ? "hidden" : "";
+}
+burger.addEventListener("click", () => menuOuvert(menu.hidden));
+menu.addEventListener("click", e => { if (e.target.closest("a")) menuOuvert(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) menuOuvert(false); });
+if (connecte) {
+  document.querySelectorAll("[data-compte]").forEach(a => { a.setAttribute("href", "app.html#/accueil"); });
+  document.querySelectorAll("[data-connexion]").forEach(a => { a.setAttribute("href", "app.html#/accueil"); a.textContent = "Mon espace"; });
 }
 
-/* Numéro WhatsApp d'assistance (chiffres seulement, avec l'indicatif pays, ex. "2348012345678"). Vide = bouton caché. */
-const WHATSAPP = "";
-if (/^\d{8,15}$/.test(WHATSAPP)) {
-  const contact = document.getElementById("contact");
-  contact.querySelector("a").href = "https://wa.me/" + WHATSAPP;
-  contact.hidden = false;
-}
-
-/* Simulateur de gain */
+/* ---------- Simulateur de gain ---------- */
 let taux = 10;
-const $ = id => document.getElementById(id);
-const fr = n => Math.round(n).toLocaleString("fr-FR");
 function calcul() {
   const prix = Number($("s-prix").value), nb = Number($("s-nb").value), dev = $("s-dev").value;
   const fmt = v => dev === "₦" ? "₦ " + fr(v) : fr(v) + " FCFA";
@@ -404,6 +569,16 @@ document.querySelectorAll(".taux button").forEach(b => b.addEventListener("click
   calcul();
 }));
 calcul();
+
+/* ---------- Démarrage : cache local d'abord, puis contenu à jour ---------- */
+titre();
+let cacheTxt = null;
+try { cacheTxt = localStorage.getItem("rm_contenu"); } catch (e) { cacheTxt = null; }
+if (cacheTxt) { try { appliquer(JSON.parse(cacheTxt)); } catch (e) { cacheTxt = null; } }
+appel("contenu").then(c => {
+  const txt = JSON.stringify(c);
+  if (txt !== cacheTxt) { appliquer(c); try { localStorage.setItem("rm_contenu", txt); } catch (e) { /* stockage indisponible */ } }
+}).catch(() => { if (!cacheTxt) $("produits").hidden = true; });
 </script>
 </body>
 </html>
