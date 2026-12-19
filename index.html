@@ -276,8 +276,8 @@ footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8791B0
     </div>
     <div class="visuel">
       <div class="anneau"></div>
-      <img class="femme" id="img-hero" src="img/hero.webp" width="440" height="287" alt="Une vendeuse souriante regarde son téléphone, avec l’application Le Roi du Marché">
-      <img class="couronne" src="img/couronne.webp" width="107" height="86" alt="" aria-hidden="true">
+      <img class="femme" id="img-hero" src="hero.webp" width="440" height="287" alt="Une vendeuse souriante regarde son téléphone, avec l’application Le Roi du Marché">
+      <img class="couronne" src="couronne.webp" width="107" height="86" alt="" aria-hidden="true">
       <div class="chip c1"><i>✓</i>Commande livrée</div>
       <div class="chip c2"><i>★</i>Commission créditée</div>
     </div>
@@ -475,7 +475,7 @@ function appliquer(c) {
   if ($("t1").textContent + "|" + $("t2").textContent !== avant) titre();
 
   const hero = $("img-hero");
-  if (t.hero_image) { hero.onerror = () => { hero.onerror = null; hero.src = "img/hero.webp"; }; hero.src = t.hero_image; }
+  if (t.hero_image) { hero.onerror = () => { hero.onerror = null; hero.src = "hero.webp"; }; hero.src = t.hero_image; }
   [$("logo-haut"), $("logo-bas")].forEach(a => {
     if (t.logo_image) a.innerHTML = '<img class="logo-img" src="' + esc(t.logo_image) + '" alt="Le Roi du Marché">';
   });
