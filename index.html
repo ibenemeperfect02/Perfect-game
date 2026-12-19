@@ -74,12 +74,13 @@ h1 .or2 .m{color:var(--or);text-shadow:0 4px 22px rgba(255,198,27,.35)}
 .visuel{position:relative;max-width:520px;width:100%;margin:50px auto 0}
 .anneau{position:absolute;inset:2% -2% 4% 8%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 50%,rgba(252,122,26,.95) 78%,transparent 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));animation:tourne 9s linear infinite;filter:drop-shadow(0 0 14px rgba(252,122,26,.7))}
 @keyframes tourne{to{transform:rotate(360deg)}}
+.femme,.couronne{font-size:0;color:transparent}
 .femme{position:relative;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 15%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 15%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 12%,#000 78%,transparent 100%);mask-composite:intersect}
 .couronne{position:absolute;width:22%;left:21%;top:-17%;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);filter:drop-shadow(0 8px 16px rgba(255,198,27,.55));animation:flotte 4.5s ease-in-out infinite}
 @keyframes flotte{50%{transform:translateY(-10px)}}
 .chip{position:absolute;display:flex;align-items:center;gap:9px;background:#fff;color:var(--texte);border-radius:16px;padding:10px 14px;font-weight:800;font-size:13px;box-shadow:0 14px 30px rgba(0,0,0,.3);animation:flotte 5s ease-in-out infinite}
 .chip i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#E3F6EE;color:var(--vert)}
-.chip.c1{left:-2%;top:46%}
+.chip.c1{left:-2%;top:66%}
 .chip.c2{right:-1%;bottom:6%;animation-delay:-2.2s}
 .chip.c2 i{background:#FFF3D1;color:#B07A00}
 @media (min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr}.hero{padding-top:128px}}
@@ -132,15 +133,16 @@ h1 .or2 .m{color:var(--or);text-shadow:0 4px 22px rgba(255,198,27,.35)}
 /* étapes */
 .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
 .etape{position:relative;padding:0 4px}
-.etape .ico{position:relative;display:grid;place-items:center;width:70px;height:70px;margin:0 auto 10px;border-radius:22px;background:#fff;box-shadow:0 10px 26px rgba(18,31,60,.1);color:var(--nuit);transition:transform .3s}
+.etape .ico{position:relative;display:grid;place-items:center;width:74px;height:74px;margin:0 auto 12px;border-radius:24px;background:linear-gradient(150deg,#FFA043 0%,#FC7A1A 55%,#E8590A 100%);box-shadow:0 16px 28px rgba(232,89,10,.32),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(150,50,0,.25);overflow:visible;transition:transform .3s}
+.etape .ico::after{content:"";position:absolute;left:10%;right:10%;top:5%;height:34%;border-radius:20px 20px 60% 60%/20px 20px 100% 100%;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));pointer-events:none}
 .etape:hover .ico{transform:translateY(-5px) rotate(-3deg)}
-.etape .ico svg{width:38px;height:38px}
-.etape .num{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(252,122,26,.5)}
+.etape .ico svg{position:relative;z-index:1;width:40px;height:40px;filter:drop-shadow(0 3px 3px rgba(120,40,0,.35))}
+.etape .num{position:absolute;z-index:2;top:-9px;left:-9px;width:28px;height:28px;border-radius:50%;background:var(--nuit);color:var(--or);border:2.5px solid #fff;font-weight:900;font-size:14px;display:grid;place-items:center;box-shadow:0 5px 12px rgba(18,31,60,.35)}
 .etape h3{margin:0;font-size:14.5px;line-height:1.25}
 .etape p{display:none;margin:6px 0 0;color:var(--gris);font-size:14px}
 .etape:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:14px;font-size:30px;font-weight:900;color:var(--orange);animation:avance 1.6s ease-in-out infinite}
 @keyframes avance{50%{transform:translateX(5px)}}
-@media (min-width:640px){.etape p{display:block}.etape h3{font-size:18px}.etape .ico{width:84px;height:84px}}
+@media (min-width:640px){.etape p{display:block}.etape h3{font-size:18px}.etape .ico{width:88px;height:88px}.etape .ico svg{width:46px;height:46px}}
 
 /* engagements */
 .eng{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
@@ -153,21 +155,30 @@ h1 .or2 .m{color:var(--or);text-shadow:0 4px 22px rgba(255,198,27,.35)}
 .niv{margin-top:54px;background:linear-gradient(135deg,#101B36,#1D2F5E);border-radius:28px;color:#fff;padding:24px 22px;display:grid;gap:22px;align-items:center;box-shadow:0 20px 50px rgba(18,31,60,.25);overflow:hidden;position:relative}
 .niv h3{font-size:clamp(22px,5.5vw,30px);line-height:1.12;margin:0 0 14px;font-weight:900}
 .niv .bt{background:linear-gradient(180deg,#FFD23F,var(--or));color:var(--nuit);box-shadow:none;padding:11px 20px;font-size:14px}
-.barres{display:flex;align-items:flex-end;gap:5px;height:44px;margin:0 0 14px}
-.barres i{flex:0 0 14px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#FFD23F,var(--orange));height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.barres{display:flex;align-items:flex-end;gap:8px;height:68px;margin:0 0 16px;padding-bottom:3px;border-bottom:2px solid rgba(255,255,255,.14)}
+.barres svg{width:30px;height:30px;margin:0 0 6px 6px;flex:0 0 30px;opacity:0;transition:opacity .6s .9s}
+.js .niv.vu .barres svg{opacity:1}
+.barres i{position:relative;flex:0 0 20px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#FFE27A,#FC7A1A);box-shadow:0 0 18px rgba(252,122,26,.4),inset 0 2px 0 rgba(255,255,255,.5);height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.barres i:nth-child(2){transition-delay:.1s}.barres i:nth-child(3){transition-delay:.2s}.barres i:nth-child(4){transition-delay:.3s}
 .js .niv.vu .barres i{height:var(--h)}
-.podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:6px;align-items:end;text-align:center}
-.podium .c{border-radius:14px 14px 0 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:8px 2px;color:var(--nuit);font-weight:900;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;align-items:end;text-align:center;padding-top:10px}
+.podium .c{position:relative;border-radius:18px 18px 4px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 2px 8px;color:var(--nuit);font-weight:900;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 14px 26px rgba(0,0,0,.28)}
+.podium .c::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,rgba(255,255,255,.4),rgba(255,255,255,0) 45%);pointer-events:none}
+.podium .p1{box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 0 34px rgba(255,198,27,.35),0 14px 26px rgba(0,0,0,.28)}
+.podium .med{position:absolute;z-index:1;top:-16px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;color:var(--nuit);border:3px solid #1B2C58;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.podium .p1 .med{background:radial-gradient(circle at 35% 30%,#FFF3B0,#FFC61B)}
+.podium .p2 .med{background:radial-gradient(circle at 35% 30%,#fff,#B6C0D8)}
+.podium .p3 .med{background:radial-gradient(circle at 35% 30%,#FFD7B3,#CF8F5E)}
 .js .niv.vu .podium .c{height:var(--h)}
 .podium .c small{font-size:12px;font-weight:900}
 .podium .c b{font-size:21px;line-height:1.1}
-.podium .p2{background:linear-gradient(180deg,#C9D2E6,#8E9AB7);--h:92px}
-.podium .p1{background:linear-gradient(180deg,#FFE27A,var(--or));--h:122px}
-.podium .p3{background:linear-gradient(180deg,#E2A878,#B97A4C);--h:74px}
-.podium .cr{display:block;width:26px;height:26px;margin:0 auto 4px;fill:var(--or)}
+.podium .p2{background:linear-gradient(180deg,#DCE3F2,#8E9AB7);--h:96px}
+.podium .p1{background:linear-gradient(180deg,#FFEB93,#FFB800);--h:128px}
+.podium .p3{background:linear-gradient(180deg,#EDBB90,#B97A4C);--h:78px}
+.podium .cr{display:block;width:30px;height:30px;margin:0 auto 22px;fill:var(--or);filter:drop-shadow(0 4px 8px rgba(255,198,27,.55))}
 .podium .col{display:flex;flex-direction:column;justify-content:flex-end}
 .badgeniv{text-align:center}
-.badgeniv svg{width:84px;height:92px;margin:0 auto 6px;display:block;filter:drop-shadow(0 8px 16px rgba(255,198,27,.35));animation:flotte 5s ease-in-out infinite}
+.badgeniv svg{width:96px;height:108px;margin:0 auto 6px;display:block;filter:drop-shadow(0 8px 16px rgba(255,198,27,.35));animation:flotte 5s ease-in-out infinite}
 .badgeniv b{display:block;font-size:22px}
 .badgeniv span.pl{display:inline-block;margin-top:6px;background:linear-gradient(180deg,#FFD23F,var(--or));color:var(--nuit);border-radius:99px;padding:6px 14px;font-weight:900;font-size:13px}
 .badgeniv small{display:block;margin-top:6px;color:#9FAACB;font-size:11.5px}
@@ -298,9 +309,9 @@ footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8791B0
   <div class="wrap">
     <h2 class="titre rev" data-k="etapes_titre">Comment ça marche ?</h2>
     <div class="etapes">
-      <div class="etape rev"><div class="ico"><span class="num">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div><h3 data-k="etape1_titre">Choisis un produit</h3><p data-k="etape1_texte">Parcours la boutique et choisis ce qui plaît à ton réseau.</p></div>
-      <div class="etape rev d1"><div class="ico"><span class="num">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg></div><h3 data-k="etape2_titre">Partage ton lien</h3><p data-k="etape2_texte">Copie le texte de vente avec ton lien personnel et publie-le.</p></div>
-      <div class="etape rev d2"><div class="ico"><span class="num">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a2 2 0 0 0 2 4M16 6h3a2 2 0 0 1-2 4M12 13v4M9 20h6M10 17h4"/></svg></div><h3 data-k="etape3_titre">Gagne après livraison</h3><p data-k="etape3_texte">Quand la commande est livrée, ta commission est créditée.</p></div>
+      <div class="etape rev"><div class="ico"><span class="num">1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M5.2 8.5h13.6l1 11.2a1.5 1.5 0 0 1-1.5 1.6H5.7a1.5 1.5 0 0 1-1.5-1.6z"/><path fill="none" stroke="#FFE27A" stroke-width="2" stroke-linecap="round" d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/><circle cx="9.3" cy="12.6" r="1.05" fill="#F4690C"/><circle cx="14.7" cy="12.6" r="1.05" fill="#F4690C"/></svg></div><h3 data-k="etape1_titre">Choisis un produit</h3><p data-k="etape1_texte">Parcours la boutique et choisis ce qui plaît à ton réseau.</p></div>
+      <div class="etape rev d1"><div class="ico"><span class="num">2</span><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="#FFE27A" stroke-width="1.9" stroke-linecap="round" d="m8 11 8-4.2M8 13l8 4.2"/><circle cx="6" cy="12" r="3.2" fill="#fff"/><circle cx="18" cy="6" r="3.2" fill="#fff"/><circle cx="18" cy="18" r="3.2" fill="#fff"/></svg></div><h3 data-k="etape2_titre">Partage ton lien</h3><p data-k="etape2_texte">Copie le texte de vente avec ton lien personnel et publie-le.</p></div>
+      <div class="etape rev d2"><div class="ico"><span class="num">3</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M7 3.5h10v5.2a5 5 0 0 1-10 0z"/><path fill="none" stroke="#FFE27A" stroke-width="1.9" stroke-linecap="round" d="M7 5.5H4.5v1.2a3 3 0 0 0 3 3M17 5.5h2.5v1.2a3 3 0 0 1-3 3"/><rect x="10.8" y="13.2" width="2.4" height="3.6" fill="#fff"/><rect x="7.5" y="17" width="9" height="3.2" rx="1.6" fill="#FFE27A"/><path fill="#F4690C" d="m12 5.4.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg></div><h3 data-k="etape3_titre">Gagne après livraison</h3><p data-k="etape3_texte">Quand la commande est livrée, ta commission est créditée.</p></div>
     </div>
     <div class="eng">
       <div class="rev"><b>Inscription gratuite</b><span>Aucun stock à acheter.</span></div>
@@ -315,16 +326,16 @@ footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8791B0
   <div class="niv rev" id="niv">
     <div>
       <h3 data-k="niveaux_titre">Chaque vente te fait progresser</h3>
-      <div class="barres" aria-hidden="true"><i style="--h:14px"></i><i style="--h:22px"></i><i style="--h:30px"></i><i style="--h:44px"></i></div>
+      <div class="barres" aria-hidden="true"><i style="--h:20px"></i><i style="--h:32px"></i><i style="--h:46px"></i><i style="--h:64px"></i><svg viewBox="0 0 24 24" fill="none" stroke="#FFC61B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M9 5h10v10"/></svg></div>
       <a class="bt" href="app.html#/inscription" data-compte data-k="niveaux_bouton">Deviens un top vendeur !</a>
     </div>
     <div class="podium" aria-label="Taux de commission selon le classement de la semaine">
-      <div class="col"><div class="c p2"><small>2e</small><b><span data-to="18">0</span> %</b></div></div>
-      <div class="col"><svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg><div class="c p1"><small>1er</small><b><span data-to="23">0</span> %</b></div></div>
-      <div class="col"><div class="c p3"><small>3e</small><b><span data-to="14">0</span> %</b></div></div>
+      <div class="col"><div class="c p2"><span class="med">2</span><b><span data-to="18">0</span> %</b></div></div>
+      <div class="col"><svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg><div class="c p1"><span class="med">1</span><b><span data-to="23">0</span> %</b></div></div>
+      <div class="col"><div class="c p3"><span class="med">3</span><b><span data-to="14">0</span> %</b></div></div>
     </div>
     <div class="badgeniv">
-      <svg viewBox="0 0 84 92" aria-hidden="true"><defs><linearGradient id="gsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#E89B00"/></linearGradient></defs><path d="M42 3 6 16v28c0 23 15 39 36 45 21-6 36-22 36-45V16z" fill="url(#gsh)"/><path d="M42 14 14 24v20c0 17 11 29 28 34 17-5 28-17 28-34V24z" fill="#1D2F5E"/><path fill="#FFD23F" d="m42 28 5 11 12 1.4-9 8 2.7 12L42 54l-10.7 6.4 2.7-12-9-8L37 39z"/></svg>
+      <svg viewBox="0 0 96 108" aria-hidden="true"><defs><linearGradient id="gsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset=".5" stop-color="#FFC61B"/><stop offset="1" stop-color="#D98A00"/></linearGradient><linearGradient id="gin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F4A9A"/><stop offset="1" stop-color="#0F1B3D"/></linearGradient><radialGradient id="gst" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#FFF8CC"/><stop offset="1" stop-color="#FFC61B"/></radialGradient></defs><path d="M48 4 10 18v32c0 26 16 44 38 52 22-8 38-26 38-52V18z" fill="url(#gsh)"/><path d="M48 12 18 24v26c0 20 12 35 30 42 18-7 30-22 30-42V24z" fill="url(#gin)"/><path d="M48 12 18 24v26c0 20 12 35 30 42" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6"/><path d="M30 71c-8-8-10-20-6-31M66 71c8-8 10-20 6-31" fill="none" stroke="#FFC61B" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><path fill="url(#gst)" d="m48 29 6 12.4 13.6 1.7-10 9.3 2.6 13.4L48 59.2 35.8 65.8l2.6-13.4-10-9.3 13.6-1.7z"/><path fill="#FFE27A" d="M84 6l2.2 5.4 5.4 2.2-5.4 2.2L84 21l-2.2-5.2-5.4-2.2 5.4-2.2z"/></svg>
       <b>Niveau 4</b><span class="pl">Vendeur confirmé !</span><small>Exemple de progression</small>
     </div>
   </div>
