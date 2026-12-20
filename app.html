@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Le Roi du Marché</title>
 <style>
-:root{--nuit:#151B2D;--nuit2:#222B47;--orange:#FF6B35;--or:#FFC247;--vert:#20B982;--rouge:#E5484D;--fond:#F5F6FA;--texte:#20263A;--gris:#7C849C;--ligne:#E6E8F0;color-scheme:light}
+:root{--nuit:#151B2D;--nuit2:#222B47;--orange:#1A47FF;--or:#FFC247;--vert:#20B982;--rouge:#E5484D;--fond:#F6F8FF;--texte:#20263A;--gris:#7C849C;--ligne:#E6E8F0;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--fond);color:var(--texte);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -34,7 +34,7 @@ h2{font-size:13px;font-weight:700;color:var(--gris);margin:24px 0 10px}
 .btn{display:block;width:100%;border:0;border-radius:18px;padding:17px;font-family:inherit;font-weight:700;font-size:16px;text-align:center;cursor:pointer;color:#fff;background:var(--orange)}
 .btn.nuit{background:var(--nuit)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
-.mini{border:0;border-radius:99px;padding:9px 16px;font-family:inherit;font-weight:700;font-size:13px;background:#FFEDE5;color:var(--orange);cursor:pointer}
+.mini{border:0;border-radius:99px;padding:9px 16px;font-family:inherit;font-weight:700;font-size:13px;background:#E8EEFF;color:var(--orange);cursor:pointer}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
 .chips button{flex:0 0 auto;border:0;border-radius:99px;padding:10px 18px;font-family:inherit;font-weight:700;font-size:13px;background:#fff;color:var(--gris);cursor:pointer}
 .chips button.on{background:var(--nuit);color:#fff}
@@ -106,7 +106,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwLMf6KPL6bcYxU-kjyvMwY
 
 const PAYS = { NG: ["Nigeria", "234"], CI: ["Côte d’Ivoire", "225"], SN: ["Sénégal", "221"], CM: ["Cameroun", "237"], ML: ["Mali", "223"] };
 const MODES = { WAVE: "Wave", ORANGE_MONEY: "Orange Money", MTN_MONEY: "MTN Money", VIREMENT: "Virement" };
-const NIVEAUX = [[0, "Débutant"], [100, "Apprenti"], [300, "Vendeur"], [600, "Vendeur confirmé"], [1000, "Expert"], [1600, "Maître vendeur"], [2500, "Roi du marché"]];
+const NIVEAUX = [[0, "Débutant"], [100, "Apprenti"], [300, "Joueur"], [600, "Joueur confirmé"], [1000, "Expert"], [1600, "Maître joueur"], [2500, "Roi du marché"]];
 const ICON = {
   accueil: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
   boutique: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>',
@@ -350,12 +350,12 @@ async function vTop() {
   const d = await api("classement");
   S.fin = d.prochain_lundi;
   S.timer = setInterval(majChrono, 30000);
-  if (!d.top.length) return '<h1>Top des vendeurs</h1><p class="sous">Le premier classement sort lundi. Vends cette semaine pour y entrer.</p><div class="chrono"><div><b data-c="j">0</b><span>jours</span></div><div><b data-c="h">0</b><span>heures</span></div><div><b data-c="m">0</b><span>min</span></div></div>';
+  if (!d.top.length) return '<h1>Top des joueurs</h1><p class="sous">Le premier classement sort lundi. Vends cette semaine pour y entrer.</p><div class="chrono"><div><b data-c="j">0</b><span>jours</span></div><div><b data-c="h">0</b><span>heures</span></div><div><b data-c="m">0</b><span>min</span></div></div>';
   const [a, b, c] = d.top;
   const pod = (x, cl, n) => x ? '<div class="' + cl + '"><span class="n">' + n + "</span><br>" + esc(court(x.nom).split(" ")[0]) + "<small>" + pct(x.taux) + "</small></div>" : "<div></div>";
   const ligne = (x, moi) => '<div class="rang ' + (moi ? "moi " : "") + (x.rang === 1 ? "or" : "") + '"><span class="n">' + x.rang + '</span><span class="nom">' + (moi ? "Toi · " : "") + esc(court(x.nom)) + "</span><b>" + pct(x.taux) + "</b></div>";
   const dansTop = d.moi && d.top.some(x => x.rang === d.moi.rang);
-  return '<h1>Top des vendeurs</h1><p class="sous">La compétition se termine lundi.</p>' +
+  return '<h1>Top des joueurs</h1><p class="sous">La compétition se termine lundi.</p>' +
     '<div class="chrono" role="timer"><div><b data-c="j">0</b><span>jours</span></div><div><b data-c="h">0</b><span>heures</span></div><div><b data-c="m">0</b><span>min</span></div></div>' +
     '<div class="podium">' + pod(b, "r2", 2) + pod(a, "r1", "♛") + pod(c, "r3", 3) + "</div><h2>Classement général</h2>" +
     d.top.map(x => ligne(x, d.moi && x.rang === d.moi.rang)).join("") +
