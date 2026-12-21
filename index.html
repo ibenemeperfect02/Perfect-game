@@ -250,7 +250,7 @@ footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8A93AB
   <div class="wrap">
     <div class="sticks"><span class="stk g">🛍️ Produits</span><span class="pill">Jeu · Vente · Gains</span><span class="stk d">💰 Gains</span></div>
     <p class="accroche" data-k="hero_tag">TA BOUTIQUE. TON RÉSEAU. TES GAINS.</p>
-    <h1 aria-label="Vends en ligne. Gagne à chaque livraison."><span id="t1" data-k="hero_titre1">Vends en ligne.</span><span class="ligne2" aria-hidden="true"><span id="t2" class="or2" data-k="hero_titre2">Gagne à chaque livraison.</span><span class="caret"></span></span></h1>
+    <h1 aria-label="Joue et gagne à chaque livraison."><span id="t1" data-k="hero_titre1">Joue et gagne</span><span class="ligne2" aria-hidden="true"><span id="t2" class="or2" data-k="hero_titre2">à chaque livraison.</span><span class="caret"></span></span></h1>
     <p class="lead" data-k="hero_texte">Partage des produits avec ton lien personnel. Nous gérons la boutique et la livraison.</p>
     <div class="cta-col">
       <a class="bt pulse" href="app.html#/inscription" data-compte><span data-k="hero_bouton">Devenir joueur</span> <span aria-hidden="true">→</span></a>
@@ -451,7 +451,7 @@ function titre() { motsAnimes($("t1"), 0); }
 
 /* ---------- Mots qui se tapent, s'effacent et changent ---------- */
 let BASE2 = $("t2").textContent.trim();
-const AUTRES = ["Partage ton lien.", "Touche ta commission.", "Monte de niveau.", "Deviens le Roi du Marché."];
+const AUTRES = ["sans acheter de stock.", "en partageant ton lien.", "depuis ton téléphone.", "en montant de niveau.", "en devenant le Roi du Marché."];
 function tape() {
   if (reduit) return;
   const el = $("t2");
@@ -470,17 +470,24 @@ function tape() {
 
 /* ---------- Contenu venu de l'admin ---------- */
 const FAQ_PAR_DEFAUT = $("faq-liste").innerHTML;
+/* Anciens textes encore envoyés par le serveur : remplacés ici, sans attendre la mise à jour du serveur */
+const VIEUX_TITRES = ["Vends en ligne.", "Gagne à chaque livraison."];
+const ANCIEN = {
+  "Devenir vendeur": "Devenir joueur",
+  "Rejoins une nouvelle génération de vendeurs": "Rejoins une nouvelle génération de joueurs",
+  "Deviens un top vendeur !": "Deviens un top joueur !"
+};
 let DEVISE = "FCFA";
 function appliquer(c) {
   const t = c.textes || {};
   const avant = $("t1").textContent;
   document.querySelectorAll("[data-k]").forEach(el => {
     if (el.id === "t1" || el.id === "t2") return;
-    const v = t[el.dataset.k];
+    const v = ANCIEN[t[el.dataset.k]] || t[el.dataset.k];
     if (v && el.textContent.trim() !== v) el.textContent = v;
   });
-  if (t.hero_titre1 && $("t1").textContent.trim() !== t.hero_titre1) $("t1").textContent = t.hero_titre1;
-  if (t.hero_titre2) BASE2 = t.hero_titre2;
+  if (t.hero_titre1 && !VIEUX_TITRES.includes(t.hero_titre1) && $("t1").textContent.trim() !== t.hero_titre1) $("t1").textContent = t.hero_titre1;
+  if (t.hero_titre2 && !VIEUX_TITRES.includes(t.hero_titre2)) BASE2 = t.hero_titre2;
   if ($("t1").textContent !== avant) titre();
 
   const hero = $("img-hero");
