@@ -47,7 +47,8 @@ h2{font-size:13px;font-weight:700;color:var(--gris);margin:24px 0 10px}
 .champ{display:block;margin-bottom:14px;font-size:12px;font-weight:700;color:var(--gris)}
 .champ input,.champ select{display:block;width:100%;margin-top:6px;border:1px solid var(--ligne);background:var(--fond);border-radius:16px;padding:15px;font-family:inherit;font-size:16px;color:var(--texte)}
 .erreur{color:var(--rouge);font-weight:600;min-height:1.2em;margin:0 0 10px}
-.auth{padding-top:56px}
+.auth{padding-top:56px;position:relative}
+.langue{position:absolute;top:14px;right:0;border:0;border-radius:99px;padding:9px 16px;font:inherit;font-weight:700;font-size:13px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
 .marque{font-size:22px;font-weight:800;letter-spacing:.06em;text-align:center;margin:10px 0 4px}
 .couronne{display:block;width:54px;height:54px;margin:0 auto;fill:var(--or)}
 .onglets{display:flex;background:var(--fond);border-radius:16px;padding:4px;margin-bottom:18px}
@@ -117,6 +118,109 @@ const ICON = {
 const app = document.getElementById("app");
 const S = { token: null, profil: null, mode: "connexion", cat: [], cmd: [], timer: null };
 
+/* ---------- Langue : français / anglais (Nigeria, naira) ---------- */
+let LANG = "fr";
+const LOC = () => (LANG === "en" ? "en-NG" : "fr-FR");
+const EN = {
+  "Vends. Progresse. Gagne.": "Sell. Level up. Earn.", "LE ROI DU MARCHÉ": "LE ROI DU MARCHÉ",
+  "Connexion": "Log in", "Inscription": "Sign up", "Ton prénom ou pseudo": "Your first name or nickname", "Pays": "Country",
+  "Numéro de téléphone": "Phone number", "Ton numéro": "Your number", "Code PIN (4 à 6 chiffres)": "PIN code (4 to 6 digits)",
+  "Comment veux-tu être payé ?": "How do you want to get paid?", "Numéro ou compte qui reçoit l’argent (vide = ton numéro)": "Number or account that receives the money (empty = your number)",
+  "Créer mon compte": "Create my account", "Me connecter": "Log in", "Virement": "Bank transfer",
+  "Prêt à faire tes prochaines ventes ?": "Ready for your next sales?", "Ton portefeuille": "Your wallet", "Solde total": "Total balance",
+  "En attente": "Pending", "Déjà payé": "Already paid", "Ton taux de commission": "Your commission rate", "sur tes produits": "on your products",
+  "♛ Classement de la semaine": "♛ Weekly leaderboard", "Tu es actuellement": "You are currently", "Partager un produit": "Share a product",
+  "À ne pas manquer": "Don't miss", "Voir le produit": "View product", "Suivi": "Tracking", "Mes commandes": "My orders",
+  "La boutique": "The store", "Choisis un produit et partage ton lien.": "Pick a product and share your link.", "Rechercher un produit": "Search for a product",
+  "Partager": "Share", "Aucun produit disponible pour le moment. Reviens bientôt.": "No products available right now. Come back soon.",
+  "Produit introuvable": "Product not found", "Ce produit n’est plus disponible.": "This product is no longer available.", "Retour à la boutique": "Back to the store",
+  "Prix de vente": "Selling price", "Ta commission": "Your commission", "Ton texte de vente": "Your sales text", "Copier le texte et partager": "Copy the text and share",
+  "Suis tes ventes et tes commissions.": "Track your sales and commissions.", "Filtrer par statut": "Filter by status", "Toutes": "All", "Livrées": "Delivered", "Refusées": "Refused",
+  "Livré": "Delivered", "Refusé": "Refused", "Payable": "Payable", "Payée": "Paid", "Commission estimée": "Estimated commission", "Commission": "Commission",
+  "Pas encore de commande. Partage un produit pour démarrer.": "No orders yet. Share a product to get started.",
+  "Top des joueurs": "Top players", "Le premier classement sort lundi. Vends cette semaine pour y entrer.": "The first leaderboard comes out on Monday. Sell this week to get in.",
+  "jours": "days", "heures": "hours", "La compétition se termine lundi.": "The competition ends on Monday.", "Classement général": "Overall leaderboard",
+  "Mes gains": "My earnings", "Tes commissions, en toute transparence.": "Your commissions, fully transparent.", "Total des commissions": "Total commissions",
+  "Demander mon paiement": "Request my payout", "Historique des commissions": "Commission history", "Aucune commission pour le moment.": "No commissions yet.",
+  "Expérience": "Experience", "Tu es au sommet. Bravo, Roi du marché !": "You're at the top. Congrats, Market King!", "Tes badges": "Your badges",
+  "Ton lien personnel": "Your personal link", "ajouté à chaque lien que tu partages": "added to every link you share", "Mon compte": "My account", "Me déconnecter": "Log out",
+  "Débutant": "Beginner", "Apprenti": "Apprentice", "Joueur": "Player", "Joueur confirmé": "Confirmed player", "Expert": "Expert", "Maître joueur": "Master player", "Roi du marché": "Market King",
+  "Premier pas": "First step", "Première vente livrée": "First delivered sale", "Rapide": "Fast", "5 ventes en 24 h": "5 sales in 24 h", "Régulier": "Consistent", "Ventes sur 7 jours": "Sales over 7 days",
+  "Influenceur": "Influencer", "50 commandes générées": "50 orders generated", "Champion": "Champion", "Top 10 hebdomadaire": "Weekly top 10", "Ambassadeur": "Ambassador", "25 ventes livrées": "25 delivered sales",
+  "Accueil": "Home", "Boutique": "Store", "Profil": "Profile", "Navigation": "Navigation", "Chargement…": "Loading…", "Oups": "Oops", "Réessayer": "Try again",
+  "Langue": "Language", "Choisis la langue de l’application.": "Choose the app language.",
+  "Ce produit n’a pas encore de lien boutique.": "This product doesn't have a store link yet.",
+  "Texte copié. Colle-le dans WhatsApp ou Facebook.": "Text copied. Paste it into WhatsApp or Facebook.",
+  "Copie impossible. Sélectionne le texte et copie-le à la main.": "Copy failed. Select the text and copy it by hand.",
+  "Demande envoyée. Tu seras payé bientôt.": "Request sent. You'll be paid soon.",
+  "Le serveur met trop de temps à répondre. Réessaie.": "The server is taking too long to respond. Try again.",
+  "Réponse inattendue du serveur. Réessaie dans un instant.": "Unexpected server response. Try again in a moment.",
+  "Pas de connexion. Vérifie ton réseau et réessaie.": "No connection. Check your network and try again.",
+  "Action inconnue": "Unknown action", "Session invalide": "Invalid session", "Session expiree": "Session expired", "Acces refuse": "Access denied",
+  "Numero de telephone invalide": "Invalid phone number", "Trop de tentatives, reessaie dans 15 minutes": "Too many attempts, try again in 15 minutes",
+  "Compte introuvable": "Account not found", "Nom invalide": "Invalid name", "Le code PIN doit avoir 4 a 6 chiffres": "The PIN code must have 4 to 6 digits",
+  "Mode de paiement invalide": "Invalid payment method", "Numero de paiement invalide": "Invalid payment number", "Numero ou code PIN incorrect": "Incorrect number or PIN code",
+  "Une demande est deja en cours": "A request is already in progress", "Erreur serveur": "Server error"
+};
+const PAYS_EN = { "Côte d’Ivoire": "Ivory Coast", "Sénégal": "Senegal", "Cameroun": "Cameroon" };
+const ord = n => { const k = n % 100; if (k >= 11 && k <= 13) return n + "th"; return n + ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"); };
+const REGLES = [
+  [/^Bonjour, (.+) !$/, "Hello, $1!"], [/^Niveau (\d+)$/, "Level $1"], [/^Code : (.+)$/, "Code: $1"],
+  [/^Tu gagnes (\d+) %$/, "You earn $1%"], [/^Gain estimé : (.+)$/, "Estimated earnings: $1"],
+  [/^(\d+) % · (.+) par vente livrée$/, "$1% · $2 per delivered sale"], [/^(\d+)e$/, (m, n) => ord(Number(n))],
+  [/^Toi · (.+)$/, "You · $1"],
+  [/^Plus que (.+) XP pour le niveau (\d+)\. Chaque vente livrée donne 100 XP\.$/, "Only $1 XP to reach level $2. Each delivered sale gives 100 XP."],
+  [/^Demande en cours : (.+)\. Tu seras payé bientôt\.$/, "Request in progress: $1. You'll be paid soon."],
+  [/^Il faut au moins (.+) payable pour demander un paiement\.$/, "You need at least $1 payable to request a payout."],
+  [/^Commission du (.+)$/, "Commission of $1"], [/^payable le (.+)$/, "payable on $1"],
+  [/^Paiement via (.+) au (.+)\.$/, (m, a, b) => "Payout via " + (EN[a] || a) + " to " + b + "."],
+  [/^Solde payable insuffisant \(minimum (.+)\)$/, "Payable balance too low (minimum $1)"],
+  [/^(Nigeria|Côte d’Ivoire|Sénégal|Cameroun|Mali) \(\+(\d+)\)$/, (m, a, b) => (PAYS_EN[a] || a) + " (+" + b + ")"],
+  [/^(Nigeria|Côte d’Ivoire|Sénégal|Cameroun|Mali) · (.+)$/, (m, a, b) => (PAYS_EN[a] || a) + " · " + b]
+];
+function trad(s) {
+  if (LANG !== "en" || !s) return s;
+  const k = String(s).trim();
+  if (EN[k]) return String(s).replace(k, EN[k]);
+  for (const [re, r] of REGLES) if (re.test(k)) return String(s).replace(k, k.replace(re, r));
+  return s;
+}
+function langueInitiale() {
+  let l = null;
+  try { l = localStorage.getItem("lang"); } catch (e) { l = null; }
+  if (l === "en" || l === "fr") return l;
+  let tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { tz = ""; }
+  return (tz === "Africa/Lagos" || /^en/i.test(navigator.language || "")) ? "en" : "fr";
+}
+function langueChoisie() { try { return !!localStorage.getItem("lang"); } catch (e) { return false; } }
+function langueSelonPays(pays) { if (!langueChoisie() && pays === "NG") LANG = "en"; }
+function changerLangue() {
+  LANG = LANG === "en" ? "fr" : "en";
+  try { localStorage.setItem("lang", LANG); } catch (e) { /* stockage indisponible */ }
+  route();
+}
+function traduireApp() {
+  document.documentElement.lang = LANG;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    const p = n.parentNode;
+    if (!p || p.closest("script,style,#toast")) continue;
+    if (!n.__fr) n.__fr = n.nodeValue;
+    n.nodeValue = trad(n.__fr);
+  }
+  document.querySelectorAll("[placeholder],[aria-label]").forEach(el => {
+    ["placeholder", "aria-label"].forEach(a => {
+      if (!el.hasAttribute(a)) return;
+      const k = "data-fr-" + a;
+      if (!el.hasAttribute(k)) el.setAttribute(k, el.getAttribute(a));
+      el.setAttribute(a, trad(el.getAttribute(k)));
+    });
+  });
+}
+LANG = langueInitiale();
+
 /* ---------- Outils ---------- */
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -124,16 +228,16 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) { /* stockage indisponible */ } }
 };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const nombre = n => Math.round(Number(n) || 0).toLocaleString("fr-FR");
+const nombre = n => Math.round(Number(n) || 0).toLocaleString(LOC());
 const money = n => (S.profil && S.profil.pays === "NG") ? "₦ " + nombre(n) : nombre(n) + " FCFA";
 const pct = t => Math.round(Number(t) * 100) + " %";
-const quand = d => d ? new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+const quand = d => d ? new Date(d).toLocaleString(LOC(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
 const court = n => { const p = String(n || "").trim().split(/\s+/); return p.length > 1 ? p[0] + " " + p[1][0] + "." : p[0]; };
 const statutLabel = s => ({ EN_ATTENTE: "En attente", LIVRE: "Livré", REFUSE: "Refusé", PAYABLE: "Payable", PAYE: "Payée" }[s] || s);
 const statutClasse = s => ({ EN_ATTENTE: "p-att", LIVRE: "p-vert", REFUSE: "p-rouge", PAYABLE: "p-vert", PAYE: "p-gris" }[s] || "p-gris");
 function toast(t) {
   const el = document.getElementById("toast");
-  el.textContent = t;
+  el.textContent = trad(t);
   el.classList.add("on");
   clearTimeout(toast.t);
   toast.t = setTimeout(() => el.classList.remove("on"), 3400);
@@ -232,7 +336,9 @@ function badges(cmd, rang) {
 }
 
 /* ---------- Partage ---------- */
-const texteVente = p => "Découvre " + p.nom + " ! " + (p.description ? p.description + " " : "") + "Commande maintenant, paiement à la livraison." + (p.lien ? " " + p.lien : "");
+const texteVente = p => LANG === "en"
+  ? "Check out " + p.nom + "! " + (p.description ? p.description + " " : "") + "Order now, pay on delivery." + (p.lien ? " " + p.lien : "")
+  : "Découvre " + p.nom + " ! " + (p.description ? p.description + " " : "") + "Commande maintenant, paiement à la livraison." + (p.lien ? " " + p.lien : "");
 async function partager(p) {
   if (!p.lien) { toast("Ce produit n’a pas encore de lien boutique."); return; }
   const texte = texteVente(p);
@@ -254,7 +360,7 @@ function vAuth() {
   const pays = store.get("pays") || "NG";
   const options = Object.keys(PAYS).map(k => '<option value="' + k + '"' + (k === pays ? " selected" : "") + ">" + PAYS[k][0] + " (+" + PAYS[k][1] + ")</option>").join("");
   const modes = Object.keys(MODES).map(k => '<option value="' + k + '">' + MODES[k] + "</option>").join("");
-  return '<section class="auth">' +
+  return '<section class="auth"><button type="button" class="langue" data-act="langue">🌐 ' + (LANG === "en" ? "Français" : "English") + "</button>" +
     '<svg class="couronne" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>' +
     '<p class="marque">LE ROI DU MARCHÉ</p><p class="sous centre">Vends. Progresse. Gagne.</p>' +
     '<form class="carte" data-form="auth" novalidate>' +
@@ -290,13 +396,14 @@ async function envoyerAuth() {
     const r = await api(ins ? "inscription" : "connexion", data);
     S.token = r.token;
     S.profil = r.profil;
+    langueSelonPays(r.profil.pays);
     store.set("token", r.token);
     store.set("profil", JSON.stringify(r.profil));
     store.set("pays", pays);
     location.hash = "#/accueil";
     route();
   } catch (e) {
-    $("f-err").textContent = e.message;
+    $("f-err").textContent = trad(e.message);
     bouton.disabled = false;
   }
 }
@@ -376,7 +483,7 @@ async function vGains() {
   const peut = s.PAYABLE >= m.seuil_retrait && !enCours;
   const note = enCours ? "Demande en cours : " + money(enCours.montant) + ". Tu seras payé bientôt." : (s.PAYABLE < m.seuil_retrait ? "Il faut au moins " + money(m.seuil_retrait) + " payable pour demander un paiement." : "");
   const hist = g.commissions.length ? g.commissions.map(k =>
-    '<div class="carte ligne"><div><b>Commission du ' + quand(k.date) + '</b><br><span class="pastille ' + statutClasse(k.statut) + '">' + statutLabel(k.statut) + "</span>" + (k.statut === "EN_ATTENTE" && k.payable_le ? ' <span class="info">payable le ' + new Date(k.payable_le).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + "</span>" : "") + '</div><b class="vert">' + money(k.montant) + "</b></div>").join("")
+    '<div class="carte ligne"><div><b>Commission du ' + quand(k.date) + '</b><br><span class="pastille ' + statutClasse(k.statut) + '">' + statutLabel(k.statut) + "</span>" + (k.statut === "EN_ATTENTE" && k.payable_le ? ' <span class="info">payable le ' + new Date(k.payable_le).toLocaleDateString(LOC(), { day: "numeric", month: "short" }) + "</span>" : "") + '</div><b class="vert">' + money(k.montant) + "</b></div>").join("")
     : '<p class="sous">Aucune commission pour le moment.</p>';
   return '<h1>Mes gains</h1><p class="sous">Tes commissions, en toute transparence.</p>' +
     '<div class="carte nuit"><span class="etiq">Total des commissions</span><div class="gros">' + money(total) + '</div><div class="ligne" style="border-top:1px solid rgba(255,255,255,.14);padding-top:12px"><span class="etiq">Payable</span><b class="vert">' + money(s.PAYABLE) + "</b></div></div>" +
@@ -396,6 +503,7 @@ async function vProfil() {
     "<h2>Tes badges</h2><div class=\"badges\">" + badges(cmd, m.rang).map(b => '<div class="badge ' + (b.ok ? "" : "off") + '"><i aria-hidden="true">' + b.ic + "</i><div><b>" + b.n + "</b><small>" + b.d + "</small></div></div>").join("") + "</div>" +
     '<h2>Ton lien personnel</h2><div class="carte ligne"><b>Code : ' + esc(m.profil.code_ref) + '</b><span class="info" style="margin:0">ajouté à chaque lien que tu partages</span></div>' +
     '<h2>Mon compte</h2><a class="carte ligne" href="#/gains"><b>Mes gains</b><span class="vert">' + money(m.solde.PAYABLE) + ' payable</span></a><a class="carte ligne" href="#/commandes"><b>Mes commandes</b><span class="orange">' + cmd.length + "</span></a>" +
+    '<h2>Langue</h2><div class="carte ligne"><span class="info" style="margin:0">Choisis la langue de l’application.</span><button type="button" class="mini" data-act="langue">🌐 ' + (LANG === "en" ? "Français" : "English") + '</button></div>' +
     '<button class="btn nuit" data-act="deconnexion" style="margin-top:8px">Me déconnecter</button>';
 }
 
@@ -407,6 +515,7 @@ async function route() {
   if (!S.token) {
     document.body.classList.add("sombre");
     app.innerHTML = vAuth();
+    traduireApp();
     return;
   }
   const morceaux = (location.hash.replace(/^#\//, "") || "accueil").split("/");
@@ -414,15 +523,18 @@ async function route() {
   document.body.classList.toggle("sombre", page === "top");
   const moi = ++compteur;
   app.innerHTML = '<p class="sous" style="margin-top:48px" role="status">Chargement…</p>' + nav(page);
+  traduireApp();
   try {
     const html = await VUES[page](morceaux[1]);
     if (moi !== compteur) return;
     app.innerHTML = html + nav(page);
+    traduireApp();
     if (page === "top") majChrono();
     window.scrollTo(0, 0);
   } catch (e) {
     if (moi !== compteur || !S.token) return;
     app.innerHTML = '<h1>Oups</h1><p class="erreur">' + esc(e.message) + '</p><button class="btn" data-act="reessayer">Réessayer</button>' + nav(page);
+    traduireApp();
   }
 }
 
@@ -435,6 +547,7 @@ function deconnexion(aller) {
 /* ---------- Événements ---------- */
 const ACTIONS = {
   mode(b) { S.mode = b.dataset.v; route(); },
+  langue() { changerLangue(); },
   reessayer() { route(); },
   deconnexion() { deconnexion(true); },
   partager(b) { const p = S.cat.find(x => x.id === b.dataset.id); if (p) partager(p); },
@@ -467,6 +580,7 @@ if (/^#\/(inscription|connexion)$/.test(location.hash)) S.mode = location.hash.s
 S.token = store.get("token");
 try { S.profil = JSON.parse(store.get("profil") || "null"); } catch (e) { S.profil = null; }
 if (!S.profil) S.token = null;
+if (S.profil) langueSelonPays(S.profil.pays);
 route();
 </script>
 </body>
