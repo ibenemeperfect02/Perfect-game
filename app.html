@@ -134,6 +134,28 @@ nav a.on{color:var(--orange)}
 .ou{text-align:center;color:var(--gris);font-weight:700;margin:14px 0 10px}
 #gbtn{display:flex;justify-content:center}
 .aide{margin:0 0 14px;color:var(--gris);font-weight:600}.aide.ok{color:#0F8A62}
+/* ---------- Barre de navigation ---------- */
+body:not(.sombre) nav{width:calc(100% - 24px);bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid #E1E7F8;border-radius:99px;padding:6px;box-shadow:0 14px 30px rgba(20,40,120,.16)}
+body:not(.sombre) nav a{border-radius:99px;padding:6px 0}
+body:not(.sombre) nav a.on{background:#EEF3FF}
+/* ---------- Accueil du joueur ---------- */
+.acc h1{font-weight:900;letter-spacing:-.03em;color:#0B0F1A}
+.acc .carte{position:relative;border:1px solid #E1E7F8;border-radius:28px;box-shadow:0 10px 28px rgba(20,40,120,.08)}
+.acc .solde{margin-top:34px;color:#fff;border:0;background:linear-gradient(135deg,#3D6BFF,#0B2BD6);box-shadow:0 18px 36px rgba(11,43,214,.3)}
+.acc .solde .etiq{color:#D6E1FF}.acc .solde b{color:#fff}.acc .solde b.or{color:#FFD066}
+.acc .coin{position:absolute;right:-4px;top:-40px;animation:flotte 5s ease-in-out infinite;pointer-events:none}
+.piste{position:relative;height:52px}
+.piste::before,.piste i{content:"";position:absolute;left:0;top:26px;height:12px;border-radius:99px}
+.piste::before{right:0;background:#E8EEFF}
+.piste i{width:calc(var(--p)*100%);background:linear-gradient(90deg,#3D6BFF,#0B2BD6);animation:remplir 1.4s cubic-bezier(.2,.8,.3,1) both}
+.piste .fusee{position:absolute;top:2px;left:calc((100% - 48px)*var(--p));animation:decoller 1.4s cubic-bezier(.2,.8,.3,1) both,flotte 3s ease-in-out 1.4s infinite}
+.acc .tx{border-top:1px solid #E1E7F8;padding-top:8px}
+.acc .grow{flex:1}.acc .ic{flex:0 0 auto}
+.acc .btn{margin:4px 0 14px;border-radius:99px;background:linear-gradient(180deg,#3D6BFF,#0B2BD6);box-shadow:0 12px 26px rgba(11,43,214,.32)}
+.acc>*{animation:monte .55s both}.acc>:nth-child(3){animation-delay:.08s}.acc>:nth-child(4){animation-delay:.16s}.acc>:nth-child(n+5){animation-delay:.24s}
+@keyframes remplir{from{width:0}}
+@keyframes decoller{from{left:0}}
+@media (prefers-reduced-motion:reduce){.acc *{animation:none!important}}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}.auth *{animation:none!important}.mots::after{display:none}.chip.c1{opacity:1}}
 </style>
 </head>
@@ -205,7 +227,7 @@ const EN = {
   "Le serveur met trop de temps à répondre. Réessaie.": "The server is taking too long to respond. Try again.",
   "Réponse inattendue du serveur. Réessaie dans un instant.": "Unexpected server response. Try again in a moment.",
   "Pas de connexion. Vérifie ton réseau et réessaie.": "No connection. Check your network and try again.",
-  "Content de te voir,": "Good to see you,", "PIN oublié ?": "Forgot your PIN?", "Retour à la connexion": "Back to log in", "ou": "or",
+  "Bonjour,": "Hello,", "Classement de la semaine": "Weekly leaderboard", "Content de te voir,": "Good to see you,", "PIN oublié ?": "Forgot your PIN?", "Retour à la connexion": "Back to log in", "ou": "or",
   "Écris ton nouveau PIN, puis touche Google avec le compte lié à ton profil.": "Type your new PIN, then tap Google with the account linked to your profile.",
   "Nouveau code PIN (4 à 6 chiffres)": "New PIN code (4 to 6 digits)", "✓ Google lié. Complète ton inscription.": "✓ Google linked. Finish signing up.",
   "Ta banque": "Your bank", "Choisis ta banque": "Choose your bank", "Autre banque": "Other bank", "Nom de ta banque": "Your bank's name",
@@ -255,6 +277,7 @@ function langueSelonPays(pays) { if (!langueChoisie() && pays === "NG") LANG = "
 function changerLangue() {
   LANG = LANG === "en" ? "fr" : "en";
   try { localStorage.setItem("lang", LANG); } catch (e) { /* stockage indisponible */ }
+  if (document.getElementById("gsi")) { location.reload(); return; } // Google garde sa langue jusqu’au rechargement
   route();
 }
 function traduireApp() {
@@ -475,7 +498,7 @@ function boutonGoogle() {
   if (!window.google || !google.accounts) {
     if (!document.getElementById("gsi")) {
       const sc = document.createElement("script");
-      sc.id = "gsi"; sc.src = "https://accounts.google.com/gsi/client"; sc.onload = boutonGoogle;
+      sc.id = "gsi"; sc.src = "https://accounts.google.com/gsi/client?hl=" + LANG; sc.onload = boutonGoogle;
       sc.onerror = () => sc.remove();
       document.head.appendChild(sc);
     }
@@ -539,16 +562,36 @@ async function envoyerAuth() {
 async function vAccueil() {
   const [m, cat, cmd] = await Promise.all([api("moi"), api("catalogue"), api("commandes")]);
   S.profil = m.profil; S.cat = cat; S.cmd = cmd;
-  const s = m.solde, niv = niveau(cmd);
+  const s = m.solde, niv = niveau(cmd), total = s.EN_ATTENTE + s.PAYABLE + s.PAYE;
+  const part = niv.suiv ? Math.min(1, niv.xp / niv.suiv) : 1;
   const vedette = cat.slice().sort((a, b) => b.gain - a.gain)[0];
-  return "<h1>Bonjour, " + esc(m.profil.nom) + " !</h1><p class=\"sous\">Prêt à faire tes prochaines ventes ?</p>" +
-    '<h2>Ton portefeuille</h2><div class="carte nuit"><span class="etiq">Solde total</span><div class="gros">' + money(s.EN_ATTENTE + s.PAYABLE + s.PAYE) + "</div>" +
-    '<div class="trio"><span class="etiq">En attente<b class="or">' + money(s.EN_ATTENTE) + '</b></span><span class="etiq">Payable<b class="vert">' + money(s.PAYABLE) + '</b></span><span class="etiq">Déjà payé<b>' + money(s.PAYE) + "</b></span></div></div>" +
-    '<div class="carte"><div class="ligne"><span class="etiq">Ton taux de commission</span><span class="pastille p-or">Niveau ' + niv.num + '</span></div><div class="ligne"><span class="taux">' + pct(m.profil.taux) + '</span><span class="sous" style="margin:0">sur tes produits</span></div></div>' +
-    '<a class="carte ligne" href="#/top"><span><b>♛ Classement de la semaine</b><br><span class="sous" style="margin:0">Tu es actuellement</span></span><span class="taux">' + (m.rang ? m.rang.rang + "e" : "—") + "</span></a>" +
+  const stk = (n, t, cl) => '<img class="' + cl + '" src="sticker-' + n + '.webp" alt="" width="' + t + '" height="' + t + '">';
+  return '<div class="acc"><h1><span>Bonjour,</span> <span class="orange">' + esc(m.profil.nom) + (LANG === "en" ? "!" : " !") + '</span></h1><p class="sous">Prêt à faire tes prochaines ventes ?</p>' +
+    '<div class="carte solde">' + stk("argent", 92, "coin") + '<span class="etiq">Solde total</span><div class="gros" id="total" data-v="' + total + '">' + money(total) + "</div>" +
+    '<div class="trio"><span class="etiq">En attente<b class="or">' + money(s.EN_ATTENTE) + '</b></span><span class="etiq">Payable<b>' + money(s.PAYABLE) + '</b></span><span class="etiq">Déjà payé<b>' + money(s.PAYE) + "</b></span></div></div>" +
+    '<div class="carte"><div class="ligne"><span><span class="pastille p-or">Niveau ' + niv.num + "</span> <b>" + niv.nom + '</b></span><span class="etiq">' + nombre(niv.xp) + (niv.suiv ? " / " + nombre(niv.suiv) : "") + " XP</span></div>" +
+    '<div class="piste" style="--p:' + part.toFixed(3) + '"><i></i>' + stk("fusee", 48, "fusee") + "</div>" +
+    '<p class="info">' + (niv.suiv ? "Plus que " + nombre(niv.suiv - niv.xp) + " XP pour le niveau " + (niv.num + 1) + ". Chaque vente livrée donne 100 XP." : "Tu es au sommet. Bravo, Roi du marché !") + "</p>" +
+    '<div class="ligne tx"><span class="etiq">Ton taux de commission</span><span class="taux">' + pct(m.profil.taux) + "</span></div></div>" +
+    '<a class="carte ligne" href="#/top">' + stk("trophee", 48, "ic") + '<span class="grow"><b>Classement de la semaine</b><br><span class="etiq">Tu es actuellement</span></span><span class="taux">' + (m.rang ? m.rang.rang + "e" : "—") + "</span></a>" +
     '<a class="btn" href="#/boutique">Partager un produit</a>' +
     (vedette ? '<h2>À ne pas manquer</h2><a class="carte prod" href="#/produit/' + esc(vedette.id) + '"><div class="vig">' + vignette(vedette) + '</div><div class="corps"><b class="nom">' + esc(vedette.nom) + '</b><div class="vert"><b>Gain estimé : ' + money(vedette.gain) + '</b></div><span class="orange"><b>Voir le produit</b></span></div></a>' : "") +
-    '<h2>Suivi</h2><a class="carte ligne" href="#/commandes"><b>Mes commandes</b><span class="orange">' + cmd.length + "</span></a>";
+    '<h2>Suivi</h2><a class="carte ligne" href="#/commandes">' + stk("sac", 44, "ic") + '<b class="grow">Mes commandes</b><span class="taux">' + cmd.length + "</span></a></div>";
+}
+
+/* Le solde monte de 0 jusqu'à sa vraie valeur (seulement quand il a changé) */
+function compterSolde() {
+  const el = document.getElementById("total");
+  if (!el) return;
+  const v = Number(el.dataset.v);
+  if (v === S.vuSolde || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  S.vuSolde = v;
+  const t0 = performance.now();
+  (function pas(t) {
+    const p = Math.max(0, Math.min(1, (t - t0) / 1300));
+    el.textContent = money(v * (1 - Math.pow(1 - p, 3)));
+    if (p < 1 && el.isConnected) requestAnimationFrame(pas);
+  })(t0);
 }
 
 const vignette = p => p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : esc((p.nom || "?")[0]);
@@ -662,6 +705,7 @@ async function route() {
     app.innerHTML = html + nav(page);
     traduireApp();
     if (page === "top") majChrono();
+    if (page === "accueil") compterSolde();
     if (page === "profil") boutonGoogle();
     window.scrollTo(0, 0);
   } catch (e) {
