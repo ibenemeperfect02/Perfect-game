@@ -33,6 +33,8 @@ section{scroll-margin-top:80px}
 .logo svg{width:38px;height:38px;flex:0 0 38px;filter:drop-shadow(0 4px 8px rgba(26,71,255,.35))}
 .logo small{display:block;font-size:inherit}
 .logo b{color:var(--or)}
+.kg{display:none;font-style:normal}
+html[lang="en"] .kg{display:inline}
 .logo img.logo-img{max-height:42px;width:auto}
 .top nav{display:none;gap:28px;color:var(--gris);font-weight:700;font-size:14px}
 .top nav a:hover{color:var(--texte)}
@@ -61,12 +63,12 @@ section{scroll-margin-top:80px}
 /* héros */
 .hero{padding:92px 0 36px;text-align:center}
 .sticks{display:flex;justify-content:center;align-items:center;margin:0 auto 18px;max-width:100%}
-.stk{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:5px 15px 5px 6px;font-weight:900;font-size:14px;box-shadow:0 10px 24px rgba(20,40,120,.18);white-space:nowrap;animation:pop .6s cubic-bezier(.2,1.5,.3,1) both,flt 5s ease-in-out .6s infinite}
-.stk img{width:34px;height:34px;display:block}
-.stk.g{--r:-7deg;margin-right:-14px}
-.stk.d{--r:6deg;margin-left:-14px;animation-delay:.15s,.75s;animation-duration:.6s,6s}
+.stk{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:4px 12px 4px 5px;font-weight:900;font-size:13px;box-shadow:0 10px 24px rgba(20,40,120,.18);white-space:nowrap;animation:pop .6s cubic-bezier(.2,1.5,.3,1) both,flt 5s ease-in-out .6s infinite}
+.stk img{width:30px;height:30px;display:block}
+.stk.g{--r:-7deg;margin-right:-4px}
+.stk.d{--r:6deg;margin-left:-4px;animation-delay:.15s,.75s;animation-duration:.6s,6s}
 @keyframes flt{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-9px) rotate(calc(var(--r) + 3deg))}}
-.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ligne);border-radius:99px;padding:10px 16px;font-size:11px;font-weight:800;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:var(--gris);box-shadow:var(--ombre)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ligne);border-radius:99px;padding:9px 11px;font-size:10px;font-weight:800;letter-spacing:.05em;white-space:nowrap;text-transform:uppercase;color:var(--gris);box-shadow:var(--ombre)}
 .pill::before,.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--or);flex:0 0 9px}
 .accroche{margin:20px 0 14px;color:var(--or2);font-weight:800;font-size:15px}
 h1{font-size:clamp(31px,9.2vw,60px);line-height:1.04;letter-spacing:-.035em;margin:0 0 16px;font-weight:900}
@@ -79,8 +81,8 @@ h1 .m{display:inline-block;animation:monte .7s both;animation-delay:calc(var(--i
 .lead{font-size:18px;color:var(--gris);max-width:520px;margin:0 auto 28px;animation:monte .8s .7s both}
 .cta-col{display:flex;flex-direction:column;align-items:center;gap:16px;animation:monte .8s .9s both}
 .lien-sec{color:var(--gris);font-weight:700;font-size:16px;border-bottom:2px solid #C3CBE0;padding-bottom:2px}
-.note{display:flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:700;color:var(--gris);margin:18px 0 0}
-.note svg{width:22px;height:22px;flex:0 0 22px}
+.note{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--gris);margin:18px 0 0}
+.note svg{width:22px;height:22px;display:inline-block;vertical-align:-6px;margin-right:8px}
 .preuve{text-align:center;display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 0}
 .avatars{display:flex;flex:0 0 auto}
 .avatars img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-left:-12px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
@@ -170,17 +172,26 @@ h1 .m{display:inline-block;animation:monte .7s both;animation-delay:calc(var(--i
 .niv{max-width:640px;margin:34px auto 0;background:#fff;border:1px solid var(--ligne);border-radius:36px;padding:48px 22px 30px;box-shadow:var(--ombre);text-align:center;position:relative}
 .niv h3{font-size:clamp(24px,6.4vw,34px);line-height:1.12;letter-spacing:-.025em;margin:0 0 8px;font-weight:900}
 .niv-s{margin:0 0 30px;color:var(--gris);font-size:16px}
-.podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;align-items:end;max-width:430px;margin:0 auto;padding-top:12px}
-.podium .col{display:flex;flex-direction:column;justify-content:flex-end}
-.podium .c{position:relative;border-radius:20px 20px 6px 6px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 2px 8px;color:var(--texte);font-weight:900;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 12px 22px rgba(20,40,120,.14)}
-.podium .c::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,rgba(255,255,255,.5),rgba(255,255,255,0) 45%);pointer-events:none}
-.js .niv.vu .podium .c{height:var(--h)}
-.podium .c b{font-size:21px;line-height:1.1}
-.podium .p1{background:linear-gradient(180deg,#FFD866,#FF9A1F);--h:128px}
-.podium .p2{background:linear-gradient(180deg,#F1EEEA,#BDB5AE);--h:96px}
-.podium .p3{background:linear-gradient(180deg,#F5CDA9,#CC8454);--h:78px}
-.podium .med{position:absolute;z-index:1;top:-16px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;border:3px solid #fff;box-shadow:0 4px 10px rgba(20,40,120,.25);background:#fff}
-.podium .cr{display:block;width:30px;height:30px;margin:0 auto 22px;fill:#FFB020;filter:drop-shadow(0 4px 8px rgba(255,176,32,.55))}
+.jauge{position:relative;max-width:300px;margin:0 auto}
+.jauge svg{display:block;width:100%;height:auto;overflow:visible}
+.j-fond{fill:none;stroke:#E6ECFB;stroke-width:18;stroke-linecap:round}
+.j-prog{fill:none;stroke:url(#gj);stroke-width:18;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset 2.2s cubic-bezier(.3,.8,.2,1) .3s}
+.js .niv.vu .j-prog{stroke-dashoffset:25.1}
+.j-aig{transform-origin:120px 120px;transform:rotate(-90deg);transition:transform 2.2s cubic-bezier(.3,1.3,.3,1) .3s}
+.js .niv.vu .j-aig{transform:rotate(75.6deg)}
+.j-val{margin-top:-20px;text-align:center}
+.j-val b{display:block;font-size:46px;line-height:1;letter-spacing:-.03em;background:linear-gradient(100deg,#3D6BFF,var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.j-val small{display:block;color:var(--gris);font-size:13px;font-weight:700;margin-top:6px}
+.paliers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:30px auto 0;max-width:340px}
+.pal{text-align:center;opacity:0;transform:translateY(16px) scale(.8);transition:opacity .5s,transform .6s cubic-bezier(.2,1.5,.3,1)}
+.js .niv.vu .pal{opacity:1;transform:none}
+.pal:nth-child(1){transition-delay:.6s}.pal:nth-child(2){transition-delay:1.1s}.pal:nth-child(3){transition-delay:1.6s}.pal:nth-child(4){transition-delay:2.1s}
+.pal .bu{width:60px;height:60px;margin:0 auto 7px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff,#EEF3FF 70%,#DCE6FF);box-shadow:0 10px 20px rgba(20,40,120,.16)}
+.pal .bu img{width:42px;height:42px;display:block}
+.pal b{display:block;font-size:15px;line-height:1.1}
+.pal span{font-size:12px;color:var(--gris);font-weight:700}
+.pal.sommet .bu{box-shadow:0 0 0 3px #FFD25E,0 0 24px rgba(255,176,32,.7);animation:lueur 2s ease-in-out 2.6s infinite}
+@keyframes lueur{50%{box-shadow:0 0 0 3px #FFD25E,0 0 40px rgba(255,176,32,1)}}
 .coin{position:absolute;top:-38px;right:-6px;width:96px;height:96px;transform:rotate(12deg);filter:drop-shadow(0 12px 14px rgba(11,43,214,.3));animation:flotte2 5.5s ease-in-out infinite;pointer-events:none}
 .coin.gauche{right:auto;left:-6px;transform:rotate(-10deg)}
 .badgeniv{margin:30px 0 24px}
@@ -243,7 +254,9 @@ footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8A93AB
   *,*::before,*::after{animation:none!important;transition:none!important}
   .caret{display:none}
   .js .rev{opacity:1;transform:none}
-  .js .niv .podium .c{height:var(--h)}
+  .js .niv .j-prog{stroke-dashoffset:25.1}
+  .js .niv .j-aig{transform:rotate(75.6deg)}
+  .js .niv .pal{opacity:1;transform:none}
   .roule{animation:none;flex-wrap:wrap;white-space:normal}
   .piste{white-space:normal}
   .chip{position:static;opacity:1;transform:none;margin:6px auto}
@@ -258,7 +271,7 @@ footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8A93AB
   <div class="wrap">
     <a class="logo" href="#haut" aria-label="Le Roi du Marché, retour en haut" id="logo-haut">
       <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gcr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E93FF"/><stop offset="1" stop-color="#0B2BD6"/></linearGradient></defs><path fill="url(#gcr)" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/><rect x="5" y="20" width="14" height="2" rx="1" fill="url(#gcr)"/></svg>
-      <span><small>LE ROI</small><small>DU <b>MARCHÉ</b></small></span>
+      <span><small>LE ROI</small><small>DU <b>MARCHÉ</b><em class="kg"> KING</em></small></span>
     </a>
     <nav aria-label="Sections"><a href="#produits">Produits</a><a href="#comment">Comment ça marche</a><a href="#gains">Tes gains</a><a href="#faq">Questions</a></nav>
     <div class="acts">
@@ -284,7 +297,7 @@ footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8A93AB
       <a class="bt pulse" href="app.html#/inscription" data-compte><span data-k="hero_bouton">Devenir joueur</span> <span aria-hidden="true">→</span></a>
       <a class="lien-sec" href="app.html#/connexion" data-connexion>ou connecte-toi</a>
     </div>
-    <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#12A06A" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-k="hero_note">Inscription gratuite • Sans stock, sans investissement</span></p>
+    <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#12A06A" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-k="hero_note">Inscription gratuite • Sans stock</span></p>
     <div class="preuve"><div class="avatars" id="avatars" hidden></div><div><b data-k="bande_badge">Gains suivis en temps réel</b><span data-k="bande_texte">Rejoins une nouvelle génération de joueurs</span></div></div>
     <div class="scene" aria-hidden="true">
       <div class="halo"></div>
@@ -336,10 +349,15 @@ footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8A93AB
       <img class="coin" src="sticker-trophee.webp" alt="" width="96" height="96">
       <h3 data-k="niveaux_titre">Chaque vente te fait progresser</h3>
       <p class="niv-s">Plus tu livres, plus ton pourcentage monte.</p>
-      <div class="podium" aria-label="Taux de commission selon le classement de la semaine">
-        <div class="col"><div class="c p2"><span class="med">2</span><b><span data-to="18">0</span> %</b></div></div>
-        <div class="col"><svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg><div class="c p1"><span class="med">1</span><b><span data-to="23">0</span> %</b></div></div>
-        <div class="col"><div class="c p3"><span class="med">3</span><b><span data-to="14">0</span> %</b></div></div>
+      <div class="jauge" role="img" aria-label="Commission du premier de la semaine : 23 %">
+        <svg viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="gj" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E93FF"/><stop offset=".6" stop-color="#1A47FF"/><stop offset="1" stop-color="#FFB020"/></linearGradient></defs><path class="j-fond" d="M20 120A100 100 0 0 1 220 120"/><path class="j-prog" d="M20 120A100 100 0 0 1 220 120"/><g class="j-aig"><path d="M120 120V42" stroke="#0B0F1A" stroke-width="5" stroke-linecap="round"/></g><circle cx="120" cy="120" r="12" fill="#0B0F1A"/><circle cx="120" cy="120" r="4.5" fill="#fff"/></svg>
+        <div class="j-val"><b><span data-to="23">0</span> %</b><small>Taux du n°1 de la semaine</small></div>
+      </div>
+      <div class="paliers">
+        <div class="pal"><div class="bu"><img src="sticker-sac.webp" alt="" width="42" height="42"></div><b>10 %</b><span>Base</span></div>
+        <div class="pal"><div class="bu"><img src="sticker-badge.webp" alt="" width="42" height="42"></div><b>14 %</b><span>3e</span></div>
+        <div class="pal"><div class="bu"><img src="sticker-trophee.webp" alt="" width="42" height="42"></div><b>18 %</b><span>2e</span></div>
+        <div class="pal sommet"><div class="bu"><img src="sticker-podium.webp" alt="" width="42" height="42"></div><b>23 %</b><span>1er</span></div>
       </div>
       <div class="badgeniv">
         <img src="sticker-badge.webp" alt="" width="124" height="124">
@@ -428,7 +446,7 @@ footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8A93AB
 <footer>
   <div class="wrap">
     <div class="ligne">
-      <a class="logo" href="#haut" id="logo-bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1A47FF" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg><span><small>LE ROI</small><small>DU <b>MARCHÉ</b></small></span></a>
+      <a class="logo" href="#haut" id="logo-bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1A47FF" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg><span><small>LE ROI</small><small>DU <b>MARCHÉ</b><em class="kg"> KING</em></small></span></a>
       <span data-k="footer_slogan">Vends. Progresse. Gagne.</span>
       <span data-k="footer_phrase">Ensemble, construisons un commerce gagnant en Afrique !</span>
     </div>
@@ -445,11 +463,12 @@ const $ = id => document.getElementById(id);
 /* ---------- Langue : français / anglais (Nigeria, naira) ---------- */
 let LANG = "fr";
 const EN = {
-  "Gains": "Cash", "Inscription gratuite • Sans stock, sans investissement": "Free sign-up • No stock, no investment",
+  "Gains": "Cash", "Inscription gratuite • Sans stock": "Free sign-up • No stock",
   "Copie le texte de vente et diffuse ton lien : en vidéo, sur WhatsApp ou de bouche à oreille. Chaque commande passée avec ton lien te rapporte une commission.": "Copy the sales text and spread your link: in videos, on WhatsApp or by word of mouth. Every order placed through your link earns you a commission.",
   "Virement bancaire": "Bank transfer", "📦 Aucun stock": "📦 No stock", "🚚 Livraison gérée": "🚚 Delivery handled",
   "📊 Gains en temps réel": "📊 Real-time earnings", "🏆 Classement chaque semaine": "🏆 Weekly leaderboard", "🎮 Niveaux à débloquer": "🎮 Levels to unlock",
-  "Le Roi du Marché · Le jeu où tu gagnes à chaque livraison": "Le Roi du Marché · The game where you earn on every delivery",
+  "Le Roi du Marché · Le jeu où tu gagnes à chaque livraison": "The Market King · The game where you earn on every delivery",
+  "LE ROI": "THE", "DU": "\u200b", "MARCHÉ": "MARKET",
   "Joue, partage des produits avec ton lien personnel et touche une commission sur chaque vente livrée. Inscription gratuite, paiement par Wave, Orange Money, MTN Money ou virement.": "Play, share products with your personal link and earn a commission on every delivered sale. Free sign-up, paid by Wave, Orange Money, MTN Money or bank transfer.",
   "Produits": "Products", "Comment ça marche": "How it works", "Tes gains": "Your earnings", "Questions": "FAQ",
   "Connexion": "Log in", "Devenir joueur": "Become a player", "ou connecte-toi": "or log in",
@@ -477,7 +496,8 @@ const EN = {
   "Règles claires": "Clear rules", "Commande refusée : pas de commission.": "Order refused: no commission.",
   "Classement": "Leaderboard", "Chaque vente te fait progresser": "Every sale levels you up",
   "Plus tu livres, plus ton pourcentage monte.": "The more you deliver, the higher your percentage goes.",
-  "Taux de commission selon le classement de la semaine": "Commission rate by weekly ranking",
+  "Commission du premier de la semaine : 23 %": "Weekly #1 commission: 23%", "Taux du n°1 de la semaine": "Weekly #1 commission rate",
+  "Base": "Base", "3e": "3rd", "2e": "2nd", "1er": "1st",
   "Niveau 4": "Level 4", "Joueur confirmé !": "Confirmed player!", "Exemple de progression": "Example of progression",
   "Deviens un top joueur !": "Become a top player!",
   "Simulateur": "Simulator", "Calcule ton gain": "Calculate your earnings",
@@ -504,10 +524,10 @@ const EN = {
   "Prêt à lancer ta boutique ?": "Ready to launch your store?", "Créer mon compte": "Create my account",
   "Vends. Progresse. Gagne.": "Sell. Level up. Earn.",
   "Ensemble, construisons un commerce gagnant en Afrique !": "Together, let's build a winning business in Africa!",
-  "© 2026 Le Roi du Marché. Les gains dépendent des ventes livrées et ne sont pas garantis. Les montants et niveaux affichés sur cette page sont des exemples.": "© 2026 Le Roi du Marché. Earnings depend on delivered sales and are not guaranteed. Amounts and levels shown on this page are examples.",
+  "© 2026 Le Roi du Marché. Les gains dépendent des ventes livrées et ne sont pas garantis. Les montants et niveaux affichés sur cette page sont des exemples.": "© 2026 The Market King. Earnings depend on delivered sales and are not guaranteed. Amounts and levels shown on this page are examples.",
   "Partager mon lien": "Share my link", "Tu gagnes": "You earn",
   "Ouvrir le menu": "Open menu", "Fermer le menu": "Close menu", "Sections": "Sections",
-  "Le Roi du Marché, retour en haut": "Le Roi du Marché, back to top"
+  "Le Roi du Marché, retour en haut": "The Market King, back to top"
 };
 const tr = s => (LANG === "en" && EN[s]) || s;
 const ORIG = new WeakMap();
@@ -618,7 +638,8 @@ const FAQ_PAR_DEFAUT = $("faq-liste").innerHTML;
 /* Anciens textes encore envoyés par le serveur : remplacés ici, sans attendre la mise à jour du serveur */
 const VIEUX_TITRES = ["Vends en ligne.", "Gagne à chaque livraison.", "Joue et gagne"];
 const ANCIEN = {
-  "Inscription gratuite • Paiement à la livraison": "Inscription gratuite • Sans stock, sans investissement",
+  "Inscription gratuite • Paiement à la livraison": "Inscription gratuite • Sans stock",
+  "Inscription gratuite • Sans stock, sans investissement": "Inscription gratuite • Sans stock",
   "Copie le texte de vente avec ton lien personnel et publie-le.": "Copie le texte de vente et diffuse ton lien : en vidéo, sur WhatsApp ou de bouche à oreille. Chaque commande passée avec ton lien te rapporte une commission.",
   "Devenir vendeur": "Devenir joueur",
   "Rejoins une nouvelle génération de vendeurs": "Rejoins une nouvelle génération de joueurs",
