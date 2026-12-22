@@ -129,6 +129,11 @@ nav a.on{color:var(--orange)}
 @keyframes clign{50%{opacity:0}}
 @keyframes monte{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes notif{0%{opacity:0;transform:translateY(12px) scale(.9)}7%,42%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-10px) scale(.95)}}
+.lien{display:block;width:100%;background:none;border:0;padding:10px 0;font:inherit;font-weight:700;font-size:13px;color:var(--orange);cursor:pointer}
+.lien.droite{text-align:right;margin:-10px 0 8px}
+.ou{text-align:center;color:var(--gris);font-weight:700;margin:14px 0 10px}
+#gbtn{display:flex;justify-content:center}
+.aide{margin:0 0 14px;color:var(--gris);font-weight:600}.aide.ok{color:#0F8A62}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}.auth *{animation:none!important}.mots::after{display:none}.chip.c1{opacity:1}}
 </style>
 </head>
@@ -139,6 +144,16 @@ nav a.on{color:var(--orange)}
 /* ==== RÉGLAGE : colle ici l’URL de ton Web App GAS (celle qui finit par /exec). Vide = mode démo. ==== */
 const API_URL = "https://script.google.com/macros/s/AKfycbwLMf6KPL6bcYxU-kjyvMwYV4kxPGKULiXHYCA47ScDGTdvRHPzkyz6ygmRWzkYH-TR/exec";
 
+/* Identifiant Google (finit par .apps.googleusercontent.com). Vide = boutons Google cachés. */
+const GOOGLE_CLIENT_ID = "325970456440-97ke1n2e8gpr9e4t553mh687hpi4c587.apps.googleusercontent.com";
+const BANQUES = {
+  NG: ["Access Bank", "GTBank", "Zenith Bank", "First Bank", "UBA", "Fidelity", "FCMB", "Sterling", "Wema", "Stanbic IBTC", "Union Bank", "Ecobank", "Polaris", "Opay", "PalmPay", "Moniepoint", "Kuda"],
+  CI: ["Société Générale", "NSIA Banque", "Ecobank", "BICICI", "SIB", "Bank of Africa", "Orabank", "Coris Bank", "UBA", "BNI"],
+  SN: ["CBAO", "Société Générale", "Ecobank", "Bank of Africa", "BICIS", "BHS", "Orabank", "UBA"],
+  CM: ["Afriland First Bank", "BICEC", "Société Générale", "SCB Cameroun", "CCA Bank", "Ecobank", "UBA"],
+  ML: ["BDM", "Bank of Africa", "Ecobank", "BMS", "BIM", "Orabank", "Coris Bank", "UBA"]
+};
+const optionsBanque = pays => '<option value="">Choisis ta banque</option>' + BANQUES[pays].map(b => "<option>" + b + "</option>").join("") + '<option value="AUTRE">Autre banque</option>';
 const PAYS = { NG: ["Nigeria", "234"], CI: ["Côte d’Ivoire", "225"], SN: ["Sénégal", "221"], CM: ["Cameroun", "237"], ML: ["Mali", "223"] };
 const MODES = { WAVE: "Wave", ORANGE_MONEY: "Orange Money", MTN_MONEY: "MTN Money", VIREMENT: "Virement" };
 const NIVEAUX = [[0, "Débutant"], [100, "Apprenti"], [300, "Joueur"], [600, "Joueur confirmé"], [1000, "Expert"], [1600, "Maître joueur"], [2500, "Roi du marché"]];
@@ -190,7 +205,12 @@ const EN = {
   "Le serveur met trop de temps à répondre. Réessaie.": "The server is taking too long to respond. Try again.",
   "Réponse inattendue du serveur. Réessaie dans un instant.": "Unexpected server response. Try again in a moment.",
   "Pas de connexion. Vérifie ton réseau et réessaie.": "No connection. Check your network and try again.",
-  "Content de te voir,": "Good to see you,", "Rejoins le jeu,": "Join the game,",
+  "Content de te voir,": "Good to see you,", "PIN oublié ?": "Forgot your PIN?", "Retour à la connexion": "Back to log in", "ou": "or",
+  "Écris ton nouveau PIN, puis touche Google avec le compte lié à ton profil.": "Type your new PIN, then tap Google with the account linked to your profile.",
+  "Nouveau code PIN (4 à 6 chiffres)": "New PIN code (4 to 6 digits)", "✓ Google lié. Complète ton inscription.": "✓ Google linked. Finish signing up.",
+  "Ta banque": "Your bank", "Choisis ta banque": "Choose your bank", "Autre banque": "Other bank", "Nom de ta banque": "Your bank's name",
+  "Indique ta banque": "Enter your bank", "Compte Google non reconnu": "Google account not recognised", "Ce compte Google est deja lie": "This Google account is already linked", "Aucun compte lie a ce compte Google": "No profile is linked to this Google account", "Ce numero est deja inscrit": "This number is already registered", "Écris ton numéro de compte": "Enter your account number", "Compte Google lié.": "Google account linked.",
+  "Récupération du PIN": "PIN recovery", "✓ Compte Google lié.": "✓ Google account linked.", "Lie ton compte Google pour retrouver ton accès si tu oublies ton PIN.": "Link your Google account to get back in if you forget your PIN.", "Rejoins le jeu,": "Join the game,",
   "joueur.": "player.", "futur Roi.": "future King.", "champion.": "champion.",
   "Commande livrée": "Order delivered", "Commission créditée": "Commission credited",
   "Action inconnue": "Unknown action", "Session invalide": "Invalid session", "Session expiree": "Session expired", "Acces refuse": "Access denied",
@@ -393,7 +413,7 @@ const nav = page => '<nav aria-label="Navigation">' + [["accueil", "Accueil"], [
 }).join("") + "</nav>";
 
 function vAuth() {
-  const ins = S.mode === "inscription";
+  const ins = S.mode === "inscription", oubli = S.mode === "pin";
   const pays = store.get("pays") || "NG";
   const options = Object.keys(PAYS).map(k => '<option value="' + k + '"' + (k === pays ? " selected" : "") + ">" + PAYS[k][0] + " (+" + PAYS[k][1] + ")</option>").join("");
   const modes = Object.keys(MODES).map(k => '<option value="' + k + '">' + MODES[k] + "</option>").join("");
@@ -405,16 +425,22 @@ function vAuth() {
     '<div class="scene" aria-hidden="true"><div class="halo"></div><img class="centre-s" src="sticker-podium.webp" alt="" width="140" height="140">' +
     bulle("b1", "trophee") + bulle("b2", "argent") + bulle("b3", "lien") +
     '<div class="chip c1"><i>✓</i>Commande livrée</div><div class="chip c2"><i>★</i>Commission créditée</div></div>' +
-    '<h1 class="a-titre"><span>' + (ins ? "Rejoins le jeu," : "Content de te voir,") + '</span><span class="mots" id="mots">joueur.</span></h1>' +
+    '<h1 class="a-titre"><span>' + (oubli ? "PIN oublié ?" : ins ? "Rejoins le jeu," : "Content de te voir,") + '</span><span class="mots" id="mots">joueur.</span></h1>' +
+    (oubli ? '<div class="carte"><p class="aide">Écris ton nouveau PIN, puis touche Google avec le compte lié à ton profil.</p>' +
+      '<label class="champ">Nouveau code PIN (4 à 6 chiffres)<input id="f-pin-n" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>' +
+      '<p class="erreur" id="f-err" role="alert"></p><div id="gbtn"></div><button type="button" class="lien" data-act="mode" data-v="connexion">Retour à la connexion</button></div></section>' :
     '<form class="carte" data-form="auth" novalidate>' +
     '<div class="onglets"><button type="button" data-act="mode" data-v="connexion" class="' + (ins ? "" : "on") + '">Connexion</button><button type="button" data-act="mode" data-v="inscription" class="' + (ins ? "on" : "") + '">Inscription</button></div>' +
-    (ins ? '<label class="champ">Ton prénom ou pseudo<input id="f-nom" autocomplete="nickname" maxlength="40"></label>' : "") +
+    (ins && S.google ? '<p class="aide ok">✓ Google lié. Complète ton inscription.</p>' : "") +
+    (ins ? '<label class="champ">Ton prénom ou pseudo<input id="f-nom" autocomplete="nickname" maxlength="40" value="' + esc(S.google ? S.google.nom : "") + '"></label>' : "") +
     '<label class="champ">Pays<select id="f-pays">' + options + "</select></label>" +
     '<label class="champ">Numéro de téléphone<input id="f-tel" inputmode="tel" autocomplete="tel-national" placeholder="Ton numéro"></label>' +
     '<label class="champ">Code PIN (4 à 6 chiffres)<input id="f-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="' + (ins ? "new-password" : "current-password") + '"></label>' +
-    (ins ? '<label class="champ">Comment veux-tu être payé ?<select id="f-mode">' + modes + '</select></label><label class="champ">Numéro ou compte qui reçoit l’argent (vide = ton numéro)<input id="f-pay" inputmode="tel"></label>' : "") +
+    (ins ? "" : '<button type="button" class="lien droite" data-act="mode" data-v="pin">PIN oublié ?</button>') +
+    (ins ? '<label class="champ">Comment veux-tu être payé ?<select id="f-mode">' + modes + '</select></label><label class="champ">Numéro ou compte qui reçoit l’argent (vide = ton numéro)<input id="f-pay" inputmode="tel"></label>' +
+      '<div id="z-banque" hidden><label class="champ">Ta banque<select id="f-banque">' + optionsBanque(pays) + '</select></label><label class="champ" id="z-autre" hidden>Nom de ta banque<input id="f-autre" maxlength="40"></label></div>' : "") +
     '<p class="erreur" id="f-err" role="alert"></p>' +
-    '<button class="btn" type="submit" id="f-ok">' + (ins ? "Créer mon compte" : "Me connecter") + "</button></form></section>";
+    '<button class="btn" type="submit" id="f-ok">' + (ins ? "Créer mon compte" : "Me connecter") + '</button><div id="gzone" hidden><p class="ou">ou</p><div id="gbtn"></div></div></form></section>');
 }
 
 function taperMots() {
@@ -432,6 +458,51 @@ function taperMots() {
   })();
 }
 
+function ouvrirSession(r, pays) {
+  S.token = r.token; S.profil = r.profil; S.google = null; S.mode = "connexion";
+  langueSelonPays(r.profil.pays);
+  store.set("token", r.token);
+  store.set("profil", JSON.stringify(r.profil));
+  store.set("pays", pays || r.profil.pays);
+  location.hash = "#/accueil";
+  route();
+}
+
+/* ---------- Google ---------- */
+function boutonGoogle() {
+  const el = document.getElementById("gbtn");
+  if (!el || !GOOGLE_CLIENT_ID) return;
+  if (!window.google || !google.accounts) {
+    if (!document.getElementById("gsi")) {
+      const sc = document.createElement("script");
+      sc.id = "gsi"; sc.src = "https://accounts.google.com/gsi/client"; sc.onload = boutonGoogle;
+      sc.onerror = () => sc.remove();
+      document.head.appendChild(sc);
+    }
+    return;
+  }
+  const zone = document.getElementById("gzone");
+  if (zone) zone.hidden = false;
+  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: retourGoogle });
+  google.accounts.id.renderButton(el, { theme: "outline", size: "large", shape: "pill", text: "continue_with", locale: LANG, width: Math.min(el.parentNode.clientWidth - 36, 360) });
+}
+async function retourGoogle(rep) {
+  const err = document.getElementById("f-err");
+  const credential = rep.credential;
+  try {
+    if (S.token) { S.profil = (await api("lier_google", { credential: credential })).profil; toast("Compte Google lié."); route(); return; }
+    if (S.mode === "pin") {
+      const pin = document.getElementById("f-pin-n").value.trim();
+      if (!/^\d{4,6}$/.test(pin)) { err.textContent = trad("Le code PIN doit avoir 4 a 6 chiffres"); return; }
+      ouvrirSession(await api("pin_nouveau", { credential: credential, pin: pin }));
+      return;
+    }
+    const r = await api("google", { credential: credential });
+    if (r.nouveau) { S.google = { credential: credential, nom: r.nom }; S.mode = "inscription"; route(); }
+    else ouvrirSession(r);
+  } catch (e) { if (err) err.textContent = trad(e.message); else toast(e.message); }
+}
+
 async function envoyerAuth() {
   const $ = id => document.getElementById(id);
   const ins = S.mode === "inscription";
@@ -446,20 +517,19 @@ async function envoyerAuth() {
     data.pays = pays;
     data.mode_paiement = $("f-mode").value;
     data.numero_paiement = $("f-pay").value.trim() || telephone;
+    if (data.mode_paiement === "VIREMENT") {
+      data.banque = $("f-banque").value === "AUTRE" ? $("f-autre").value.trim() : $("f-banque").value;
+      if (!data.banque) { $("f-err").textContent = trad("Indique ta banque"); return; }
+      if (!$("f-pay").value.trim()) { $("f-err").textContent = trad("Écris ton numéro de compte"); return; }
+    }
+    if (S.google) data.credential = S.google.credential;
   }
   const bouton = $("f-ok");
   bouton.disabled = true;
   $("f-err").textContent = "";
   try {
     const r = await api(ins ? "inscription" : "connexion", data);
-    S.token = r.token;
-    S.profil = r.profil;
-    langueSelonPays(r.profil.pays);
-    store.set("token", r.token);
-    store.set("profil", JSON.stringify(r.profil));
-    store.set("pays", pays);
-    location.hash = "#/accueil";
-    route();
+    ouvrirSession(r, pays);
   } catch (e) {
     $("f-err").textContent = trad(e.message);
     bouton.disabled = false;
@@ -547,7 +617,7 @@ async function vGains() {
     '<div class="carte nuit"><span class="etiq">Total des commissions</span><div class="gros">' + money(total) + '</div><div class="ligne" style="border-top:1px solid rgba(255,255,255,.14);padding-top:12px"><span class="etiq">Payable</span><b class="vert">' + money(s.PAYABLE) + "</b></div></div>" +
     '<button class="btn" data-act="paiement"' + (peut ? "" : " disabled") + ">Demander mon paiement</button>" + (note ? '<p class="info">' + esc(note) + "</p>" : "") +
     "<h2>Historique des commissions</h2>" + hist +
-    '<p class="info">Paiement via ' + esc(MODES[m.profil.mode_paiement] || m.profil.mode_paiement) + " au " + esc(m.profil.numero_paiement) + ".</p>";
+    '<p class="info">Paiement via ' + esc(MODES[m.profil.mode_paiement] || m.profil.mode_paiement) + " au " + esc(m.profil.numero_paiement) + (m.profil.banque ? " (" + esc(m.profil.banque) + ")" : "") + ".</p>";
 }
 
 async function vProfil() {
@@ -561,6 +631,7 @@ async function vProfil() {
     "<h2>Tes badges</h2><div class=\"badges\">" + badges(cmd, m.rang).map(b => '<div class="badge ' + (b.ok ? "" : "off") + '"><i aria-hidden="true">' + b.ic + "</i><div><b>" + b.n + "</b><small>" + b.d + "</small></div></div>").join("") + "</div>" +
     '<h2>Ton lien personnel</h2><div class="carte ligne"><b>Code : ' + esc(m.profil.code_ref) + '</b><span class="info" style="margin:0">ajouté à chaque lien que tu partages</span></div>' +
     '<h2>Mon compte</h2><a class="carte ligne" href="#/gains"><b>Mes gains</b><span class="vert">' + money(m.solde.PAYABLE) + ' payable</span></a><a class="carte ligne" href="#/commandes"><b>Mes commandes</b><span class="orange">' + cmd.length + "</span></a>" +
+    (GOOGLE_CLIENT_ID ? '<h2>Récupération du PIN</h2><div class="carte">' + (m.profil.google ? '<span class="info">✓ Compte Google lié.</span>' : '<p class="info">Lie ton compte Google pour retrouver ton accès si tu oublies ton PIN.</p><div id="gbtn"></div>') + "</div>" : "") +
     '<h2>Langue</h2><div class="carte ligne"><span class="info" style="margin:0">Choisis la langue de l’application.</span><button type="button" class="mini" data-act="langue">🌐 ' + (LANG === "en" ? "Français" : "English") + '</button></div>' +
     '<button class="btn nuit" data-act="deconnexion" style="margin-top:8px">Me déconnecter</button>';
 }
@@ -576,6 +647,7 @@ async function route() {
     app.innerHTML = vAuth();
     traduireApp();
     S.tape = setTimeout(taperMots, 1800);
+    boutonGoogle();
     return;
   }
   const morceaux = (location.hash.replace(/^#\//, "") || "accueil").split("/");
@@ -590,6 +662,7 @@ async function route() {
     app.innerHTML = html + nav(page);
     traduireApp();
     if (page === "top") majChrono();
+    if (page === "profil") boutonGoogle();
     window.scrollTo(0, 0);
   } catch (e) {
     if (moi !== compteur || !S.token) return;
@@ -627,6 +700,14 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("submit", e => {
   if (e.target.dataset.form === "auth") { e.preventDefault(); envoyerAuth(); }
+});
+document.addEventListener("change", e => {
+  const $ = id => document.getElementById(id), id = e.target.id;
+  if (!$("f-banque")) return;
+  if (id === "f-pays") $("f-banque").innerHTML = optionsBanque(e.target.value);
+  $("z-banque").hidden = $("f-mode").value !== "VIREMENT";
+  $("z-autre").hidden = $("f-banque").value !== "AUTRE";
+  if (id === "f-pays" || id === "f-mode") traduireApp();
 });
 document.addEventListener("input", e => {
   if (e.target.id !== "recherche") return;
