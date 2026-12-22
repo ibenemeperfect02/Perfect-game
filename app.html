@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#151B2D">
+<meta name="theme-color" content="#F6F8FF">
 <meta name="robots" content="noindex">
 <title>Le Roi du Marché</title>
 <style>
@@ -47,15 +47,9 @@ h2{font-size:13px;font-weight:700;color:var(--gris);margin:24px 0 10px}
 .champ{display:block;margin-bottom:14px;font-size:12px;font-weight:700;color:var(--gris)}
 .champ input,.champ select{display:block;width:100%;margin-top:6px;border:1px solid var(--ligne);background:var(--fond);border-radius:16px;padding:15px;font-family:inherit;font-size:16px;color:var(--texte)}
 .erreur{color:var(--rouge);font-weight:600;min-height:1.2em;margin:0 0 10px}
-.auth{padding-top:56px;position:relative}
-.langue{position:absolute;top:14px;right:0;border:0;border-radius:99px;padding:9px 16px;font:inherit;font-weight:700;font-size:13px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
-.marque{font-size:22px;font-weight:800;letter-spacing:.06em;text-align:center;margin:10px 0 4px}
-.couronne{display:block;width:54px;height:54px;margin:0 auto;fill:var(--or)}
 .onglets{display:flex;background:var(--fond);border-radius:16px;padding:4px;margin-bottom:18px}
 .onglets button{flex:1;border:0;border-radius:12px;padding:11px;font-family:inherit;font-weight:700;background:none;color:var(--gris);cursor:pointer}
 .onglets button.on{background:var(--nuit);color:#fff}
-.auth .carte{color:var(--texte)}
-.auth .sous{color:#AEB5CC}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;display:flex;background:#fff;border-top:1px solid var(--ligne);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
 body.sombre nav{background:var(--nuit2);border-color:rgba(255,255,255,.1)}
 nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--gris)}
@@ -95,7 +89,47 @@ nav a.on{color:var(--orange)}
 .info{font-size:12px;color:var(--gris);margin:10px 4px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);max-width:min(440px,calc(100% - 32px));background:var(--nuit);color:#fff;padding:13px 18px;border-radius:16px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+/* ---------- Connexion / inscription ---------- */
+.auth{--bleu2:#0B2BD6;--encre:#0B0F1A;--bord:#E1E7F8;position:relative;color:var(--encre)}
+.auth::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 45% at 50% 0%,rgba(150,182,255,.45),transparent 70%)}
+.a-top{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:15px;line-height:1.02}
+.logo svg{width:36px;height:36px;fill:var(--orange)}
+.logo small{display:block;font-size:inherit}.logo b{color:var(--orange)}
+.langue{border:1px solid var(--bord);border-radius:16px;height:44px;padding:0 14px;font:inherit;font-weight:800;font-size:13px;background:#fff;color:var(--encre);cursor:pointer}
+.scene{position:relative;height:172px;max-width:340px;margin:4px auto 0}
+.halo{position:absolute;inset:0 16%;border-radius:50%;background:radial-gradient(circle,rgba(26,71,255,.28),transparent 68%);animation:respire 4.5s ease-in-out infinite}
+.centre-s{position:absolute;left:calc(50% - 70px);top:8px;width:140px;height:140px;animation:flotte 5s ease-in-out infinite}
+.bulle{position:absolute;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff,#EEF3FF 70%,#DCE6FF);box-shadow:0 10px 22px rgba(20,40,120,.18);animation:bulle var(--d) ease-in-out infinite}
+.bulle img{width:48px;height:48px}
+.b1{left:0;top:10px;--d:6.4s}.b2{right:0;top:2px;--d:7.2s}.b3{right:6px;top:94px;--d:5.6s}
+.chip{position:absolute;left:0;bottom:4px;display:flex;align-items:center;gap:7px;white-space:nowrap;background:#fff;border-radius:99px;padding:7px 13px 7px 8px;font-weight:800;font-size:12.5px;box-shadow:0 10px 24px rgba(20,40,120,.2);opacity:0;animation:notif 7s ease-in-out 1s infinite}
+.chip i{font-style:normal;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#E3F6EE;color:#12A06A}
+.chip.c2{animation-delay:4.5s}.chip.c2 i{background:#FFF0D6;color:#C27A00}
+.a-titre{margin:8px 0 14px;text-align:center;font-size:27px;line-height:1.15;font-weight:900;letter-spacing:-.03em}
+.a-titre span{display:block}
+.a-titre .mots{color:var(--orange);min-height:1.15em}
+.mots::after{content:"";display:inline-block;width:3px;height:.86em;margin-left:4px;vertical-align:-.08em;background:var(--orange);animation:clign 1s steps(1) infinite}
+.auth .carte{border:1px solid var(--bord);border-radius:30px;box-shadow:0 14px 34px rgba(20,40,120,.1)}
+.auth .onglets{border-radius:99px;background:#F1F4FD}
+.auth .onglets button{border-radius:99px}
+.auth .onglets button.on{background:var(--orange);color:#fff}
+.auth .champ input,.auth .champ select{background:#F6F8FF;border-color:var(--bord);border-radius:18px}
+.auth .champ input:focus,.auth .champ select:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 4px rgba(26,71,255,.14)}
+.auth .btn{border-radius:99px;background:linear-gradient(180deg,#3D6BFF,var(--bleu2));box-shadow:0 12px 26px rgba(11,43,214,.32)}
+.auth .btn:active{transform:scale(.97)}
+.entree .centre-s{animation:apparait .8s cubic-bezier(.2,1.5,.3,1) both,flotte 5s ease-in-out .8s infinite}
+.entree .bulle{animation:apparait .7s cubic-bezier(.2,1.5,.3,1) var(--p) both,bulle var(--d) ease-in-out calc(var(--p) + .7s) infinite}
+.entree .carte{animation:monte .6s .2s both}
+.b1{--p:.15s}.b2{--p:.3s}.b3{--p:.45s}
+@keyframes apparait{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+@keyframes flotte{50%{transform:translateY(-9px) rotate(1.5deg)}}
+@keyframes bulle{25%{transform:translate(5px,-9px) rotate(3deg)}50%{transform:translate(-4px,-14px) rotate(-2deg)}75%{transform:translate(-6px,-5px) rotate(3deg)}}
+@keyframes respire{50%{transform:scale(1.12);opacity:.7}}
+@keyframes clign{50%{opacity:0}}
+@keyframes monte{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes notif{0%{opacity:0;transform:translateY(12px) scale(.9)}7%,42%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-10px) scale(.95)}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}.auth *{animation:none!important}.mots::after{display:none}.chip.c1{opacity:1}}
 </style>
 </head>
 <body>
@@ -156,6 +190,9 @@ const EN = {
   "Le serveur met trop de temps à répondre. Réessaie.": "The server is taking too long to respond. Try again.",
   "Réponse inattendue du serveur. Réessaie dans un instant.": "Unexpected server response. Try again in a moment.",
   "Pas de connexion. Vérifie ton réseau et réessaie.": "No connection. Check your network and try again.",
+  "Content de te voir,": "Good to see you,", "Rejoins le jeu,": "Join the game,",
+  "joueur.": "player.", "futur Roi.": "future King.", "champion.": "champion.",
+  "Commande livrée": "Order delivered", "Commission créditée": "Commission credited",
   "Action inconnue": "Unknown action", "Session invalide": "Invalid session", "Session expiree": "Session expired", "Acces refuse": "Access denied",
   "Numero de telephone invalide": "Invalid phone number", "Trop de tentatives, reessaie dans 15 minutes": "Too many attempts, try again in 15 minutes",
   "Compte introuvable": "Account not found", "Nom invalide": "Invalid name", "Le code PIN doit avoir 4 a 6 chiffres": "The PIN code must have 4 to 6 digits",
@@ -360,9 +397,15 @@ function vAuth() {
   const pays = store.get("pays") || "NG";
   const options = Object.keys(PAYS).map(k => '<option value="' + k + '"' + (k === pays ? " selected" : "") + ">" + PAYS[k][0] + " (+" + PAYS[k][1] + ")</option>").join("");
   const modes = Object.keys(MODES).map(k => '<option value="' + k + '">' + MODES[k] + "</option>").join("");
-  return '<section class="auth"><button type="button" class="langue" data-act="langue">🌐 ' + (LANG === "en" ? "Français" : "English") + "</button>" +
-    '<svg class="couronne" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>' +
-    '<p class="marque">LE ROI DU MARCHÉ</p><p class="sous centre">Vends. Progresse. Gagne.</p>' +
+  const entree = !S.vu; S.vu = true;
+  const bulle = (n, img) => '<span class="bulle ' + n + '"><img src="sticker-' + img + '.webp" alt="" width="48" height="48"></span>';
+  const logo = '<div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg><span>' +
+    (LANG === "en" ? "<small>THE</small><small><b>MARKET</b> KING</small>" : "<small>LE ROI</small><small>DU <b>MARCHÉ</b></small>") + "</span></div>";
+  return '<section class="auth' + (entree ? " entree" : "") + '"><div class="a-top">' + logo + '<button type="button" class="langue" data-act="langue">🌐 ' + (LANG === "en" ? "FR" : "EN") + "</button></div>" +
+    '<div class="scene" aria-hidden="true"><div class="halo"></div><img class="centre-s" src="sticker-podium.webp" alt="" width="140" height="140">' +
+    bulle("b1", "trophee") + bulle("b2", "argent") + bulle("b3", "lien") +
+    '<div class="chip c1"><i>✓</i>Commande livrée</div><div class="chip c2"><i>★</i>Commission créditée</div></div>' +
+    '<h1 class="a-titre"><span>' + (ins ? "Rejoins le jeu," : "Content de te voir,") + '</span><span class="mots" id="mots">joueur.</span></h1>' +
     '<form class="carte" data-form="auth" novalidate>' +
     '<div class="onglets"><button type="button" data-act="mode" data-v="connexion" class="' + (ins ? "" : "on") + '">Connexion</button><button type="button" data-act="mode" data-v="inscription" class="' + (ins ? "on" : "") + '">Inscription</button></div>' +
     (ins ? '<label class="champ">Ton prénom ou pseudo<input id="f-nom" autocomplete="nickname" maxlength="40"></label>' : "") +
@@ -372,6 +415,21 @@ function vAuth() {
     (ins ? '<label class="champ">Comment veux-tu être payé ?<select id="f-mode">' + modes + '</select></label><label class="champ">Numéro ou compte qui reçoit l’argent (vide = ton numéro)<input id="f-pay" inputmode="tel"></label>' : "") +
     '<p class="erreur" id="f-err" role="alert"></p>' +
     '<button class="btn" type="submit" id="f-ok">' + (ins ? "Créer mon compte" : "Me connecter") + "</button></form></section>";
+}
+
+function taperMots() {
+  const el = document.getElementById("mots");
+  if (!el || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const mots = ["joueur.", "futur Roi.", "champion."].map(trad);
+  let i = 0, k = mots[0].length, sens = -1;
+  (function pas() {
+    k += sens;
+    el.textContent = mots[i % mots.length].slice(0, k);
+    let d = sens > 0 ? 85 : 40;
+    if (sens > 0 && k >= mots[i % mots.length].length) { sens = -1; d = 1800; }
+    else if (sens < 0 && k <= 0) { sens = 1; i++; d = 350; }
+    S.tape = setTimeout(pas, d);
+  })();
 }
 
 async function envoyerAuth() {
@@ -512,10 +570,12 @@ const VUES = { accueil: vAccueil, boutique: vBoutique, produit: vProduit, comman
 let compteur = 0;
 async function route() {
   clearInterval(S.timer);
+  clearTimeout(S.tape);
   if (!S.token) {
-    document.body.classList.add("sombre");
+    document.body.classList.remove("sombre");
     app.innerHTML = vAuth();
     traduireApp();
+    S.tape = setTimeout(taperMots, 1800);
     return;
   }
   const morceaux = (location.hash.replace(/^#\//, "") || "accueil").split("/");
