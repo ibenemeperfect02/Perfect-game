@@ -169,29 +169,18 @@ h1 .m{display:inline-block;animation:monte .7s both;animation-delay:calc(var(--i
 @media (min-width:820px){.eng{max-width:none;grid-template-columns:repeat(4,1fr)}}
 
 /* jeu : niveaux et classement */
-.niv{max-width:640px;margin:34px auto 0;background:#fff;border:1px solid var(--ligne);border-radius:36px;padding:48px 22px 30px;box-shadow:var(--ombre);text-align:center;position:relative}
+.niv{max-width:640px;margin:34px auto 0;background:#fff;border:1px solid var(--ligne);border-radius:36px;padding:70px 22px 30px;box-shadow:var(--ombre);text-align:center;position:relative}
 .niv h3{font-size:clamp(24px,6.4vw,34px);line-height:1.12;letter-spacing:-.025em;margin:0 0 8px;font-weight:900}
 .niv-s{margin:0 0 30px;color:var(--gris);font-size:16px}
-.jauge{position:relative;max-width:300px;margin:0 auto}
-.jauge svg{display:block;width:100%;height:auto;overflow:visible}
-.j-fond{fill:none;stroke:#E6ECFB;stroke-width:18;stroke-linecap:round}
-.j-prog{fill:none;stroke:url(#gj);stroke-width:18;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset 2.2s cubic-bezier(.3,.8,.2,1) .3s}
-.js .niv.vu .j-prog{stroke-dashoffset:25.1}
-.j-aig{transform-origin:120px 120px;transform:rotate(-90deg);transition:transform 2.2s cubic-bezier(.3,1.3,.3,1) .3s}
-.js .niv.vu .j-aig{transform:rotate(75.6deg)}
-.j-val{margin-top:-20px;text-align:center}
-.j-val b{display:block;font-size:46px;line-height:1;letter-spacing:-.03em;background:linear-gradient(100deg,#3D6BFF,var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.j-val small{display:block;color:var(--gris);font-size:13px;font-weight:700;margin-top:6px}
-.paliers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:30px auto 0;max-width:340px}
-.pal{text-align:center;opacity:0;transform:translateY(16px) scale(.8);transition:opacity .5s,transform .6s cubic-bezier(.2,1.5,.3,1)}
-.js .niv.vu .pal{opacity:1;transform:none}
-.pal:nth-child(1){transition-delay:.6s}.pal:nth-child(2){transition-delay:1.1s}.pal:nth-child(3){transition-delay:1.6s}.pal:nth-child(4){transition-delay:2.1s}
-.pal .bu{width:60px;height:60px;margin:0 auto 7px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff,#EEF3FF 70%,#DCE6FF);box-shadow:0 10px 20px rgba(20,40,120,.16)}
-.pal .bu img{width:42px;height:42px;display:block}
-.pal b{display:block;font-size:15px;line-height:1.1}
-.pal span{font-size:12px;color:var(--gris);font-weight:700}
-.pal.sommet .bu{box-shadow:0 0 0 3px #FFD25E,0 0 24px rgba(255,176,32,.7);animation:lueur 2s ease-in-out 2.6s infinite}
-@keyframes lueur{50%{box-shadow:0 0 0 3px #FFD25E,0 0 40px rgba(255,176,32,1)}}
+.course{position:relative;height:256px;max-width:360px;margin:0 auto;text-align:left}
+.course .med-s{position:absolute;left:0;width:54px;height:58px;display:grid;place-items:center}
+.course .med-s img{width:52px;height:52px;filter:drop-shadow(0 5px 6px rgba(11,43,214,.25))}
+.rw{position:absolute;left:62px;right:0;top:0;height:58px;display:flex;align-items:center;gap:10px;padding:0 16px;border-radius:18px;background:#F1F4FD;border:1px solid var(--ligne);font-weight:800;transition:transform .7s cubic-bezier(.3,1.3,.4,1),background .3s,color .3s}
+.rw .nom{flex:1}
+.rw b{font-size:19px}
+.rw.moi{z-index:2;background:linear-gradient(100deg,#3D6BFF,var(--or2));color:#fff;border-color:transparent;box-shadow:0 12px 24px rgba(11,43,214,.35)}
+.rw.roi{box-shadow:0 0 0 3px #FFD25E,0 0 26px rgba(255,176,32,.75)}
+.course-note{margin:12px 0 0;color:var(--gris);font-size:12px;font-weight:700}
 .coin{position:absolute;top:-38px;right:-6px;width:96px;height:96px;transform:rotate(12deg);filter:drop-shadow(0 12px 14px rgba(11,43,214,.3));animation:flotte2 5.5s ease-in-out infinite;pointer-events:none}
 .coin.gauche{right:auto;left:-6px;transform:rotate(-10deg)}
 .badgeniv{margin:30px 0 24px}
@@ -254,9 +243,6 @@ footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8A93AB
   *,*::before,*::after{animation:none!important;transition:none!important}
   .caret{display:none}
   .js .rev{opacity:1;transform:none}
-  .js .niv .j-prog{stroke-dashoffset:25.1}
-  .js .niv .j-aig{transform:rotate(75.6deg)}
-  .js .niv .pal{opacity:1;transform:none}
   .roule{animation:none;flex-wrap:wrap;white-space:normal}
   .piste{white-space:normal}
   .chip{position:static;opacity:1;transform:none;margin:6px auto}
@@ -349,16 +335,8 @@ footer .legal{margin:16px auto 0;max-width:640px;text-align:center;color:#8A93AB
       <img class="coin" src="sticker-trophee.webp" alt="" width="96" height="96">
       <h3 data-k="niveaux_titre">Chaque vente te fait progresser</h3>
       <p class="niv-s">Plus tu livres, plus ton pourcentage monte.</p>
-      <div class="jauge" role="img" aria-label="Commission du premier de la semaine : 23 %">
-        <svg viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="gj" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E93FF"/><stop offset=".6" stop-color="#1A47FF"/><stop offset="1" stop-color="#FFB020"/></linearGradient></defs><path class="j-fond" d="M20 120A100 100 0 0 1 220 120"/><path class="j-prog" d="M20 120A100 100 0 0 1 220 120"/><g class="j-aig"><path d="M120 120V42" stroke="#0B0F1A" stroke-width="5" stroke-linecap="round"/></g><circle cx="120" cy="120" r="12" fill="#0B0F1A"/><circle cx="120" cy="120" r="4.5" fill="#fff"/></svg>
-        <div class="j-val"><b><span data-to="23">0</span> %</b><small>Taux du n°1 de la semaine</small></div>
-      </div>
-      <div class="paliers">
-        <div class="pal"><div class="bu"><img src="sticker-sac.webp" alt="" width="42" height="42"></div><b>10 %</b><span>Base</span></div>
-        <div class="pal"><div class="bu"><img src="sticker-badge.webp" alt="" width="42" height="42"></div><b>14 %</b><span>3e</span></div>
-        <div class="pal"><div class="bu"><img src="sticker-trophee.webp" alt="" width="42" height="42"></div><b>18 %</b><span>2e</span></div>
-        <div class="pal sommet"><div class="bu"><img src="sticker-podium.webp" alt="" width="42" height="42"></div><b>23 %</b><span>1er</span></div>
-      </div>
+      <div class="course" id="course" role="img" aria-label="Exemple : en livrant plus, tu montes de la 4e à la 1re place, de 10 % à 23 % de commission"><span class="med-s" style="top:0px"><img src="sticker-medaille-or.webp" alt="" width="52" height="52"></span><span class="med-s" style="top:66px"><img src="sticker-medaille-argent.webp" alt="" width="52" height="52"></span><span class="med-s" style="top:132px"><img src="sticker-medaille-bronze.webp" alt="" width="52" height="52"></span><span class="med-s" style="top:198px"><img src="sticker-fusee.webp" alt="" width="52" height="52"></span><div class="rw" style="transform:translateY(0px)"><span class="nom">Awa</span><b>23 %</b></div><div class="rw" style="transform:translateY(66px)"><span class="nom">Koffi</span><b>18 %</b></div><div class="rw" style="transform:translateY(132px)"><span class="nom">Musa</span><b>14 %</b></div><div class="rw moi" style="transform:translateY(198px)"><span class="nom">Toi</span><b>10 %</b></div></div>
+      <p class="course-note">Exemple de classement</p>
       <div class="badgeniv">
         <img src="sticker-badge.webp" alt="" width="124" height="124">
         <b>Niveau 4</b><span class="pl">Joueur confirmé !</span><small>Exemple de progression</small>
@@ -497,7 +475,8 @@ const EN = {
   "Classement": "Leaderboard", "Chaque vente te fait progresser": "Every sale levels you up",
   "Plus tu livres, plus ton pourcentage monte.": "The more you deliver, the higher your percentage goes.",
   "Commission du premier de la semaine : 23 %": "Weekly #1 commission: 23%", "Taux du n°1 de la semaine": "Weekly #1 commission rate",
-  "Base": "Base", "3e": "3rd", "2e": "2nd", "1er": "1st",
+  "Base": "Base", "Toi": "You", "Exemple de classement": "Example leaderboard",
+  "Exemple : en livrant plus, tu montes de la 4e à la 1re place, de 10 % à 23 % de commission": "Example: by delivering more, you climb from 4th to 1st place, from 10% to 23% commission", "3e": "3rd", "2e": "2nd", "1er": "1st",
   "Niveau 4": "Level 4", "Joueur confirmé !": "Confirmed player!", "Exemple de progression": "Example of progression",
   "Deviens un top joueur !": "Become a top player!",
   "Simulateur": "Simulator", "Calcule ton gain": "Calculate your earnings",
@@ -725,6 +704,24 @@ const obs = new IntersectionObserver(entrees => {
   });
 }, { threshold: 0.15 });
 document.querySelectorAll(".rev").forEach(el => obs.observe(el));
+
+/* ---------- Course au classement : « Toi » monte de la 4e à la 1re place ---------- */
+(function () {
+  const zone = $("course"), lignes = [...zone.querySelectorAll(".rw")], moi = lignes[3];
+  const taux = [23, 18, 14, 10];
+  function placer(etape) {
+    const ordre = lignes.slice(0, 3);
+    ordre.splice(3 - etape, 0, moi);
+    ordre.forEach((l, pos) => { l.style.transform = "translateY(" + pos * 66 + "px)"; l.querySelector("b").textContent = taux[pos] + " %"; });
+    moi.classList.toggle("roi", etape === 3);
+  }
+  if (reduit) { placer(3); return; }
+  let t = 0, minuteur = null;
+  new IntersectionObserver(e => {
+    if (e[0].isIntersecting && !minuteur) minuteur = setInterval(() => { t = (t + 1) % 6; placer(Math.min(t, 3)); }, 1200);
+    else if (!e[0].isIntersecting && minuteur) { clearInterval(minuteur); minuteur = null; }
+  }, { threshold: 0.4 }).observe(zone);
+})();
 
 /* ---------- En-tête, menu, boutons d'inscription ---------- */
 const haut = $("haut");
