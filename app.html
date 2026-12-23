@@ -156,11 +156,78 @@ body:not(.sombre) nav a.on{background:#EEF3FF}
 @keyframes remplir{from{width:0}}
 @keyframes decoller{from{left:0}}
 @media (prefers-reduced-motion:reduce){.acc *{animation:none!important}}
+/* ---------- Style commun des autres écrans ---------- */
+[hidden]{display:none!important}
+body{background:radial-gradient(90% 420px at 50% 0,rgba(150,182,255,.4),transparent 75%) no-repeat,#F6F8FF}
+.vue{position:relative}
+.vue h1{font-weight:900;letter-spacing:-.03em;color:#0B0F1A;padding-right:84px}
+.v-accueil h1{padding-right:0}
+.deco{position:absolute;right:0;top:14px;animation:flotte 5s ease-in-out infinite!important;pointer-events:none}
+.vue>:not(.acc):not(.deco){animation:monte .5s both}
+#liste>*{animation:monte .5s both}#liste>:nth-child(2){animation-delay:.08s}#liste>:nth-child(3){animation-delay:.16s}#liste>:nth-child(n+4){animation-delay:.24s}
+.vue .carte{border:1px solid #E1E7F8;border-radius:28px;box-shadow:0 10px 28px rgba(20,40,120,.08)}
+.vue .carte.nuit{border:0;background:linear-gradient(135deg,#3D6BFF,#0B2BD6);box-shadow:0 18px 36px rgba(11,43,214,.3)}
+.carte.nuit .etiq{color:#D6E1FF}.carte.nuit .vert{color:#fff}
+.vue .btn{border-radius:99px;background:linear-gradient(180deg,#3D6BFF,#0B2BD6);box-shadow:0 12px 26px rgba(11,43,214,.3)}
+.vue .btn[disabled]{box-shadow:none}
+.vue .btn.nuit{background:#fff;color:#C23B3B;border:1px solid #E1E7F8;box-shadow:none}
+.chips button.on{background:var(--orange)}
+.champ input[type=search]{border-radius:99px;background:#fff}
+.vig{background:linear-gradient(160deg,#EAF0FF,#D6E2FF);color:var(--orange)}
+.gain-box,.texte-vente{border:1px solid #D6E1FF;border-radius:26px}
+.vide{text-align:center}.vide img{animation:flotte 4s ease-in-out infinite}.vide h1{padding:0}
+.charge{text-align:center;padding-top:30vh;font-weight:800;color:var(--gris)}.charge img{animation:flotte 1.2s ease-in-out infinite}
+.chrono{background:#fff;border:1px solid #E1E7F8}.chrono b{color:var(--orange)}.chrono span{color:var(--gris)}
+.podium div{color:#0B0F1A;animation:podium .7s cubic-bezier(.2,1.4,.3,1) both}
+.podium .r1{background:#FFE7AD;animation-delay:.3s}.podium .r2{background:#DFE5F5;animation-delay:.15s}.podium .r3{background:#F3D9C4}
+.rang{background:#fff;border:1px solid #E1E7F8;color:#0B0F1A;margin-bottom:8px;border-radius:18px}
+.rang b,.rang .n{color:var(--orange)}
+.rang.moi{position:relative;z-index:2;background:linear-gradient(100deg,#3D6BFF,#0B2BD6);color:#fff;box-shadow:0 12px 24px rgba(11,43,214,.35)}
+.rang.moi b,.rang.moi .n{color:#fff}
+.badge{border:1px solid #E1E7F8;border-radius:24px}.badge i{border-radius:50%}
+.palier{background:rgba(255,255,255,.3)}
+.vue>.sous,.vue h1+.sous{padding-right:84px}.v-produit h1,.v-produit>.sous{padding-right:0}
+.prix,.ligne>.vert,.cmd .mt{white-space:nowrap}
+.v-boutique .prod{gap:12px;padding:14px}.v-boutique .vig{flex-basis:76px;height:76px}.v-boutique .mini{padding:9px 12px}
+.badges{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.badge{padding:12px 10px;gap:8px}.badge i{flex-basis:32px;height:32px}.badge b{font-size:13px}
+.vue>.vide:first-of-type{margin-top:28px}
+@keyframes podium{from{opacity:0;transform:translateY(40px) scale(.8)}}
+@media (prefers-reduced-motion:reduce){.vue *,.charge img,.deco{animation:none!important}}
+/* ---------- Chargement : la fusée ---------- */
+#decollage{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(70% 45% at 50% 45%,#DCE6FF,#F6F8FF);transition:opacity .45s}
+#decollage svg{width:min(340px,100%);overflow:visible}
+#decollage p{margin:0;font-weight:800;color:#0B2BD6}
+#decollage .traits path{stroke:#9DB4FF;stroke-width:4;stroke-linecap:round;animation:filer 1s linear infinite}
+.vol{animation:vol 2s ease-in-out infinite}
+.feu{transform-box:fill-box;transform-origin:top;animation:feu .18s alternate infinite}
+.envol{transition:transform .55s cubic-bezier(.55,-.35,.85,.4)}
+#decollage.decolle .envol{transform:translate(420px,-520px)}
+#decollage.decolle p{opacity:0;transition:opacity .2s}
+#decollage.fini{opacity:0;pointer-events:none}
+#decollage.cache{display:none}
+#decollage:not(.pod) .s-pod,#decollage.pod .s-fus{display:none}
+.bloc{transform-box:fill-box;transform-origin:bottom;animation:bloc .4s cubic-bezier(.3,1.5,.5,1) both}
+.pose{animation:pose .45s cubic-bezier(.3,1.5,.5,1) .45s both}
+@keyframes bloc{from{transform:scaleY(0)}}
+@keyframes pose{from{opacity:0;transform:translateY(-110px)}}
+@keyframes vol{50%{transform:translate(5px,-14px)}}
+@keyframes feu{to{transform:scale(.8,1.4)}}
+@keyframes filer{from{transform:translate(60px,-60px);opacity:0}40%{opacity:1}to{transform:translate(-90px,90px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#decollage,#decollage *{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}.auth *{animation:none!important}.mots::after{display:none}.chip.c1{opacity:1}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div id="decollage" role="status">
+<svg class="s-pod" viewBox="0 0 340 260" aria-hidden="true">
+<g fill="#1A47FF" stroke="#FFB020" stroke-width="4"><rect class="bloc" style="animation-delay:.12s" x="94" y="142" width="50" height="50" rx="8"/><rect class="bloc" x="145" y="118" width="50" height="74" rx="8"/><rect class="bloc" style="animation-delay:.24s" x="196" y="156" width="50" height="36" rx="8"/></g>
+<g class="envol"><g class="pose"><path transform="translate(170 94)" d="M-34-16l18 16L0-28l16 28 18-16-7 40h-54z" fill="#FFB020" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g></g>
+</svg>
+<svg class="s-fus" viewBox="0 0 340 260" aria-hidden="true">
+<g class="traits"><path d="M80 80l-16 16"/><path style="animation-delay:.3s" d="M270 70l-16 16"/><path style="animation-delay:.6s" d="M230 170l-16 16"/></g>
+<g class="envol"><g class="vol"><g transform="translate(170 125) rotate(40) scale(1.25)"><path class="feu" d="M-11 30Q0 78 11 30z" fill="#FF7A1A"/><path d="M-16 8l-18 28 20-4zM16 8l18 28-20-4z" fill="#FFB020"/><path d="M0-48C24-28 22 8 14 32h-28C-22 8-24-28 0-48z" fill="#1A47FF" stroke="#fff" stroke-width="4"/><circle cy="-10" r="10" fill="#fff" stroke="#FFB020" stroke-width="4"/></g></g></g>
+</svg><p id="dec-t">Chargement…</p></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* ==== RÉGLAGE : colle ici l’URL de ton Web App GAS (celle qui finit par /exec). Vide = mode démo. ==== */
@@ -594,13 +661,15 @@ function compterSolde() {
   })(t0);
 }
 
+const stick = (n, t, cl) => '<img class="' + cl + '" src="sticker-' + n + '.webp" alt="" width="' + t + '" height="' + t + '">';
+const vide = (n, texte) => '<div class="carte vide">' + stick(n, 110, "") + '<p class="sous">' + texte + "</p></div>";
 const vignette = p => p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : esc((p.nom || "?")[0]);
 
 async function vBoutique() {
   S.cat = await api("catalogue");
   const liste = S.cat.length ? S.cat.map(p =>
     '<div class="carte prod" data-nom="' + esc(p.nom.toLowerCase()) + '"><a class="vig" href="#/produit/' + esc(p.id) + '">' + vignette(p) + '</a><div class="corps"><a href="#/produit/' + esc(p.id) + '"><b class="nom">' + esc(p.nom) + '</b><div class="prix">' + money(p.prix) + '</div><div class="vert"><b>Tu gagnes ' + pct(p.taux) + "</b></div><div><b>" + money(p.gain) + '</b></div></a></div><button class="mini" data-act="partager" data-id="' + esc(p.id) + '">Partager</button></div>').join("")
-    : '<p class="sous">Aucun produit disponible pour le moment. Reviens bientôt.</p>';
+    : vide("sac", "Aucun produit disponible pour le moment. Reviens bientôt.");
   return '<h1>La boutique</h1><p class="sous">Choisis un produit et partage ton lien.</p><label class="champ"><input type="search" id="recherche" placeholder="Rechercher un produit" aria-label="Rechercher un produit"></label><div id="liste">' + liste + "</div>";
 }
 
@@ -620,7 +689,7 @@ async function vCommandes() {
   S.cmd = await api("commandes");
   const items = S.cmd.length ? S.cmd.map(c =>
     '<div class="carte cmd" data-statut="' + esc(c.statut) + '"><div class="haut"><div><span class="ref">#' + esc(String(c.id).slice(-6)) + '</span><div class="nom">' + esc(c.produit) + '</div><div class="date">' + quand(c.date) + '</div><span class="pastille ' + statutClasse(c.statut) + '">' + statutLabel(c.statut) + '</span></div><div class="mt ' + (c.statut === "LIVRE" ? "vert" : c.statut === "REFUSE" ? "rouge" : "or") + '">' + money(c.commission) + "<small>" + (c.estimee && c.statut !== "REFUSE" ? "Commission estimée" : "Commission") + "</small></div></div></div>").join("")
-    : '<p class="sous">Pas encore de commande. Partage un produit pour démarrer.</p>';
+    : vide("lien", "Pas encore de commande. Partage un produit pour démarrer.");
   return '<h1>Mes commandes</h1><p class="sous">Suis tes ventes et tes commissions.</p><div class="chips" role="group" aria-label="Filtrer par statut"><button class="on" data-act="filtre" data-v="">Toutes</button><button data-act="filtre" data-v="EN_ATTENTE">En attente</button><button data-act="filtre" data-v="LIVRE">Livrées</button><button data-act="filtre" data-v="REFUSE">Refusées</button></div><div id="liste">' + items + "</div>";
 }
 
@@ -628,16 +697,25 @@ async function vTop() {
   const d = await api("classement");
   S.fin = d.prochain_lundi;
   S.timer = setInterval(majChrono, 30000);
-  if (!d.top.length) return '<h1>Top des joueurs</h1><p class="sous">Le premier classement sort lundi. Vends cette semaine pour y entrer.</p><div class="chrono"><div><b data-c="j">0</b><span>jours</span></div><div><b data-c="h">0</b><span>heures</span></div><div><b data-c="m">0</b><span>min</span></div></div>';
+  if (!d.top.length) return '<h1>Top des joueurs</h1>' + vide("podium", "Le premier classement sort lundi. Vends cette semaine pour y entrer.") + '<div class="chrono"><div><b data-c="j">0</b><span>jours</span></div><div><b data-c="h">0</b><span>heures</span></div><div><b data-c="m">0</b><span>min</span></div></div>';
   const [a, b, c] = d.top;
-  const pod = (x, cl, n) => x ? '<div class="' + cl + '"><span class="n">' + n + "</span><br>" + esc(court(x.nom).split(" ")[0]) + "<small>" + pct(x.taux) + "</small></div>" : "<div></div>";
+  const pod = (x, cl, n) => x ? "<div class=\"" + cl + '">' + stick(n, 58, "") + "<br>" + esc(court(x.nom).split(" ")[0]) + "<small>" + pct(x.taux) + "</small></div>" : "<div></div>";
   const ligne = (x, moi) => '<div class="rang ' + (moi ? "moi " : "") + (x.rang === 1 ? "or" : "") + '"><span class="n">' + x.rang + '</span><span class="nom">' + (moi ? "Toi · " : "") + esc(court(x.nom)) + "</span><b>" + pct(x.taux) + "</b></div>";
   const dansTop = d.moi && d.top.some(x => x.rang === d.moi.rang);
   return '<h1>Top des joueurs</h1><p class="sous">La compétition se termine lundi.</p>' +
     '<div class="chrono" role="timer"><div><b data-c="j">0</b><span>jours</span></div><div><b data-c="h">0</b><span>heures</span></div><div><b data-c="m">0</b><span>min</span></div></div>' +
-    '<div class="podium">' + pod(b, "r2", 2) + pod(a, "r1", "♛") + pod(c, "r3", 3) + "</div><h2>Classement général</h2>" +
+    '<div class="podium">' + pod(b, "r2", "medaille-argent") + pod(a, "r1", "medaille-or") + pod(c, "r3", "medaille-bronze") + "</div><h2>Classement général</h2>" +
     d.top.map(x => ligne(x, d.moi && x.rang === d.moi.rang)).join("") +
     (d.moi && !dansTop ? ligne({ rang: d.moi.rang, nom: S.profil.nom, taux: d.moi.taux }, true) : "");
+}
+/* Course au classement : ta ligne part du bas et monte jusqu'à ton vrai rang */
+function course() {
+  const l = [...document.querySelectorAll(".rang")], i = l.findIndex(x => x.classList.contains("moi"));
+  if (i < 0 || i === l.length - 1 || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const h = l[i].offsetHeight;
+  l.forEach((x, k) => { if (k >= i) x.style.transform = "translateY(" + (k === i ? (l.length - 1 - i) * h : -h) + "px)"; });
+  l[i].scrollIntoView({ block: "nearest" });
+  setTimeout(() => l.forEach(x => { x.style.transition = "transform 1.3s cubic-bezier(.3,1.2,.4,1)"; x.style.transform = ""; }), 700);
 }
 function majChrono() {
   if (!S.fin) return;
@@ -655,7 +733,7 @@ async function vGains() {
   const note = enCours ? "Demande en cours : " + money(enCours.montant) + ". Tu seras payé bientôt." : (s.PAYABLE < m.seuil_retrait ? "Il faut au moins " + money(m.seuil_retrait) + " payable pour demander un paiement." : "");
   const hist = g.commissions.length ? g.commissions.map(k =>
     '<div class="carte ligne"><div><b>Commission du ' + quand(k.date) + '</b><br><span class="pastille ' + statutClasse(k.statut) + '">' + statutLabel(k.statut) + "</span>" + (k.statut === "EN_ATTENTE" && k.payable_le ? ' <span class="info">payable le ' + new Date(k.payable_le).toLocaleDateString(LOC(), { day: "numeric", month: "short" }) + "</span>" : "") + '</div><b class="vert">' + money(k.montant) + "</b></div>").join("")
-    : '<p class="sous">Aucune commission pour le moment.</p>';
+    : vide("argent", "Aucune commission pour le moment.");
   return '<h1>Mes gains</h1><p class="sous">Tes commissions, en toute transparence.</p>' +
     '<div class="carte nuit"><span class="etiq">Total des commissions</span><div class="gros">' + money(total) + '</div><div class="ligne" style="border-top:1px solid rgba(255,255,255,.14);padding-top:12px"><span class="etiq">Payable</span><b class="vert">' + money(s.PAYABLE) + "</b></div></div>" +
     '<button class="btn" data-act="paiement"' + (peut ? "" : " disabled") + ">Demander mon paiement</button>" + (note ? '<p class="info">' + esc(note) + "</p>" : "") +
@@ -679,6 +757,40 @@ async function vProfil() {
     '<button class="btn nuit" data-act="deconnexion" style="margin-top:8px">Me déconnecter</button>';
 }
 
+/* ---------- Écran de chargement ---------- */
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+const DEC = { el: document.getElementById("decollage"), depuis: 0, tour: 0, suite: [] };
+/* Fusée ou podium au hasard, jamais plus de deux fois de suite le même */
+function tirerAnimation() {
+  let pod = Math.random() < 0.5;
+  if (DEC.suite.length === 2 && DEC.suite[0] === pod && DEC.suite[1] === pod) pod = !pod;
+  DEC.suite = DEC.suite.concat(pod).slice(-2);
+  return pod;
+}
+function montrerFusee() {
+  DEC.tour++;
+  DEC.depuis = performance.now();
+  DEC.el.className = tirerAnimation() ? "pod" : "";
+  document.getElementById("dec-t").textContent = trad("Chargement…");
+}
+/* La fusée s'envole, la page est affichée, puis le voile s'efface en fondu */
+async function envolFusee(afficher) {
+  if (DEC.el.classList.contains("cache")) { afficher(); return; }
+  const tour = DEC.tour, calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if (!calme) {
+    await attendre(Math.max(0, (DEC.el.classList.contains("pod") ? 1100 : 700) - (performance.now() - DEC.depuis)));
+    if (tour !== DEC.tour) return;
+    DEC.el.classList.add("decolle");
+    await attendre(500);
+    if (tour !== DEC.tour) return;
+  }
+  afficher();
+  DEC.el.classList.add("fini");
+  setTimeout(() => { if (tour === DEC.tour) DEC.el.classList.add("cache"); }, 480);
+}
+
+montrerFusee();
+
 /* ---------- Routeur ---------- */
 const VUES = { accueil: vAccueil, boutique: vBoutique, produit: vProduit, commandes: vCommandes, top: vTop, gains: vGains, profil: vProfil };
 let compteur = 0;
@@ -687,31 +799,43 @@ async function route() {
   clearTimeout(S.tape);
   if (!S.token) {
     document.body.classList.remove("sombre");
-    app.innerHTML = vAuth();
-    traduireApp();
-    S.tape = setTimeout(taperMots, 1800);
-    boutonGoogle();
+    const tourAuth = ++compteur;
+    envolFusee(() => {
+      if (tourAuth !== compteur) return;
+      app.innerHTML = vAuth();
+      traduireApp();
+      S.tape = setTimeout(taperMots, 1800);
+      boutonGoogle();
+    });
     return;
   }
   const morceaux = (location.hash.replace(/^#\//, "") || "accueil").split("/");
   const page = VUES[morceaux[0]] ? morceaux[0] : "accueil";
-  document.body.classList.toggle("sombre", page === "top");
+  document.body.classList.remove("sombre");
   const moi = ++compteur;
-  app.innerHTML = '<p class="sous" style="margin-top:48px" role="status">Chargement…</p>' + nav(page);
-  traduireApp();
+  montrerFusee();
+  app.innerHTML = "";
   try {
     const html = await VUES[page](morceaux[1]);
     if (moi !== compteur) return;
-    app.innerHTML = html + nav(page);
+    await envolFusee(() => {
+    if (moi !== compteur) return;
+    const deco = { boutique: "sac", commandes: "lien", top: "podium", gains: "argent", profil: "badge" }[page];
+    app.innerHTML = '<div class="vue v-' + page + '">' + (deco ? stick(deco, 76, "deco") : "") + html + "</div>" + nav(page);
     traduireApp();
-    if (page === "top") majChrono();
+    if (page === "top") { majChrono(); course(); }
     if (page === "accueil") compterSolde();
     if (page === "profil") boutonGoogle();
     window.scrollTo(0, 0);
+    });
   } catch (e) {
     if (moi !== compteur || !S.token) return;
-    app.innerHTML = '<h1>Oups</h1><p class="erreur">' + esc(e.message) + '</p><button class="btn" data-act="reessayer">Réessayer</button>' + nav(page);
+    envolFusee(() => {
+    if (moi !== compteur) return;
+    window.scrollTo(0, 0);
+    app.innerHTML = '<div class="vue"><div class="carte vide">' + stick("lien", 110, "") + '<h1>Oups</h1><p class="erreur">' + esc(e.message) + '</p></div><button class="btn" data-act="reessayer">Réessayer</button></div>' + nav(page);
     traduireApp();
+    });
   }
 }
 
