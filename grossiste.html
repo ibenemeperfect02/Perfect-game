@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace fournisseur · Le Roi du Marché</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(90% 420px at 50% 0,rgba(150,182,255,.42),transparent 75%) no-repeat,#F6F8FF;color:#0B0F1A;font:15px/1.45 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:14px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:900}a{color:inherit;text-decoration:none}header b,h1 b{color:#1A47FF}
+button{font:inherit;cursor:pointer}
+#lang{border:1px solid #E1E7F8;background:#fff;border-radius:16px;padding:10px 14px;font-weight:800}
+h1{font-size:27px;line-height:1.15;letter-spacing:-.03em;margin:22px 0 14px;padding-right:90px}
+.stk{float:right;margin-top:14px;width:86px;animation:fl 5s ease-in-out infinite}
+.c{background:#fff;border:1px solid #E1E7F8;border-radius:28px;padding:18px;margin-bottom:14px;box-shadow:0 10px 28px rgba(20,40,120,.08);animation:in .5s both}
+label{display:block;font-size:12px;font-weight:700;color:#5B6478;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top:6px;border:1px solid #E1E7F8;background:#F6F8FF;border-radius:18px;padding:14px;font:inherit;font-size:16px;color:#0B0F1A}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:13px}.ok input{width:20px;height:20px;flex:0 0 20px;margin:0}
+.tabs{display:flex;background:#F1F4FD;border-radius:99px;padding:4px;margin-bottom:16px}.tabs button{flex:1;border:0;border-radius:99px;padding:11px;background:none;font-weight:800;color:#5B6478}.tabs .on{background:#1A47FF;color:#fff}
+.file{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px;border-radius:24px;padding:20px;background:linear-gradient(160deg,#EAF0FF,#D6E2FF);color:#0B2BD6;cursor:pointer}.file i{font:40px/1 system-ui;animation:fl 3s ease-in-out infinite}.file b{background:#1A47FF;color:#fff;border-radius:99px;padding:11px 20px;font-size:14px}
+.sts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sts .c{margin:0;padding:14px;border-radius:22px}.sts b{display:block;font-size:22px;color:#1A47FF}.sts span{font-size:12px;font-weight:700;color:#5B6478}
+.due{background:linear-gradient(135deg,#3D6BFF,#0B2BD6);color:#fff}.due strong{display:block;font-size:34px}
+.m{border:0;border-radius:99px;padding:10px 14px;font-weight:800;font-size:13px;background:#EEF3FF;color:#0B2BD6;margin:8px 6px 0 0}.m.wa{background:#25D366;color:#fff}.m.v{background:#12A06A;color:#fff}.m.r{background:#FDE8E8;color:#C23B3B}
+.l{display:flex;justify-content:space-between;gap:10px}.g{color:#5B6478;font-size:13px}
+nav{position:fixed;left:12px;right:12px;bottom:10px;max-width:456px;margin:auto;display:flex;background:#fff;border:1px solid #E1E7F8;border-radius:99px;padding:6px;box-shadow:0 14px 30px rgba(20,40,120,.16)}nav button{flex:1;border:0;background:none;border-radius:99px;padding:9px 0;font-size:11px;font-weight:800;color:#5B6478}nav .on{background:#EEF3FF;color:#1A47FF}
+.in main{padding-bottom:100px}.in .scene,.in h1{display:none}
+.scene{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;height:150px;margin-top:8px}.big{width:118px;animation:pop .8s cubic-bezier(.2,1.5,.3,1) both,fl 5s ease-in-out .8s infinite}
+.bu{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 10px 22px rgba(20,40,120,.18);animation:pop .7s cubic-bezier(.2,1.5,.3,1) .3s both,fl 4s ease-in-out infinite}.bu img{width:50px}
+.chip{position:absolute;bottom:0;left:0;background:#fff;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:800;box-shadow:0 10px 24px rgba(20,40,120,.2);opacity:0;animation:no 6s 1s infinite}
+h1{padding-right:0;text-align:center}
+.ou{text-align:center;color:#5B6478;font-weight:700}#gbtn{display:flex;justify-content:center}
+#photo-v:not([hidden])~i{display:none}
+#vue>.c,#vue>.go,.sts>.c{animation:in .5s cubic-bezier(.2,1.3,.4,1) both}#vue>:nth-child(2),.sts>:nth-child(2){animation-delay:.08s}#vue>:nth-child(3),.sts>:nth-child(3){animation-delay:.14s}.sts>:nth-child(n+4){animation-delay:.2s}
+#vue.calme *{animation:none!important}
+.deco{float:right;width:72px;margin:-6px 0 6px;animation:pop .6s cubic-bezier(.2,1.5,.3,1) both,fl 4s ease-in-out .6s infinite!important}
+.tete{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:900;margin-bottom:6px}
+nav .on{animation:pop .4s cubic-bezier(.2,1.8,.3,1)}button:active{transform:scale(.95)}
+#load{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(60% 40% at 50% 50%,#DCE6FF,#F6F8FF);transition:opacity .35s}#load img{width:150px;animation:fl .7s ease-in-out infinite;transition:transform .5s cubic-bezier(.5,-.3,.8,.4)}#load.go2 img{transform:translate(400px,-500px)}#load.fin{opacity:0}
+.conf{position:fixed;top:-20px;width:9px;height:14px;border-radius:3px;z-index:30;animation:tombe 1.6s ease-in forwards;pointer-events:none}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}@keyframes tombe{to{transform:translateY(105vh) rotate(540deg)}}@keyframes no{0%{opacity:0;transform:translateY(14px)}8%,45%{opacity:1;transform:none}55%,100%{opacity:0;transform:translateY(-8px)}}
+.go{width:100%;border:0;border-radius:99px;padding:16px;font-weight:800;color:#fff;background:linear-gradient(180deg,#3D6BFF,#0B2BD6);box-shadow:0 12px 26px rgba(11,43,214,.3)}
+.calc{background:#1A47FF;color:#fff;border-radius:22px;padding:16px;margin-bottom:14px}
+.calc div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.calc b{white-space:nowrap;font-size:18px}
+#photo-v{max-height:160px;border-radius:18px;margin-bottom:12px;max-width:100%}
+#msg{font-weight:700;color:#C23B3B;margin:0 0 10px}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}@keyframes fl{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<header><a id="logo" href="index.html">♛ LE ROI DU <b>MARCHÉ</b></a><button id="lang" type="button">🌐 EN</button></header>
+<div class="scene" aria-hidden="true"><span class="bu"><img src="sticker-trophee.webp" alt=""></span><img class="big" src="sticker-boutique.webp" alt=""><span class="bu" style="animation-delay:.15s,-2s"><img src="sticker-argent.webp" alt=""></span><span class="chip" data-t="✓ Commande livrée">✓ Commande livrée</span></div>
+<h1><span data-t="Publie tes produits.">Publie tes produits.</span><br><b id="mots" style="display:block;min-height:2.3em">Les joueurs les partagent.</b></h1>
+
+<form class="c" id="f1">
+<div class="tabs"><button type="button" id="t-in" data-t="Inscription" class="on">Inscription</button><button type="button" id="t-co" data-t="Connexion">Connexion</button></div>
+<label class="ins"><span data-t="Nom de ta boutique">Nom de ta boutique</span><input id="boutique" name="boutique" required maxlength="40" autocomplete="organization"></label>
+<label><span data-t="Numéro WhatsApp (avec indicatif)">Numéro WhatsApp (avec indicatif)</span><input required type="tel" inputmode="tel" pattern="[+0-9 ]{10,18}"></label>
+<label><span data-t="Code PIN (4 à 6 chiffres)">Code PIN (4 à 6 chiffres)</span><input required type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6"></label>
+<label class="ok ins"><input id="regles" type="checkbox" required><span data-t="Je paie les commissions chaque soir : un soir sans paiement, mes produits sont retirés. Aucune contrefaçon, aucun médicament, aucune arme.">Je paie les commissions chaque soir : un soir sans paiement, mes produits sont retirés. Aucune contrefaçon, aucun médicament, aucune arme.</span></label>
+<button class="go" id="go1" data-t="Créer mon compte">Créer mon compte</button><div id="gz" hidden><p class="ou" data-t="ou">ou</p><div id="gbtn"></div></div></form>
+
+<form class="c" id="f2" hidden>
+<label><span data-t="Photo du produit">Photo du produit</span><input id="photo" type="file" accept="image/*" hidden><span class="file"><img id="photo-v" alt="" hidden><i><img src="sticker-photo.webp" alt="" width="96" height="96"></i><b data-t="📷 Choisir une photo">📷 Choisir une photo</b><small data-t="Depuis ta galerie">Depuis ta galerie</small></span></label>
+<label><span data-t="Nom du produit">Nom du produit</span><input id="nom" required maxlength="60"></label>
+<label><span data-t="Description">Description</span><textarea rows="3" maxlength="300"></textarea></label>
+<label><span data-t="Catégorie">Catégorie</span><select id="cat"><option value="0.18" data-t="Mode, beauté">Mode, beauté</option><option value="0.15" data-t="Maison, accessoires">Maison, accessoires</option><option value="0.08" data-t="Téléphones, ordinateurs">Téléphones, ordinateurs</option></select></label>
+<label><span data-t="Monnaie (le produit n’est visible que dans les pays qui l’utilisent)">Monnaie (le produit n’est visible que dans les pays qui l’utilisent)</span><select id="dev"><option value="FCFA">FCFA</option><option value="NGN">Naira ₦</option></select></label>
+<label><span data-t="Prix de vente">Prix de vente</span><input id="prix" type="number" inputmode="numeric" required min="2500" step="1"></label>
+<div class="calc" aria-live="polite"><div><span data-t="Tu paies par vente livrée">Tu paies par vente livrée</span><b id="com">—</b></div><div><span data-t="Il te reste">Il te reste</span><b id="net">—</b></div></div>
+<p id="msg" role="alert"></p>
+<button class="go" data-t="Publier le produit">Publier le produit</button></form>
+<section id="dash" hidden><p class="g" id="demo"></p><div id="vue"></div></section>
+<nav id="nav" hidden></nav>
+</main>
+<div id="load" hidden><img src="sticker-fusee.webp" alt=""></div>
+<script>
+const $ = id => document.getElementById(id);
+const EN = {"Publie tes produits.":"Publish your products.","Inscription":"Sign up","Connexion":"Log in","Me connecter":"Log in","📷 Choisir une photo":"📷 Choose a photo","Depuis ta galerie":"From your gallery","ou":"or","✓ Commande livrée":"✓ Order delivered","Nom de ta boutique":"Your shop name","Numéro WhatsApp (avec indicatif)":"WhatsApp number (with country code)","Code PIN (4 à 6 chiffres)":"PIN code (4 to 6 digits)","Je paie les commissions chaque soir : un soir sans paiement, mes produits sont retirés. Aucune contrefaçon, aucun médicament, aucune arme.":"I pay commissions every evening: one evening without payment and my products are removed. No counterfeits, no medicines, no weapons.","Créer mon compte":"Create my account","Photo du produit":"Product photo","Nom du produit":"Product name","Description":"Description","Catégorie":"Category","Mode, beauté":"Fashion, beauty","Maison, accessoires":"Home, accessories","Téléphones, ordinateurs":"Phones, computers","Monnaie (le produit n’est visible que dans les pays qui l’utilisent)":"Currency (the product only shows in countries that use it)","Prix de vente":"Selling price","Tu paies par vente livrée":"You pay per delivered sale","Il te reste":"You keep","Publier le produit":"Publish product"};
+let en = false;
+/* La phrase bleue se tape et change, comme sur la page d'accueil */
+const MOTS = [["Les joueurs les partagent.","Players share them."],["Tu paies après la vente.","You pay after the sale."],["Sans frais d’inscription.","No sign-up fee."]];
+let mi = 0, mk = MOTS[0][0].length, sens = -1;
+function taper() {
+  const m = MOTS[mi % MOTS.length][en ? 1 : 0];
+  mk += sens; $("mots").textContent = m.slice(0, Math.max(0, mk)) || "\u00a0";
+  let d = sens > 0 ? 75 : 35;
+  if (sens > 0 && mk >= m.length) { sens = -1; d = 2000; } else if (sens < 0 && mk <= 0) { sens = 1; mi++; d = 350; }
+  setTimeout(taper, d);
+}
+function onglet(co) {
+  $("t-co").classList.toggle("on", co); $("t-in").classList.toggle("on", !co);
+  document.querySelectorAll(".ins").forEach(x => x.hidden = co);
+  $("boutique").required = $("regles").required = !co;
+  $("go1").dataset.t = co ? "Me connecter" : "Créer mon compte"; langue();
+}
+/* Règles de commission : mêmes chiffres en FCFA et en naira, sans conversion */
+function commission(prix, taux) {
+  if (!(prix >= 2500)) return null;
+  return Math.round(Math.max(500, Math.min(prix, 50000) * taux + Math.max(0, prix - 50000) * taux / 2));
+}
+function calc() {
+  const p = Number($("prix").value), c = commission(p, Number($("cat").value));
+  const f = n => $("dev").value === "NGN" ? "₦ " + n.toLocaleString(en ? "en-NG" : "fr-FR") : n.toLocaleString(en ? "en-NG" : "fr-FR") + " FCFA";
+  $("com").textContent = c === null ? "—" : f(c);
+  $("net").textContent = c === null ? "—" : f(p - c);
+  $("msg").textContent = p && c === null ? (en ? "Minimum price: 2,500" : "Prix minimum : 2 500") : "";
+}
+function langue() {
+  $("logo").innerHTML = en ? "♛ THE <b>MARKET</b> KING" : "♛ LE ROI DU <b>MARCHÉ</b>";
+  document.title = en ? "Supplier area · The Market King" : "Espace fournisseur · Le Roi du Marché";
+  $("lang").textContent = en ? "🌐 FR" : "🌐 EN"; document.documentElement.lang = en ? "en" : "fr";
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = en ? EN[e.dataset.t] : e.dataset.t); calc();
+  if (document.body.classList.contains("in")) voir(D.onglet);
+}
+$("lang").onclick = () => { en = !en; try { localStorage.setItem("lang", en ? "en" : "fr"); } catch (e) {} langue(); if (window.google) { if (!document.body.classList.contains("in")) location.reload(); } };
+$("t-co").onclick = () => onglet(true); $("t-in").onclick = () => onglet(false);
+try { en = localStorage.getItem("lang") === "en"; } catch (e) {}
+langue();
+setTimeout(chargerGoogle, 0);
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) setTimeout(taper, 1800);
+["prix", "cat", "dev"].forEach(id => $(id).addEventListener("input", calc));
+$("photo").onchange = e => { const x = e.target.files[0]; if (x) { $("photo-v").src = URL.createObjectURL(x); $("photo-v").hidden = false; } };
+/* Démonstration : le serveur n'est pas encore branché, rien n'est enregistré */
+const calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const API = "https://script.google.com/macros/s/AKfycbwLMf6KPL6bcYxU-kjyvMwYV4kxPGKULiXHYCA47ScDGTdvRHPzkyz6ygmRWzkYH-TR/exec";
+const T = (fr, an) => en ? an : fr;
+const esc = x => String(x).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const F = (n, d) => (d === "NGN" ? "₦ " : "") + Math.round(n).toLocaleString(en ? "en-NG" : "fr-FR") + (d === "NGN" ? "" : " FCFA");
+const D = { token: null, boutique: "", livreur: "", produits: [], onglet: "tab", ajout: false, google: null };
+const ERREURS = { "Numero ou code PIN incorrect": "Wrong number or PIN", "Ce numero est deja inscrit": "This number is already registered", "Numero de telephone invalide": "Invalid phone number", "Trop de tentatives, reessaie dans 15 minutes": "Too many attempts, try again in 15 minutes", "Session expiree": "Session expired", "Erreur serveur": "Server error", "Action inconnue": "The server is not updated yet" };
+const dire = m => T(m === "Action inconnue" ? "Le serveur n’est pas encore à jour" : m, ERREURS[m] || m);
+const memoire = v => { try { v ? localStorage.setItem("f_session", JSON.stringify(v)) : localStorage.removeItem("f_session"); } catch (e) {} };
+
+/* ---------- Serveur (JSONP ; la photo part en POST) ---------- */
+function api(action, data) {
+  return new Promise((ok, ko) => {
+    const cb = "rf_" + Date.now().toString(36) + Math.floor(Math.random() * 1e6), sc = document.createElement("script");
+    const fin = () => { clearTimeout(t); window[cb] = () => {}; sc.remove(); };
+    const t = setTimeout(() => { fin(); ko(new Error(T("Le serveur ne répond pas. Réessaie.", "The server is not responding. Try again."))); }, 30000);
+    window[cb] = j => { fin(); if (j.ok) return ok(j.data); if (/Session/.test(j.erreur)) sortir(); ko(new Error(dire(j.erreur))); };
+    sc.onerror = () => { fin(); ko(new Error(T("Pas de connexion.", "No connection."))); };
+    sc.src = API + "?callback=" + cb + "&action=" + action + "&p=" + encodeURIComponent(JSON.stringify(Object.assign({ token: D.token }, data)));
+    document.head.appendChild(sc);
+  });
+}
+function reduire(fichier) {
+  return new Promise((ok, ko) => {
+    const img = new Image();
+    img.onload = () => { const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = img.width * k; c.height = img.height * k;
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", .82)); };
+    img.onerror = () => ko(new Error(T("Photo illisible.", "Unreadable photo.")));
+    img.src = URL.createObjectURL(fichier);
+  });
+}
+
+/* ---------- Entrée et sortie ---------- */
+function voile(on) { const l = $("load"); if (on) { l.className = ""; l.hidden = false; } else { l.className = "go2 fin"; setTimeout(() => l.hidden = true, calme ? 0 : 500); } }
+async function entrer(r) {
+  D.token = r.token; D.boutique = r.boutique; D.livreur = r.livreur; memoire(r);
+  voile(true);
+  try { D.produits = await api("f_produits"); } catch (e) { alert(e.message); }
+  if (D.token) { $("f1").hidden = true; $("dash").hidden = $("nav").hidden = false; document.body.classList.add("in"); voir("tab"); scrollTo(0, 0); }
+  voile(false);
+}
+function sortir() { memoire(null); location.reload(); }
+let alerte = m => { let p = $("err1"); if (!p) { p = document.createElement("p"); p.id = "err1"; p.style.cssText = "color:#C23B3B;font-weight:700"; $("go1").before(p); } p.textContent = m; };
+$("f1").onsubmit = async e => {
+  e.preventDefault(); alerte("");
+  const co = $("t-co").classList.contains("on"), tel = $("f1").querySelector("[type=tel]").value, pin = $("f1").querySelector("[type=password]").value;
+  $("go1").disabled = true;
+  try { await entrer(await api(co ? "f_connexion" : "f_inscription", co ? { telephone: tel, pin } : { telephone: tel, pin, boutique: $("boutique").value, regles: $("regles").checked, credential: D.google })); }
+  catch (x) { alerte(x.message); }
+  $("go1").disabled = false;
+};
+async function retourGoogle(rep) {
+  try {
+    const r = await api("f_google", { credential: rep.credential });
+    if (!r.nouveau) return entrer(r);
+    D.google = rep.credential; onglet(false); $("boutique").value = r.nom; $("gz").hidden = true;
+    alerte(T("Google lié. Complète ton inscription.", "Google linked. Finish signing up."));
+  } catch (x) { alerte(x.message); }
+}
+function google_() {
+  if (!window.google || !google.accounts) return;
+  $("gz").hidden = false;
+  google.accounts.id.initialize({ client_id: "325970456440-97ke1n2e8gpr9e4t553mh687hpi4c587.apps.googleusercontent.com", callback: retourGoogle });
+  google.accounts.id.renderButton($("gbtn"), { theme: "outline", size: "large", shape: "pill", text: "continue_with", locale: en ? "en" : "fr", width: Math.min($("f1").clientWidth - 36, 360) });
+}
+function chargerGoogle() {
+  const x = document.createElement("script");
+  x.src = "https://accounts.google.com/gsi/client?hl=" + (en ? "en" : "fr"); x.onload = google_;
+  document.head.appendChild(x);
+}
+function confettis() {
+  if (calme) return;
+  for (let k = 0; k < 24; k++) {
+    const d = document.createElement("i"); d.className = "conf";
+    d.style.cssText = "left:" + Math.random() * 100 + "%;animation-delay:" + Math.random() * .4 + "s;background:" + ["#1A47FF", "#FFB020", "#12A06A"][k % 3];
+    document.body.appendChild(d); setTimeout(() => d.remove(), 2200);
+  }
+}
+function compter() {
+  if (calme) return;
+  $("vue").querySelectorAll(".sts b,.due strong").forEach(el => {
+    const fin = el.textContent, m = fin.match(/\d[\d\s.,]*\d|\d/);
+    if (!m || /[.,]\d\b/.test(m[0])) return;
+    const n = Number(m[0].replace(/\D/g, "")), t0 = performance.now();
+    (function pas(t) {
+      const p = Math.max(0, Math.min(1, (t - t0) / 900));
+      el.textContent = p < 1 ? fin.replace(m[0], Math.round(n * p).toLocaleString(en ? "en-NG" : "fr-FR")) : fin;
+      if (p < 1) requestAnimationFrame(pas);
+    })(t0);
+  });
+}
+
+/* ---------- Tableau de bord ---------- */
+function voir(o) {
+  D.onglet = o;
+  const l = D.produits, stat = (v, t) => '<div class="c"><span>' + t + "</span><b>" + v + "</b></div>";
+  const bt = (act, id, t, cl) => '<button class="m ' + (cl || "") + '" data-a="' + act + '" data-i="' + id + '">' + t + "</button>";
+  const [img, titre] = { tab: ["badge", T("Tableau", "Dashboard")], cmd: ["livreur", T("Commandes", "Orders")], prod: ["sac", T("Produits", "Products")], moi: ["boutique", T("Compte", "Account")] }[o];
+  let h = "";
+  if (o === "tab") h = '<div class="c due"><span>' + esc(D.boutique) + "</span><strong>" + l.length + "</strong>" + T("produit(s) publié(s)", "published product(s)") + '</div><div class="sts">' +
+    stat(l.filter(p => p.actif).length, T("En ligne", "Live")) + stat(l.filter(p => !p.actif).length, T("En pause", "Paused")) + stat(l.reduce((a, p) => a + p.stock, 0), T("Articles en stock", "Items in stock")) +
+    stat((l.length ? l.reduce((a, p) => a + p.commission / p.prix, 0) / l.length * 100 : 0).toFixed(1) + " %", T("Commission moyenne", "Average commission")) + "</div>";
+  if (o === "cmd") h = '<div class="c" style="text-align:center"><img src="sticker-livreur.webp" alt="" width="180" style="animation:fl 3s ease-in-out infinite"><p class="g">' + T("Aucune commande. Le formulaire de commande du client arrive bientôt.", "No orders yet. The customer order form is coming soon.") + "</p></div>";
+  if (o === "prod") h = (D.ajout ? "" : '<button class="go" data-a="ajout" style="margin-bottom:14px">+ ' + T("Ajouter un produit", "Add a product") + "</button>") +
+    l.map(p => '<div class="c"><div style="display:flex;gap:12px"><img src="' + esc(p.image) + '" alt="" width="64" height="64" style="object-fit:cover;border-radius:16px"><div><b>' + esc(p.nom) + "</b><br><b>" + F(p.prix, p.devise) + '</b><div class="g">Stock ' + p.stock + " · commission " + F(p.commission, p.devise) + " · " + (p.actif ? T("En ligne", "Live") : T("En pause", "Paused")) + "</div></div></div>" +
+    bt("prix", p.id, T("Modifier le prix", "Edit price")) + bt("stock", p.id, "Stock") + bt("pause", p.id, p.actif ? T("Mettre en pause", "Pause") : T("Remettre en ligne", "Resume")) + bt("supprimer", p.id, T("Supprimer", "Delete"), "r") + "</div>").join("");
+  if (o === "moi") h = '<div class="c"><label>' + T("Numéro WhatsApp de ton livreur", "Your rider’s WhatsApp number") + '<input id="livreur" type="tel" value="' + esc(D.livreur) + '"></label>' + bt("save", "", T("Enregistrer", "Save")) + bt("out", "", T("Me déconnecter", "Log out"), "r") + "</div>";
+  const neuf = D.vu !== o + D.ajout; D.vu = o + D.ajout;
+  $("vue").className = neuf ? "" : "calme";
+  $("vue").innerHTML = '<div class="tete">' + titre + '<img class="deco" src="sticker-' + img + '.webp" alt=""></div>' + h;
+  if (neuf) compter();
+  $("f2").hidden = !(o === "prod" && D.ajout);
+  $("demo").textContent = "";
+  $("nav").innerHTML = [["tab", "📊", "Tableau", "Dashboard"], ["cmd", "📦", "Commandes", "Orders"], ["prod", "🛍️", "Produits", "Products"], ["moi", "⚙️", "Compte", "Account"]].map(x => '<button type="button" data-v="' + x[0] + '" class="' + (x[0] === o ? "on" : "") + '">' + x[1] + "<br>" + T(x[2], x[3]) + "</button>").join("");
+}
+document.addEventListener("click", async e => {
+  const v = e.target.closest("[data-v]"), b = e.target.closest("[data-a]");
+  if (v) { D.ajout = false; voir(v.dataset.v); scrollTo(0, 0); return; }
+  if (!b || b.disabled) return;
+  const a = b.dataset.a, id = b.dataset.i, p = D.produits.find(x => x.id === id);
+  if (a === "out") return sortir();
+  if (a === "ajout") { D.ajout = true; return voir("prod"); }
+  let valeur;
+  if (a === "prix" || a === "stock") {
+    const r = prompt(a === "prix" ? T("Nouveau prix (minimum 2 500) :", "New price (minimum 2,500):") : "Stock :", a === "prix" ? p.prix : p.stock);
+    if (r === null) return;
+    valeur = Number(r.replace(/\D/g, ""));
+    if (a === "prix" && !(valeur >= 2500)) return alert(T("Prix minimum : 2 500", "Minimum price: 2,500"));
+  }
+  if (a === "supprimer" && !confirm(T("Supprimer ce produit ?", "Delete this product?"))) return;
+  b.disabled = true;
+  try {
+    if (a === "save") { D.livreur = $("livreur").value; await api("f_livreur", { livreur: D.livreur }); alert(T("Enregistré.", "Saved.")); }
+    else D.produits = await api("f_modifier", { id, quoi: a, valeur });
+    voir(D.onglet);
+  } catch (x) { alert(x.message); }
+  b.disabled = false;
+});
+$("f2").onsubmit = async e => {
+  e.preventDefault();
+  const fichier = $("photo").files[0];
+  if (!fichier) { $("msg").textContent = T("Choisis une photo.", "Choose a photo."); return; }
+  const avant = D.produits.length, bouton = $("f2").querySelector(".go");
+  bouton.disabled = true; $("msg").textContent = ""; voile(true);
+  try {
+    const corps = { action: "f_ajouter", token: D.token, nom: $("nom").value, description: $("f2").querySelector("textarea").value, categorie: { "0.18": "mode", "0.15": "maison", "0.08": "tech" }[$("cat").value], devise: $("dev").value, prix: Number($("prix").value), photo: await reduire(fichier) };
+    await fetch(API, { method: "POST", mode: "no-cors", body: JSON.stringify(corps) });
+    D.produits = await api("f_produits");
+    if (D.produits.length <= avant) throw new Error(T("Le produit n’a pas été enregistré. Réessaie.", "The product was not saved. Try again."));
+    $("f2").reset(); $("photo-v").hidden = true; calc(); D.ajout = false; voir("prod"); scrollTo(0, 0); confettis();
+  } catch (x) { $("msg").textContent = x.message; }
+  bouton.disabled = false; voile(false);
+};
+try { const r = JSON.parse(localStorage.getItem("f_session")); if (r && r.token) entrer(r); } catch (e) {}
+</script></body></html>
